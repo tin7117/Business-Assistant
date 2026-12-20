@@ -43,6 +43,10 @@ Không tạo Space bằng collection tùy biến hoặc import FAQ trong bước
 - Mở `/main/knowledge` và xác nhận `GET /api/knowledge/spaces` trả HTTP 200.
 - Chỉ sau khi UI hoạt động mới tạo folders/articles hoặc import dữ liệu đã được duyệt.
 
+## Evidence Development
+
+Triển khai Space Mapping trên Development phải backup `nocobase_v3` trước khi restart NocoBase. Chỉ restart service `nocobase`; không restart Chatwoot, Gateway, Redis hoặc Sidekiq. Sau restart xác nhận `GET /api/knowledge/spaces`, `GET /api/knowledge/indexing` và `GET /api/knowledge/proposals` trả HTTP 200. Không coi Space provisioning là bằng chứng rằng Folder/Article CRUD đã được kiểm thử; hai thao tác đó cần authenticated browser UAT riêng.
+
 ## Rollback
 
 Tắt plugin khỏi composition roots và rollback migration theo runbook của release. Không xóa `kb_*` tables khi chưa có backup và phê duyệt.
