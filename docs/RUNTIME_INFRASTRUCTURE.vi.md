@@ -1,3 +1,5 @@
+> **Superseded deployment decision (2026-12-20):** V3 **replaces** the old NocoBase application on localhost port 13000; shared services remain. See [RUNTIME_CUTOVER.vi.md](RUNTIME_CUTOVER.vi.md). The earlier parallel-port proposal is obsolete.
+
 # Business Assistant — Runtime and infrastructure baseline
 Date: 2026-12-20 | State: **SOURCE_VERIFIED_RENEW / V3_RUNTIME_NOT_VERIFIED**
 
@@ -39,13 +41,13 @@ Existing Docker Compose project: business-system
 New Docker Compose project: business-assistant
   nocobase3-app              [NEW; official runtime image/command TBD]
   separate app storage      [NEW]
-  localhost:13002 (PROPOSED, verify port free)
+  localhost:13000 (REUSE after old NocoBase is stopped)
   external Docker network → business-system_default (VERIFY NAME)
 ```
 
 ## Live verification checklist (read-only, before provisioning)
 1. `docker compose -p business-system ps` and `docker network ls`; verify network actual name and attached containers.
-2. Verify `127.0.0.1:13002` is available; never rebind 13000/13001.
+2. Verify old NocoBase is stopped and `127.0.0.1:13000` is free before V3 starts; keep Chatwoot 13001.
 3. Read image/version, volume mounts and service health without exposing secrets.
 4. Check `nocobase_v3` existence, owner, grants and table inventory using approved read-only DB access; **no create/drop/reset/migrate**.
 5. Verify NocoBase 3 official image/build, Node/pnpm versions, env variable names, application start command and required PostgreSQL extensions from pinned source.
