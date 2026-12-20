@@ -1,0 +1,41 @@
+{
+  "name": "@business-assistant/app-plugin-smoke",
+  "displayName": "Business Assistant Smoke Plugin",
+  "description": "Minimal server-only smoke plugin for the Business Assistant application.",
+  "version": "0.1.0",
+  "type": "module",
+  "sideEffects": false,
+  "engines": { "node": ">=24.0.0" },
+  "exports": {
+    "./server": {
+      "types": "./server/index.ts",
+      "import": "./server/index.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "private",
+    "exports": {
+      "./server": {
+        "types": "./dist/server/index.d.ts",
+        "import": "./dist/server/index.js"
+      },
+      "./package.json": "./package.json"
+    }
+  },
+  "files": ["dist"],
+  "dependencies": {
+    "hono": "^4.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "peerDependencies": {
+    "@nocobase/app-server": ">=2.0.0-beta.1"
+  },
+  "devDependencies": {
+    "@nocobase/app-server": "2.0.0-beta.1",
+    "typescript": "^5.0.0"
+  }
+}
