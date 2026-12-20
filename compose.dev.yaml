@@ -1,15 +1,8 @@
 name: business-assistant-dev
 
-# Import the complete independent stack, then replace only NocoBase with a
-# source-mounted development process.
-include:
-  - compose.yaml
-
+# Development override: only NocoBase is source-mounted for hot reload.
+# Combine with compose.yaml so its independent PostgreSQL dependency remains available.
 services:
-  nocobase-db:
-    volumes: !override
-      - nocobase_v3_dev_db:/var/lib/postgresql/data
-
   nocobase:
     image: business-assistant:nocobase3-dev
     working_dir: /workspace
@@ -37,33 +30,14 @@ services:
       PNPM_STORE_DIR: /pnpm-store
       CHOKIDAR_USEPOLLING: ${CHOKIDAR_USEPOLLING:-true}
       TZ: Asia/Ho_Chi_Minh
-    volumes: !override
+    volumes:
+      - ./src/nocobase:/workspace
       - nocobase_v3_dev_node_modules:/workspace/node_modules
       - nocobase_v3_dev_pnpm_store:/pnpm-store
       - nocobase_v3_dev_storage:/workspace/storage
       - ./src/nocobase/config.yml:/workspace/config.yml:ro
 
-  chatwoot-db:
-    volumes: !override
-      - chatwoot_v3_dev_db:/var/lib/postgresql/data
-
-  redis:
-    volumes: !override
-      - redis_v3_dev_data:/data
-
-  chatwoot:
-    volumes: !override
-      - chatwoot_v3_dev_storage:/app/storage
-
-  sidekiq:
-    volumes: !override
-      - chatwoot_v3_dev_storage:/app/storage
-
 volumes:
-  nocobase_v3_dev_db:
-  nocobase_v3_dev_storage:
   nocobase_v3_dev_node_modules:
   nocobase_v3_dev_pnpm_store:
-  chatwoot_v3_dev_db:
-  chatwoot_v3_dev_storage:
-  redis_v3_dev_data:
+  nocobase_v3_dev_storage:
