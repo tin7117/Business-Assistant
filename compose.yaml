@@ -10,7 +10,9 @@
 # 4. Provide a valid .env (never commit secrets).
 # 5. Obtain owner approval before starting/migrating.
 #
-# This file is a transition TEMPLATE, not an independently validated V3 deployment.
+# This file is a deployment definition for the separately checked-out NocoBase 3
+# application source. It is intentionally not a runtime action; owner approval is
+# required before `up` or database migrations.
 name: business-assistant
 
 services:
@@ -19,22 +21,23 @@ services:
     restart: unless-stopped
     init: true
     environment:
-      # Environment variable names must be verified against NocoBase 3 Core.
-      # These are copied from the NocoBase 2 Renew configuration as candidate
-      # values only. Codex must adapt them before deployment.
-      APP_KEY: ${NOCOBASE_APP_KEY:?Set a NEW V3 application key}
-      ENCRYPTION_FIELD_KEY: ${NOCOBASE_ENCRYPTION_KEY:?Set a NEW V3 encryption key}
+      APP_BASE_PATH: /main
+      APP_SERVER_HOST: 0.0.0.0
+      APP_SERVER_PORT: "13000"
+      APP_CONFIG_FILE: /app/config.yml
+      SECRETS_KEYS: ${NOCOBASE_ENCRYPTION_KEY:?Set a new application secrets key}
       DB_DIALECT: postgres
       DB_HOST: nocobase-db
       DB_PORT: "5432"
       DB_DATABASE: nocobase_v3
-      DB_USER: ${NOCOBASE_DB_USER:-nocobase}
+      DB_USERNAME: ${NOCOBASE_DB_USER:-nocobase}
       DB_PASSWORD: ${NOCOBASE_DB_PASSWORD:?Set DB password for nocobase_v3}
       TZ: Asia/Ho_Chi_Minh
     ports:
-      - "127.0.0.1:${NOCOBASE_PORT:-13000}:${NOCOBASE_CONTAINER_PORT:?Verify NocoBase 3 internal HTTP port}"
+      - "127.0.0.1:${NOCOBASE_PORT:-13000}:13000"
     volumes:
-      - nocobase_storage:${NOCOBASE_STORAGE_PATH:?Verify NocoBase 3 persistent storage path}
+      - nocobase_v3_storage:/app/storage
+      - ./config.yml:/app/config.yml:ro
     networks:
       - shared_infrastructure
 
