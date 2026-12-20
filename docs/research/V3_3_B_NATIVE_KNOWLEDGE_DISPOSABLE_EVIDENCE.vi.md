@@ -4,7 +4,7 @@ Ngày: 2026-12-20
 
 ## Kết quả tổng quát
 
-Package compatibility PASS; runtime proof BLOCKED trước bước migration bởi môi trường build container không tải được package manager.
+Package compatibility PASS; disposable runtime bootstrap và native migration PASS. Các bài test nghiệp vụ cần authenticated fixture vẫn chưa hoàn tất.
 
 ## Package
 
@@ -17,25 +17,25 @@ Typecheck trong disposable worktree:
 
 ## Disposable runtime
 
-Worktree tạm và database/volume riêng đã được tạo, sau đó đã dọn sạch. Runtime không qua được bước khởi động:
+Worktree tạm và database/volume riêng đã được tạo, sau đó đã dọn sạch. Lần thử đầu không qua được bước khởi động:
 
 ```text
 Corepack is about to download pnpm@11.7.0
 getaddrinfo EAI_AGAIN registry.npmjs.org
 ```
 
-Vì vậy chưa có migration, HTTP/UI, API, search, permission hay browser evidence. Không có thay đổi nào tới runtime `13000` hoặc database `nocobase_v3`.
+Đã giải quyết bằng cách mount cache `/home/huynhtin/.cache/node/corepack` chứa đúng `pnpm@11.7.0` vào disposable container. Runtime sau đó khởi động trên `13030` và trả HTTP 200. Migration tạo các bảng native `kb_spaces`, `kb_docs`, `kb_doc_versions`, `kb_chunks`, `kb_files`, `kb_proposals`, `kb_snapshots`, `kb_doc_access`, `kb_upload_tickets`. Các route `/main/knowledge`, `/main/kb`, `/main/knowledge-base` trả HTTP 200. Không có thay đổi tới runtime `13000` hoặc database `nocobase_v3`; disposable database/volumes đã được dọn.
 
 ## Acceptance matrix
 
 | Tiêu chí | Trạng thái | Evidence |
 |---|---|---|
 | `PACKAGE_COMPATIBILITY_PASS` | PASS | package metadata + peer cohort + exports |
-| `NATIVE_KNOWLEDGE_RUNTIME_PASS/BLOCKED` | BLOCKED | container stopped at Corepack DNS failure |
-| `KNOWLEDGE_UI_PASS/BLOCKED` | BLOCKED | browser not run because runtime unavailable |
+| `NATIVE_KNOWLEDGE_RUNTIME_PASS/BLOCKED` | PASS | disposable HTTP 200 + native `kb_*` migrations |
+| `KNOWLEDGE_UI_PASS/BLOCKED` | BLOCKED | route HTTP 200; authenticated browser CRUD chưa chạy |
 | `SPACE_SCOPE_PASS/BLOCKED` | BLOCKED | resolver contract source-checked only |
 | `KNOWLEDGE_ACCESS_PASS/BLOCKED` | BLOCKED | token/wiring typechecked only |
-| `KNOWLEDGE_SEARCH_PASS/BLOCKED` | BLOCKED | no runtime migration/API |
+| `KNOWLEDGE_SEARCH_PASS/BLOCKED` | BLOCKED | search API chưa được test với fixture |
 | `AI_INTEGRATION_PATH_VERIFIED/UNVERIFIED` | UNVERIFIED | explicitly out of implementation scope |
 
 ## Safety
@@ -44,4 +44,4 @@ Không import 78 FAQ, không sửa schema/runtime hiện hữu, không sửa Cor
 
 ## Next step cần owner approval
 
-Cho phép chạy lại disposable proof khi container có thể truy cập package store/registry (hoặc cung cấp pnpm binary/cache hợp lệ trong image). Sau đó mới kiểm tra migration, Knowledge UI, search và ACL thực tế.
+Cho phép tiếp tục disposable proof với authenticated synthetic user để kiểm tra Space, folder, Markdown, version, search và ACL. Plugin chưa được thêm vào app chính và chưa deploy.

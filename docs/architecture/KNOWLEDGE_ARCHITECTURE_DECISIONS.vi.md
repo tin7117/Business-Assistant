@@ -25,8 +25,8 @@ Basic Knowledge storage/UI không đồng nghĩa với AI retrieval. Tài liệu
 | Gate | Kết quả |
 |---|---|
 | Package compatibility | `PACKAGE_COMPATIBILITY_PASS` |
-| Native runtime/migrations | `NATIVE_KNOWLEDGE_RUNTIME_BLOCKED` — disposable container không khởi động vì Corepack không tải được pnpm do DNS `EAI_AGAIN` |
-| Official Knowledge UI | `KNOWLEDGE_UI_BLOCKED` — chưa có browser evidence |
+| Native runtime/migrations | `NATIVE_KNOWLEDGE_RUNTIME_PASS` — disposable HTTP 200 và các bảng `kb_*` được tạo; chưa deploy app hiện hữu |
+| Official Knowledge UI | `KNOWLEDGE_UI_BLOCKED` — route HTTP 200, chưa có authenticated browser CRUD evidence |
 | Space scope | `SPACE_SCOPE_BLOCKED` — source-compatible, chưa runtime verify |
 | Access resolver | `KNOWLEDGE_ACCESS_BLOCKED` — type/wiring verified trong disposable source, chưa runtime verify |
 | Search | `KNOWLEDGE_SEARCH_BLOCKED` — chưa runtime verify |
