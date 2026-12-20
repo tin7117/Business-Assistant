@@ -4,6 +4,9 @@
       "address": {
         "type": "text"
       },
+      "addressLine": {
+        "type": "text"
+      },
       "brandId": {
         "type": "integer"
       },
@@ -12,6 +15,9 @@
       },
       "code": {
         "type": "string"
+      },
+      "description": {
+        "type": "text"
       },
       "district": {
         "type": "string"
@@ -22,10 +28,19 @@
       "id": {
         "type": "integer"
       },
+      "mapUrl": {
+        "type": "string"
+      },
       "name": {
         "type": "string"
       },
+      "openingHours": {
+        "type": "json"
+      },
       "phone": {
+        "type": "string"
+      },
+      "province": {
         "type": "string"
       },
       "status": {

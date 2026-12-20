@@ -51,6 +51,6 @@
   "dialect": "postgres",
   "formatVersion": 1,
   "generated": true,
-  "migrationHead": "202612200001_create_organization_foundation",
+  "migrationHead": "202612200002_add_campus_details",
   "schemaManagement": "managed"
 }
