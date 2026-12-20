@@ -26,6 +26,7 @@ ui-library/dist
 **/.agents
 **/.claude
 **/.agent-annotations
+.agent-annotations
 **/coverage
 **/playwright-report
 **/test-results
