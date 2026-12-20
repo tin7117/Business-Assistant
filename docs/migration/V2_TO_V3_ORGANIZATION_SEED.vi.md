@@ -29,3 +29,5 @@ The authoritative V2 source uses `draft`, while the approved V3 schema uses only
 `BUSY_BEES → SMALL_WONDER → QUAN_4, THU_DUC, GO_VAP, BINH_LOI, BINH_THANH`.
 
 No records are imported by this document alone.
+
+`STATUS_MAPPING_BLOCKED`: source vocabulary is `draft`; no automatic mapping was applied. `SEED_NOT_RUN`: native auto-ID is also blocked because `createOne` requires an explicit `values.id` in this release/runtime.
