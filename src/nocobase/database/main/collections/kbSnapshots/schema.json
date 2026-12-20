@@ -1,0 +1,174 @@
+{
+  "formatVersion": 1,
+  "name": "kbSnapshots",
+  "physical": {
+    "checkConstraints": [],
+    "columns": [
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "id",
+        "dataType": "string",
+        "length": 64,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(64)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 1
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "snapshot_key",
+        "dataType": "string",
+        "length": 64,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(64)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 2
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "series_key",
+        "dataType": "string",
+        "length": 64,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(64)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 3
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "hash",
+        "dataType": "string",
+        "length": 64,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(64)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 4
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "docs",
+        "dataType": "json",
+        "default": {
+          "expression": "'[]'::json",
+          "value": "[]"
+        },
+        "nativeType": "json",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 5
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "omitted",
+        "dataType": "integer",
+        "default": {
+          "expression": "0",
+          "value": 0
+        },
+        "integerBits": 32,
+        "nativeType": "integer",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 6,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "created_at",
+        "dataType": "datetimeTz",
+        "fractionalSecondsPrecision": 3,
+        "nativeType": "timestamp(3) with time zone",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 7
+      }
+    ],
+    "foreignKeys": [],
+    "indexes": [
+      {
+        "backsConstraint": {
+          "kind": "primaryKey",
+          "name": "idx_kb_snapshots_id"
+        },
+        "keys": [
+          {
+            "columnName": "id",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_kb_snapshots_id",
+        "unique": true
+      },
+      {
+        "keys": [
+          {
+            "columnName": "series_key",
+            "nulls": "last",
+            "order": "asc"
+          },
+          {
+            "columnName": "created_at",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_kb_snapshots_series_key_created_at",
+        "unique": false
+      },
+      {
+        "keys": [
+          {
+            "columnName": "snapshot_key",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_kb_snapshots_snapshot_key",
+        "unique": false
+      }
+    ],
+    "inspection": {
+      "aspects": {
+        "checkConstraints": "complete",
+        "columns": "complete",
+        "comments": "complete",
+        "foreignKeys": "complete",
+        "indexes": "complete",
+        "primaryKey": "complete",
+        "uniqueConstraints": "complete",
+        "viewDefinition": "complete"
+      },
+      "warnings": []
+    },
+    "kind": "table",
+    "primaryKey": {
+      "columns": [
+        "id"
+      ],
+      "name": "idx_kb_snapshots_id"
+    },
+    "schema": "public",
+    "tableName": "kb_snapshots",
+    "uniqueConstraints": []
+  }
+}

@@ -1,0 +1,460 @@
+{
+  "formatVersion": 1,
+  "name": "kbDocs",
+  "physical": {
+    "checkConstraints": [],
+    "columns": [
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "id",
+        "dataType": "string",
+        "length": 64,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(64)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 1
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "space_id",
+        "dataType": "string",
+        "length": 64,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(64)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 2
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "kind",
+        "dataType": "string",
+        "default": {
+          "expression": "'article'::character varying",
+          "value": "article"
+        },
+        "length": 16,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(16)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 3
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "parent_id",
+        "dataType": "string",
+        "length": 64,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(64)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 4
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "sort_order",
+        "dataType": "integer",
+        "default": {
+          "expression": "0",
+          "value": 0
+        },
+        "integerBits": 32,
+        "nativeType": "integer",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 5,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "slug",
+        "dataType": "string",
+        "length": 64,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(64)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 6
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "title",
+        "dataType": "string",
+        "length": 200,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(200)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 7
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "summary",
+        "dataType": "string",
+        "default": {
+          "expression": "''::character varying",
+          "value": ""
+        },
+        "length": 300,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(300)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 8
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "current_version",
+        "dataType": "integer",
+        "default": {
+          "expression": "1",
+          "value": 1
+        },
+        "integerBits": 32,
+        "nativeType": "integer",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 9,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "content_hash",
+        "dataType": "string",
+        "length": 64,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(64)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 10
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "verified_at",
+        "dataType": "datetimeTz",
+        "fractionalSecondsPrecision": 3,
+        "nativeType": "timestamp(3) with time zone",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 11
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "verified_by_id",
+        "dataType": "string",
+        "length": 64,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(64)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 12
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "archived_at",
+        "dataType": "datetimeTz",
+        "fractionalSecondsPrecision": 3,
+        "nativeType": "timestamp(3) with time zone",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 13
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "created_by_id",
+        "dataType": "string",
+        "length": 64,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(64)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 14
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "created_at",
+        "dataType": "datetimeTz",
+        "fractionalSecondsPrecision": 3,
+        "nativeType": "timestamp(3) with time zone",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 15
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "updated_by_kind",
+        "dataType": "string",
+        "length": 16,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(16)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 16
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "updated_by_id",
+        "dataType": "string",
+        "length": 64,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(64)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 17
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "updated_at",
+        "dataType": "datetimeTz",
+        "fractionalSecondsPrecision": 3,
+        "nativeType": "timestamp(3) with time zone",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 18
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "access_mode",
+        "dataType": "string",
+        "default": {
+          "expression": "'inherit'::character varying",
+          "value": "inherit"
+        },
+        "length": 16,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(16)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 19
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "acl_key",
+        "dataType": "string",
+        "length": 64,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(64)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 20
+      }
+    ],
+    "foreignKeys": [
+      {
+        "columns": [
+          "space_id"
+        ],
+        "deferrable": false,
+        "initiallyDeferred": false,
+        "name": "fk_kb_docs_space_id_kb_spaces",
+        "onDelete": "cascade",
+        "onUpdate": "noAction",
+        "referencedCollection": {
+          "schema": "public",
+          "tableName": "kb_spaces"
+        },
+        "referencedColumns": [
+          "id"
+        ]
+      }
+    ],
+    "indexes": [
+      {
+        "backsConstraint": {
+          "kind": "primaryKey",
+          "name": "idx_kb_docs_id"
+        },
+        "keys": [
+          {
+            "columnName": "id",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_kb_docs_id",
+        "unique": true
+      },
+      {
+        "keys": [
+          {
+            "columnName": "id",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_kb_docs_id",
+        "unique": true
+      },
+      {
+        "keys": [
+          {
+            "columnName": "id",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_kb_docs_id",
+        "unique": true
+      },
+      {
+        "keys": [
+          {
+            "columnName": "id",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_kb_docs_id",
+        "unique": true
+      },
+      {
+        "keys": [
+          {
+            "columnName": "space_id",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_kb_docs_space_id",
+        "unique": false
+      },
+      {
+        "keys": [
+          {
+            "columnName": "space_id",
+            "nulls": "last",
+            "order": "asc"
+          },
+          {
+            "columnName": "acl_key",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_kb_docs_space_id_acl_key",
+        "unique": false
+      },
+      {
+        "keys": [
+          {
+            "columnName": "space_id",
+            "nulls": "last",
+            "order": "asc"
+          },
+          {
+            "columnName": "parent_id",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_kb_docs_space_id_parent_id",
+        "unique": false
+      },
+      {
+        "backsConstraint": {
+          "kind": "unique",
+          "name": "idx_kb_docs_space_id_slug"
+        },
+        "keys": [
+          {
+            "columnName": "space_id",
+            "nulls": "last",
+            "order": "asc"
+          },
+          {
+            "columnName": "slug",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_kb_docs_space_id_slug",
+        "unique": true
+      }
+    ],
+    "inspection": {
+      "aspects": {
+        "checkConstraints": "complete",
+        "columns": "complete",
+        "comments": "complete",
+        "foreignKeys": "complete",
+        "indexes": "complete",
+        "primaryKey": "complete",
+        "uniqueConstraints": "complete",
+        "viewDefinition": "complete"
+      },
+      "warnings": []
+    },
+    "kind": "table",
+    "primaryKey": {
+      "columns": [
+        "id"
+      ],
+      "name": "idx_kb_docs_id"
+    },
+    "schema": "public",
+    "tableName": "kb_docs",
+    "uniqueConstraints": [
+      {
+        "columns": [
+          "space_id",
+          "slug"
+        ],
+        "deferrable": false,
+        "initiallyDeferred": false,
+        "name": "idx_kb_docs_space_id_slug"
+      }
+    ]
+  }
+}

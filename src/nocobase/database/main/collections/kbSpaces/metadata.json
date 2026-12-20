@@ -1,0 +1,28 @@
+{
+  "document": {
+    "fields": {
+      "createdAt": {
+        "type": "datetimeTz"
+      },
+      "id": {
+        "type": "string"
+      },
+      "scope": {
+        "type": "string"
+      },
+      "scopeId": {
+        "type": "string"
+      },
+      "settings": {
+        "type": "json"
+      },
+      "updatedAt": {
+        "type": "datetimeTz"
+      }
+    },
+    "name": "kbSpaces",
+    "version": 1
+  },
+  "formatVersion": 1,
+  "name": "kbSpaces"
+}

@@ -1,0 +1,78 @@
+{
+  "document": {
+    "fields": {
+      "approvedById": {
+        "type": "string"
+      },
+      "authorId": {
+        "type": "string"
+      },
+      "authorKind": {
+        "type": "string"
+      },
+      "content": {
+        "type": "text"
+      },
+      "contentHash": {
+        "type": "string"
+      },
+      "createdAt": {
+        "type": "datetimeTz"
+      },
+      "docId": {
+        "type": "string"
+      },
+      "fileId": {
+        "type": "string"
+      },
+      "id": {
+        "type": "string"
+      },
+      "note": {
+        "type": "string"
+      },
+      "parseError": {
+        "type": "string"
+      },
+      "parseStatus": {
+        "type": "string"
+      },
+      "proposalId": {
+        "type": "string"
+      },
+      "runId": {
+        "type": "string"
+      },
+      "sourceId": {
+        "type": "string"
+      },
+      "sourceKind": {
+        "type": "string"
+      },
+      "sourceTitle": {
+        "type": "string"
+      },
+      "summary": {
+        "type": "string"
+      },
+      "title": {
+        "type": "string"
+      },
+      "version": {
+        "type": "integer"
+      }
+    },
+    "name": "kbDocVersions",
+    "relations": {
+      "doc": {
+        "foreignKey": "docId",
+        "target": "kbDocs",
+        "targetKey": "id",
+        "type": "belongsTo"
+      }
+    },
+    "version": 1
+  },
+  "formatVersion": 1,
+  "name": "kbDocVersions"
+}

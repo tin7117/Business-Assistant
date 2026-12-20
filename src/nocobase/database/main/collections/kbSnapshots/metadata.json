@@ -1,0 +1,31 @@
+{
+  "document": {
+    "fields": {
+      "createdAt": {
+        "type": "datetimeTz"
+      },
+      "docs": {
+        "type": "json"
+      },
+      "hash": {
+        "type": "string"
+      },
+      "id": {
+        "type": "string"
+      },
+      "omitted": {
+        "type": "integer"
+      },
+      "seriesKey": {
+        "type": "string"
+      },
+      "snapshotKey": {
+        "type": "string"
+      }
+    },
+    "name": "kbSnapshots",
+    "version": 1
+  },
+  "formatVersion": 1,
+  "name": "kbSnapshots"
+}

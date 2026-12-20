@@ -2,6 +2,7 @@ import path from 'node:path';
 
 import { defineServerPlugin, type AppServerPlugin } from '@nocobase/app-server/plugins';
 import { defineRepositoryApiRoutes } from '@nocobase/app-server/router';
+import { KnowledgeAccessProvider } from './knowledge-access.js';
 
 const crudActions = {
   findMany: { maxLimit: 100 },
@@ -30,6 +31,7 @@ const organizationRoutes = defineRepositoryApiRoutes({
 const plugin: AppServerPlugin = defineServerPlugin({
   baseDir: path.resolve(import.meta.dirname, '..'),
   packageName: '@business-assistant/app-plugin-organization-foundation',
+  serviceProviders: [KnowledgeAccessProvider],
   routes: [organizationRoutes],
 });
 

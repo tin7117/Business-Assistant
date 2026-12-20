@@ -20,6 +20,15 @@
     "brands",
     "campuses",
     "deviceCode",
+    "kbChunks",
+    "kbDocAccess",
+    "kbDocVersions",
+    "kbDocs",
+    "kbFiles",
+    "kbProposals",
+    "kbSnapshots",
+    "kbSpaces",
+    "kbUploadTickets",
     "lcCheckpointBlobs",
     "lcCheckpointWrites",
     "lcCheckpoints",
@@ -51,6 +60,6 @@
   "dialect": "postgres",
   "formatVersion": 1,
   "generated": true,
-  "migrationHead": "202612200002_add_campus_details",
+  "migrationHead": "202610030010_kb_create_tables",
   "schemaManagement": "managed"
 }
