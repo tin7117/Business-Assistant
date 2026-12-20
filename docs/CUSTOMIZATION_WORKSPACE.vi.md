@@ -31,19 +31,22 @@ smoke,
 It contributes `GET /api/businessAssistantSmoke` and returns a harmless marker.
 It has no collections, migrations, external calls, or client UI.
 
-## Current limitation
+## Application scaffold
 
-The running image was built from the official Core checkout's default template,
-not from a generated Business-Assistant application scaffold. Therefore the
-smoke plugin is source-ready but not included in the current runtime image.
-Adding it requires a generated application workspace and a new image build; it
-must not be achieved by patching the Core checkout or restarting the current
-container without approval.
+The application scaffold was instantiated with the official Core `create-app`
+tool using the local template path from the pinned Core checkout. The generated
+application files are now in this repository; the Core checkout remains
+external and untouched.
+
+The smoke package is included through the workspace and registered in
+`server/plugins.ts` using the official composition root.
 
 ## Status
 
 - `SOURCE_PASS`: plugin package and exports prepared.
 - `SOURCE_VERIFIED`: registration roots and production export convention.
 - `RUNTIME_PASS`: `NOT_RUN` — current runtime was not restarted.
-- `BUILD_PASS`: `BLOCKED` pending generated application workspace integration;
-  official scaffold download did not complete.
+- `SCAFFOLD_PASS`: PASS — official local template instantiation.
+- `WORKSPACE_PASS`: `BLOCKED` — dependency installation needs the NocoBase
+  registry, which returned HTTP 530 during validation.
+- `BUILD_PASS`: `NOT_RUN` pending dependency resolution.
