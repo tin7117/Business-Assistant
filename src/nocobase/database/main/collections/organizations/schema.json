@@ -1,0 +1,209 @@
+{
+  "formatVersion": 1,
+  "name": "organizations",
+  "physical": {
+    "checkConstraints": [],
+    "columns": [
+      {
+        "autoIncrement": false,
+        "columnName": "id",
+        "dataType": "uuid",
+        "nativeType": "uuid",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 1
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "code",
+        "dataType": "string",
+        "length": 64,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(64)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 2
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "name",
+        "dataType": "string",
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 3
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "description",
+        "dataType": "text",
+        "nativeType": "text",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 4
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "website",
+        "dataType": "string",
+        "length": 512,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(512)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 5
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "email",
+        "dataType": "string",
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 6
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "phone",
+        "dataType": "string",
+        "length": 64,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(64)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 7
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "address",
+        "dataType": "text",
+        "nativeType": "text",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 8
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "status",
+        "dataType": "string",
+        "default": {
+          "expression": "'active'::character varying",
+          "value": "active"
+        },
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 9
+      }
+    ],
+    "foreignKeys": [],
+    "indexes": [
+      {
+        "backsConstraint": {
+          "kind": "primaryKey",
+          "name": "idx_organizations_id"
+        },
+        "keys": [
+          {
+            "columnName": "id",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_organizations_id",
+        "unique": true
+      },
+      {
+        "keys": [
+          {
+            "columnName": "id",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_organizations_id",
+        "unique": true
+      },
+      {
+        "backsConstraint": {
+          "kind": "unique",
+          "name": "uq_organizations_code"
+        },
+        "keys": [
+          {
+            "columnName": "code",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "uq_organizations_code",
+        "unique": true
+      }
+    ],
+    "inspection": {
+      "aspects": {
+        "checkConstraints": "complete",
+        "columns": "complete",
+        "comments": "complete",
+        "foreignKeys": "complete",
+        "indexes": "complete",
+        "primaryKey": "complete",
+        "uniqueConstraints": "complete",
+        "viewDefinition": "complete"
+      },
+      "warnings": []
+    },
+    "kind": "table",
+    "primaryKey": {
+      "columns": [
+        "id"
+      ],
+      "name": "idx_organizations_id"
+    },
+    "schema": "public",
+    "tableName": "organizations",
+    "uniqueConstraints": [
+      {
+        "columns": [
+          "code"
+        ],
+        "deferrable": false,
+        "initiallyDeferred": false,
+        "name": "uq_organizations_code"
+      }
+    ]
+  }
+}

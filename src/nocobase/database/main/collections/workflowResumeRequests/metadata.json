@@ -1,0 +1,55 @@
+{
+  "document": {
+    "fields": {
+      "attempts": {
+        "type": "integer"
+      },
+      "claimToken": {
+        "type": "string"
+      },
+      "claimedAt": {
+        "type": "datetimeTz"
+      },
+      "createdAt": {
+        "type": "datetimeTz"
+      },
+      "id": {
+        "type": "bigInt"
+      },
+      "idempotencyKey": {
+        "type": "string"
+      },
+      "instructionType": {
+        "type": "string"
+      },
+      "nodeKey": {
+        "type": "string"
+      },
+      "nodeRunId": {
+        "type": "bigInt"
+      },
+      "payload": {
+        "type": "json"
+      },
+      "payloadHash": {
+        "type": "string"
+      },
+      "reason": {
+        "type": "string"
+      },
+      "slot": {
+        "type": "string"
+      },
+      "state": {
+        "type": "string"
+      },
+      "workflowRunId": {
+        "type": "bigInt"
+      }
+    },
+    "name": "workflowResumeRequests",
+    "version": 1
+  },
+  "formatVersion": 1,
+  "name": "workflowResumeRequests"
+}

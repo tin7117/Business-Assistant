@@ -1,0 +1,173 @@
+{
+  "collection": {
+    "constraints": [
+      {
+        "fields": [
+          "messageId"
+        ],
+        "name": "pk_ai_messages",
+        "type": "primary"
+      }
+    ],
+    "db": {
+      "schema": "public"
+    },
+    "fields": [
+      {
+        "autoIncrement": false,
+        "db": {
+          "integerBits": 64,
+          "nativeType": "bigint",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "bigInt"
+        },
+        "name": "messageId",
+        "nullable": false,
+        "type": "bigInt",
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "sessionId",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "role",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "json",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "json"
+        },
+        "name": "content",
+        "nullable": true,
+        "type": "json"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "json",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "json"
+        },
+        "name": "toolCalls",
+        "nullable": true,
+        "type": "json"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "json",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "json"
+        },
+        "name": "attachments",
+        "nullable": true,
+        "type": "json"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "json",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "json"
+        },
+        "name": "workContext",
+        "nullable": true,
+        "type": "json"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "json",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "json"
+        },
+        "name": "metadata",
+        "nullable": true,
+        "type": "json"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "timestamp(3) without time zone",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "datetime"
+        },
+        "fractionalSecondsPrecision": 3,
+        "name": "createdAt",
+        "nullable": true,
+        "type": "datetime"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "timestamp(3) without time zone",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "datetime"
+        },
+        "fractionalSecondsPrecision": 3,
+        "name": "updatedAt",
+        "nullable": true,
+        "type": "datetime"
+      }
+    ],
+    "indexes": [
+      {
+        "db": {
+          "keys": [
+            {
+              "field": "sessionId",
+              "nulls": "last",
+              "order": "asc"
+            }
+          ],
+          "unique": false
+        },
+        "fields": [
+          "sessionId"
+        ],
+        "name": "idx_ai_messages_session",
+        "order": {
+          "sessionId": "asc"
+        },
+        "type": "btree"
+      }
+    ],
+    "kind": "table",
+    "name": "aiMessages",
+    "naming": {
+      "tablePrefix": "",
+      "underscored": true
+    }
+  },
+  "formatVersion": 1,
+  "name": "aiMessages",
+  "warnings": []
+}

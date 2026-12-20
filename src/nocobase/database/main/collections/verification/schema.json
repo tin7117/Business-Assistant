@@ -1,0 +1,145 @@
+{
+  "formatVersion": 1,
+  "name": "verification",
+  "physical": {
+    "checkConstraints": [],
+    "columns": [
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "id",
+        "dataType": "string",
+        "length": 64,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(64)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 1
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "identifier",
+        "dataType": "string",
+        "length": 320,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(320)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 2
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "value",
+        "dataType": "text",
+        "nativeType": "text",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 3
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "expires_at",
+        "dataType": "datetime",
+        "fractionalSecondsPrecision": 3,
+        "nativeType": "timestamp(3) without time zone",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 4
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "created_at",
+        "dataType": "datetime",
+        "fractionalSecondsPrecision": 3,
+        "nativeType": "timestamp(3) without time zone",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 5
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "updated_at",
+        "dataType": "datetime",
+        "fractionalSecondsPrecision": 3,
+        "nativeType": "timestamp(3) without time zone",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 6
+      }
+    ],
+    "foreignKeys": [],
+    "indexes": [
+      {
+        "keys": [
+          {
+            "columnName": "expires_at",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_verification_expires_at",
+        "unique": false
+      },
+      {
+        "keys": [
+          {
+            "columnName": "identifier",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_verification_identifier",
+        "unique": false
+      },
+      {
+        "backsConstraint": {
+          "kind": "primaryKey",
+          "name": "pk_verification"
+        },
+        "keys": [
+          {
+            "columnName": "id",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "pk_verification",
+        "unique": true
+      }
+    ],
+    "inspection": {
+      "aspects": {
+        "checkConstraints": "complete",
+        "columns": "complete",
+        "comments": "complete",
+        "foreignKeys": "complete",
+        "indexes": "complete",
+        "primaryKey": "complete",
+        "uniqueConstraints": "complete",
+        "viewDefinition": "complete"
+      },
+      "warnings": []
+    },
+    "kind": "table",
+    "primaryKey": {
+      "columns": [
+        "id"
+      ],
+      "name": "pk_verification"
+    },
+    "schema": "public",
+    "tableName": "verification",
+    "uniqueConstraints": []
+  }
+}

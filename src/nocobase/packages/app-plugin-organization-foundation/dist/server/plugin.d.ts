@@ -1,0 +1,3 @@
+import { type AppServerPlugin } from '@nocobase/app-server/plugins';
+declare const plugin: AppServerPlugin;
+export default plugin;

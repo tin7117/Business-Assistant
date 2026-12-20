@@ -1,0 +1,77 @@
+{
+  "formatVersion": 1,
+  "name": "workflowVersionStats",
+  "physical": {
+    "checkConstraints": [],
+    "columns": [
+      {
+        "autoIncrement": false,
+        "columnName": "id",
+        "dataType": "bigInt",
+        "integerBits": 64,
+        "nativeType": "bigint",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 1,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "executed",
+        "dataType": "bigInt",
+        "default": {
+          "expression": "'0'::bigint",
+          "value": "0"
+        },
+        "integerBits": 64,
+        "nativeType": "bigint",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 2,
+        "unsigned": false
+      }
+    ],
+    "foreignKeys": [],
+    "indexes": [
+      {
+        "backsConstraint": {
+          "kind": "primaryKey",
+          "name": "idx_workflow_version_stats_id"
+        },
+        "keys": [
+          {
+            "columnName": "id",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_workflow_version_stats_id",
+        "unique": true
+      }
+    ],
+    "inspection": {
+      "aspects": {
+        "checkConstraints": "complete",
+        "columns": "complete",
+        "comments": "complete",
+        "foreignKeys": "complete",
+        "indexes": "complete",
+        "primaryKey": "complete",
+        "uniqueConstraints": "complete",
+        "viewDefinition": "complete"
+      },
+      "warnings": []
+    },
+    "kind": "table",
+    "primaryKey": {
+      "columns": [
+        "id"
+      ],
+      "name": "idx_workflow_version_stats_id"
+    },
+    "schema": "public",
+    "tableName": "workflow_version_stats",
+    "uniqueConstraints": []
+  }
+}

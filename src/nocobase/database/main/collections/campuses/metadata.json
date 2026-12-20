@@ -1,0 +1,58 @@
+{
+  "document": {
+    "fields": {
+      "address": {
+        "type": "text"
+      },
+      "brandId": {
+        "type": "uuid"
+      },
+      "city": {
+        "type": "string"
+      },
+      "code": {
+        "type": "string"
+      },
+      "district": {
+        "type": "string"
+      },
+      "email": {
+        "type": "string"
+      },
+      "id": {
+        "type": "uuid"
+      },
+      "name": {
+        "type": "string"
+      },
+      "phone": {
+        "type": "string"
+      },
+      "status": {
+        "type": "enum",
+        "values": [
+          "active",
+          "inactive"
+        ]
+      },
+      "timezone": {
+        "type": "string"
+      },
+      "ward": {
+        "type": "string"
+      }
+    },
+    "name": "campuses",
+    "relations": {
+      "brand": {
+        "foreignKey": "brandId",
+        "target": "brands",
+        "targetKey": "id",
+        "type": "belongsTo"
+      }
+    },
+    "version": 1
+  },
+  "formatVersion": 1,
+  "name": "campuses"
+}

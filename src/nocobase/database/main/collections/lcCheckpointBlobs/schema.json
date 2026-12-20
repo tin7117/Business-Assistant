@@ -1,0 +1,152 @@
+{
+  "formatVersion": 1,
+  "name": "lcCheckpointBlobs",
+  "physical": {
+    "checkConstraints": [],
+    "columns": [
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "thread_id",
+        "dataType": "string",
+        "length": 128,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(128)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 1
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "checkpoint_ns",
+        "dataType": "string",
+        "default": {
+          "expression": "''::character varying",
+          "value": ""
+        },
+        "length": 128,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(128)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 2
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "channel",
+        "dataType": "string",
+        "length": 128,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(128)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 3
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "version",
+        "dataType": "string",
+        "length": 128,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(128)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 4
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "type",
+        "dataType": "string",
+        "length": 128,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(128)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 5
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "blob",
+        "dataType": "blob",
+        "nativeType": "bytea",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 6
+      }
+    ],
+    "foreignKeys": [],
+    "indexes": [
+      {
+        "backsConstraint": {
+          "kind": "primaryKey",
+          "name": "pk_lc_checkpoint_blobs"
+        },
+        "keys": [
+          {
+            "columnName": "thread_id",
+            "nulls": "last",
+            "order": "asc"
+          },
+          {
+            "columnName": "checkpoint_ns",
+            "nulls": "last",
+            "order": "asc"
+          },
+          {
+            "columnName": "channel",
+            "nulls": "last",
+            "order": "asc"
+          },
+          {
+            "columnName": "version",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "pk_lc_checkpoint_blobs",
+        "unique": true
+      }
+    ],
+    "inspection": {
+      "aspects": {
+        "checkConstraints": "complete",
+        "columns": "complete",
+        "comments": "complete",
+        "foreignKeys": "complete",
+        "indexes": "complete",
+        "primaryKey": "complete",
+        "uniqueConstraints": "complete",
+        "viewDefinition": "complete"
+      },
+      "warnings": []
+    },
+    "kind": "table",
+    "primaryKey": {
+      "columns": [
+        "thread_id",
+        "checkpoint_ns",
+        "channel",
+        "version"
+      ],
+      "name": "pk_lc_checkpoint_blobs"
+    },
+    "schema": "public",
+    "tableName": "lc_checkpoint_blobs",
+    "uniqueConstraints": []
+  }
+}
