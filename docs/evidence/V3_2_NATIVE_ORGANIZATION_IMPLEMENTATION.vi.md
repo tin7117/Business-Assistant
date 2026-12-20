@@ -57,6 +57,26 @@ Runtime #2 (`127.0.0.1:13025`, clean isolated database): identical seed counts a
 
 The browser smoke script is `scripts/gate4-browser-smoke.mjs`. Both disposable runtimes were cleaned after evidence capture. Existing runtime health remained HTTP 200.
 
+## Demo runtime deployment and seed confirmation
+
+Ngày 20-12-2026, owner cho phép deploy UI lên `business-assistant-nocobase-1`. Container được thay bằng image `business-assistant:nocobase3-bootstrap` đã chứa code-first Organization UI; không restart PostgreSQL, Redis, Chatwoot hoặc Sidekiq.
+
+Runtime checks:
+
+- `GET http://127.0.0.1:13000/main/api/healthz` → HTTP 200.
+- `/main/organizations`, `/main/brands`, `/main/campuses` → HTTP 200.
+- Database đích: `nocobase_v3`; database legacy không bị ghi.
+
+Seed được chạy qua native Repository API bằng `scripts/seed-organization-foundation.mjs`:
+
+```text
+Before: organizations=0, brands=0, campuses=0
+Apply:  organizations=1, brands=1, campuses=5
+Rerun:  organizations=1, brands=1, campuses=5
+```
+
+Kết luận: demo runtime đã có Organization Foundation seed đầy đủ, giữ nguyên status `draft`, quan hệ Organization → Brand → Campus hợp lệ và seed idempotent.
+
 ## Cleanup
 
 Runtime disposable vẫn được giữ tạm để tái kiểm tra; chưa triển khai vào demo runtime. Sau khi owner xác nhận evidence, có thể dọn container/database/volume disposable.
