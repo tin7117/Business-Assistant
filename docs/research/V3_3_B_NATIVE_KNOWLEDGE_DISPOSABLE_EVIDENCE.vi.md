@@ -26,6 +26,10 @@ getaddrinfo EAI_AGAIN registry.npmjs.org
 
 Đã giải quyết bằng cách mount cache `/home/huynhtin/.cache/node/corepack` chứa đúng `pnpm@11.7.0` vào disposable container. Runtime sau đó khởi động trên `13030` và trả HTTP 200. Migration tạo các bảng native `kb_spaces`, `kb_docs`, `kb_doc_versions`, `kb_chunks`, `kb_files`, `kb_proposals`, `kb_snapshots`, `kb_doc_access`, `kb_upload_tickets`. Các route `/main/knowledge`, `/main/kb`, `/main/knowledge-base` trả HTTP 200. Không có thay đổi tới runtime `13000` hoặc database `nocobase_v3`; disposable database/volumes đã được dọn.
 
+## Playwright evidence
+
+Playwright chạy bằng Chrome hệ thống ở viewport `1440x900`. Truy cập `/main/knowledge` chuyển tới `/main/login`, xác nhận route và form đăng nhập hoạt động. Đăng nhập không thành công vì `NOCOBASE_ADMIN`/`NOCOBASE_ADMIN_PASSWORD` là credentials của runtime hiện hữu, không tồn tại trong database disposable mới. Không tạo user bằng SQL hoặc bypass password/role bootstrap; do đó chưa thực hiện được browser CRUD authenticated.
+
 ## Acceptance matrix
 
 | Tiêu chí | Trạng thái | Evidence |
