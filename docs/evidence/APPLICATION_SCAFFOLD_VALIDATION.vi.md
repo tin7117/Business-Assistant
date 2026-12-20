@@ -31,14 +31,17 @@ config example and TypeScript configuration.
 
 ## Business-Assistant integration
 
+Application source is kept under `src/nocobase/`; repository root remains the
+runtime/infrastructure boundary.
+
 Added/updated:
 
-- root `package.json` from the official generated app, renamed to
+- `src/nocobase/package.json` from the official generated app, renamed to
   `business-assistant`;
-- `pnpm-workspace.yaml` with `packages/*`;
-- `server/plugins.ts` with the local smoke plugin registration;
-- `packages/app-plugin-smoke` as a workspace package;
-- official application Dockerfile and source build configuration.
+- `src/nocobase/pnpm-workspace.yaml` with `packages/*`;
+- `src/nocobase/server/plugins.ts` with the local smoke plugin registration;
+- `src/nocobase/packages/app-plugin-smoke` as a workspace package;
+- `src/nocobase/Dockerfile` and official source build configuration.
 
 No Core package source was copied into this repository. The Core checkout
 remains at the pinned commit and is clean.
