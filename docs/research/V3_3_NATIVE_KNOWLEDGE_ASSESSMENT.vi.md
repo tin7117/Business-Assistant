@@ -1,7 +1,7 @@
 # V3.3-A — Native Knowledge Capability Assessment
 
 Ngày đánh giá: 20-12-2026  
-Baseline: `a8e96c2`  
+Baseline: `eecacd2`; V3.3-B disposable proof
 Runtime: NocoBase 3, `http://localhost:13000/main`, database `nocobase_v3`
 
 ## Kết luận
@@ -10,7 +10,7 @@ Runtime: NocoBase 3, `http://localhost:13000/main`, database `nocobase_v3`
 
 NocoBase 3 có **official `@nocobase/app-plugin-knowledge`** thuộc Core/open-source. Tài liệu NocoBase 3 mô tả spaces, folders, Markdown articles, files, versions, search và change proposals; basic Knowledge không cần Agents hoặc semantic indexing. Đây là capability khác với Knowledge Base Professional của NocoBase 2.2.57.
 
-Plugin Knowledge chưa được cài trong `Business-Assistant` hiện tại, nên compatibility exact với dependency cohort đang chạy vẫn là bước cần verify trước khi thêm dependency. Không được kết luận “không có Knowledge” chỉ vì manifest hiện tại chưa cài plugin.
+Plugin Knowledge chưa được cài trong runtime hiện hữu. Disposable source proof đã xác định cohort tương thích là `@nocobase/app-plugin-knowledge@0.1.0-beta.0`; peer dependencies khớp app-server `2.0.0-beta.1`, app-client `2.0.0-beta.2`, db `1.0.0-beta.18`, authentication `2.0.0-beta.2`, file `1.0.0-beta.20` và authorization `1.0.0-beta.25`. Runtime migration/UI proof bị BLOCKED vì container không tải được pnpm do DNS `EAI_AGAIN registry.npmjs.org`.
 
 Đây là research-only; chưa tạo collection, migration, import hoặc thay đổi runtime.
 
@@ -21,7 +21,7 @@ Plugin Knowledge chưa được cài trong `Business-Assistant` hiện tại, n�
 | NocoBase 3 app/server | `RUNTIME_VERIFIED` | Runtime `/main` HTTP 200; pinned dependencies trong `src/nocobase/package.json` |
 | Native Repository/API | `RUNTIME_VERIFIED` | Organization Foundation routes và CRUD đang chạy |
 | Native relations/constraints | `RUNTIME_VERIFIED` | `database/main/migrations/202612200001_create_organization_foundation.ts` |
-| Official Knowledge package | `SUPPORTED` ở NocoBase 3 Core; `NOT_INSTALLED` trong app hiện tại | `@nocobase/app-plugin-knowledge`, NocoBase 3 docs/plugin index |
+| Official Knowledge package | `PACKAGE_COMPATIBILITY_PASS`; chưa cài runtime hiện tại | `@nocobase/app-plugin-knowledge@0.1.0-beta.0` metadata/exports + NocoBase 3 docs/plugin index |
 | Knowledge spaces/folders/Markdown/files/versions/search/proposals | `SOURCE_VERIFIED` | Official NocoBase 3 Knowledge base documentation |
 | Basic Knowledge without Agents/semantic indexing | `SOURCE_VERIFIED` | Official docs nêu rõ basic management độc lập Agents và semantic indexing |
 | Native vector/semantic indexing | `OPTIONAL / TO_VERIFY` | Docs mô tả semantic search là optional; chưa cài/configure trong app |
@@ -81,6 +81,8 @@ Retrieval tương lai nên trả về 0–N entries gồm `id`, `external_id`, `
 
 - `DECIDED`: ưu tiên official NocoBase 3 Knowledge plugin; không áp dụng kết luận Professional-only của NocoBase 2.2.57.
 - `SOURCE_VERIFIED`: `@nocobase/app-plugin-knowledge` là plugin NocoBase 3 Core/open-source; basic Knowledge không cần Agents hoặc semantic indexing.
-- `TO_VERIFY_IN_RELEASE_SOURCE`: exact package version/cohort tương thích với app hiện tại và cách bind `knowledgeAccessToken` cho Organization/Brand/Campus.
+- `DECIDED`: package cohort tương thích là `0.1.0-beta.0`; exports gồm server/client/routes/pages/api và `server/tokens`.
+- `TO_VERIFY_RUNTIME`: migration, official UI, search, space scope và `knowledgeAccessToken` ACL dưới non-admin.
 - `DEFERRED`: FAQ import, ACL Knowledge, FTS index, embeddings, RAG và grounding enforcement.
-- `V3.3_A_RESEARCH_CORRECTED`: capability đã được xác minh; chưa cài plugin, chưa migration, chưa import.
+- `V3.3_A_RESEARCH_CORRECTED`: capability đã được xác minh.
+- `V3.3_B_DISPOSABLE_PROOF`: `PACKAGE_COMPATIBILITY_PASS`; runtime/UI/access/search/scope `BLOCKED` do disposable container không khởi động vì registry DNS; chưa cài plugin vào app hiện hữu.
