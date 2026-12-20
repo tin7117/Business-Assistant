@@ -19,7 +19,7 @@ services:
       APP_BASE_PATH: /main
       APP_SERVER_HOST: 0.0.0.0
       APP_SERVER_PORT: "13000"
-      APP_CONFIG_FILE: /workspace/config.yml
+      APP_CONFIG_FILE: /run/config/business-assistant.yml
       DB_DIALECT: postgres
       DB_HOST: nocobase-db
       DB_PORT: "5432"
@@ -35,7 +35,7 @@ services:
       - nocobase_v3_dev_node_modules:/workspace/node_modules
       - nocobase_v3_dev_pnpm_store:/pnpm-store
       - nocobase_v3_dev_storage:/workspace/storage
-      - ./config.yml:/workspace/config.yml:ro
+      - ./config.yml:/run/config/business-assistant.yml:ro
 
 volumes:
   nocobase_v3_dev_node_modules:
