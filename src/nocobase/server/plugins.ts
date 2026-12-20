@@ -19,6 +19,7 @@ import {
 import scheduler from '@nocobase/app-plugin-scheduler/server';
 import file from '@nocobase/app-plugin-file/server';
 import smoke from '@business-assistant/app-plugin-smoke/server';
+import organizationFoundation from '@business-assistant/app-plugin-organization-foundation/server';
 
 const serverPlugins: AppServerPlugins = defineServerPlugins([
   authentication,
@@ -38,6 +39,7 @@ const serverPlugins: AppServerPlugins = defineServerPlugins([
   file,
   scheduler,
   smoke,
+  organizationFoundation,
 ]);
 
 export default serverPlugins;
