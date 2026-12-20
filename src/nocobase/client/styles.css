@@ -5,6 +5,8 @@
 @import './theme/themes/default.css';
 @import './theme/themes/compact.css';
 @source "./components/ui";
+/* Scan application-owned plugin client code so Tailwind v4 emits utilities used by plugin pages. */
+@source "../packages/app-plugin-organization-foundation/client/**/*.{ts,tsx}";
 
 @custom-variant dark (&:is(.dark *));
 
