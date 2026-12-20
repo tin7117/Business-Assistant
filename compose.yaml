@@ -15,7 +15,7 @@ name: business-assistant
 
 services:
   nocobase:
-    image: ${NOCOBASE_V3_IMAGE:?Set verified official NocoBase 3 Core image and tag}
+    image: ${NOCOBASE_IMAGE:?Set verified official NocoBase 3 Core image and tag}
     restart: unless-stopped
     init: true
     environment:
@@ -32,9 +32,9 @@ services:
       DB_PASSWORD: ${NOCOBASE_DB_PASSWORD:?Set DB password for nocobase_v3}
       TZ: Asia/Ho_Chi_Minh
     ports:
-      - "127.0.0.1:${NOCOBASE_PORT:-13000}:${NOCOBASE_V3_CONTAINER_PORT:?Verify NocoBase 3 internal HTTP port}"
+      - "127.0.0.1:${NOCOBASE_PORT:-13000}:${NOCOBASE_CONTAINER_PORT:?Verify NocoBase 3 internal HTTP port}"
     volumes:
-      - nocobase_v3_storage:${NOCOBASE_V3_STORAGE_PATH:?Verify NocoBase 3 persistent storage path}
+      - nocobase_storage:${NOCOBASE_STORAGE_PATH:?Verify NocoBase 3 persistent storage path}
     networks:
       - shared_infrastructure
 
