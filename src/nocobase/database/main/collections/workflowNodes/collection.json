@@ -1,0 +1,235 @@
+{
+  "collection": {
+    "constraints": [
+      {
+        "fields": [
+          "id"
+        ],
+        "name": "workflow_nodes_pkey",
+        "type": "primary"
+      },
+      {
+        "deferrable": false,
+        "fields": [
+          "workflowId",
+          "key"
+        ],
+        "name": "idx_workflow_nodes_workflow_id_key",
+        "type": "unique"
+      }
+    ],
+    "db": {
+      "schema": "public"
+    },
+    "fields": [
+      {
+        "autoIncrement": true,
+        "db": {
+          "defaultExpression": "nextval('workflow_nodes_id_seq'::regclass)",
+          "integerBits": 64,
+          "nativeType": "bigint",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "bigInt"
+        },
+        "name": "id",
+        "nullable": false,
+        "type": "bigInt",
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "key",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "title",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "nativeType": "text",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "text"
+        },
+        "name": "description",
+        "nullable": true,
+        "type": "text"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "integerBits": 64,
+          "nativeType": "bigint",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "bigInt"
+        },
+        "name": "workflowId",
+        "nullable": false,
+        "type": "bigInt",
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "upstreamKey",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "branchKey",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "downstreamKey",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "type",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "defaultExpression": "'{}'::json",
+          "nativeType": "json",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "json"
+        },
+        "defaultValue": {},
+        "name": "config",
+        "nullable": false,
+        "type": "json"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "defaultExpression": "'{}'::json",
+          "nativeType": "json",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "json"
+        },
+        "defaultValue": {},
+        "name": "options",
+        "nullable": false,
+        "type": "json"
+      },
+      {
+        "foreignKey": "workflowId",
+        "name": "workflow",
+        "target": "workflows",
+        "targetKey": "id",
+        "type": "belongsTo"
+      },
+      {
+        "foreignKey": "upstreamKey",
+        "name": "branches",
+        "sourceKey": "key",
+        "target": "workflowNodes",
+        "type": "hasMany"
+      }
+    ],
+    "indexes": [
+      {
+        "db": {
+          "keys": [
+            {
+              "field": "workflowId",
+              "nulls": "last",
+              "order": "asc"
+            }
+          ],
+          "unique": false
+        },
+        "fields": [
+          "workflowId"
+        ],
+        "name": "idx_workflow_nodes_workflow_id",
+        "order": {
+          "workflowId": "asc"
+        },
+        "type": "btree"
+      }
+    ],
+    "kind": "table",
+    "name": "workflowNodes",
+    "naming": {
+      "tablePrefix": "",
+      "underscored": true
+    }
+  },
+  "formatVersion": 1,
+  "name": "workflowNodes",
+  "warnings": []
+}

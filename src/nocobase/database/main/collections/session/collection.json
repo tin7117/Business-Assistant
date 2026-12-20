@@ -1,0 +1,191 @@
+{
+  "collection": {
+    "constraints": [
+      {
+        "fields": [
+          "id"
+        ],
+        "name": "pk_session",
+        "type": "primary"
+      },
+      {
+        "deferrable": false,
+        "fields": [
+          "token"
+        ],
+        "name": "uq_session_token",
+        "type": "unique"
+      }
+    ],
+    "db": {
+      "schema": "public"
+    },
+    "fields": [
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(64)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 64,
+        "name": "id",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "timestamp(3) without time zone",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "datetime"
+        },
+        "fractionalSecondsPrecision": 3,
+        "name": "expiresAt",
+        "nullable": false,
+        "type": "datetime"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "token",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "timestamp(3) without time zone",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "datetime"
+        },
+        "fractionalSecondsPrecision": 3,
+        "name": "createdAt",
+        "nullable": false,
+        "type": "datetime"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "timestamp(3) without time zone",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "datetime"
+        },
+        "fractionalSecondsPrecision": 3,
+        "name": "updatedAt",
+        "nullable": false,
+        "type": "datetime"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(128)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 128,
+        "name": "ipAddress",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "nativeType": "text",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "text"
+        },
+        "name": "userAgent",
+        "nullable": true,
+        "type": "text"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(64)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 64,
+        "name": "userId",
+        "nullable": false,
+        "type": "string"
+      }
+    ],
+    "indexes": [
+      {
+        "db": {
+          "keys": [
+            {
+              "field": "expiresAt",
+              "nulls": "last",
+              "order": "asc"
+            }
+          ],
+          "unique": false
+        },
+        "fields": [
+          "expiresAt"
+        ],
+        "name": "idx_session_expires_at",
+        "order": {
+          "expiresAt": "asc"
+        },
+        "type": "btree"
+      },
+      {
+        "db": {
+          "keys": [
+            {
+              "field": "userId",
+              "nulls": "last",
+              "order": "asc"
+            }
+          ],
+          "unique": false
+        },
+        "fields": [
+          "userId"
+        ],
+        "name": "idx_session_user",
+        "order": {
+          "userId": "asc"
+        },
+        "type": "btree"
+      }
+    ],
+    "kind": "table",
+    "name": "session",
+    "naming": {
+      "tablePrefix": "",
+      "underscored": true
+    }
+  },
+  "formatVersion": 1,
+  "name": "session",
+  "warnings": []
+}

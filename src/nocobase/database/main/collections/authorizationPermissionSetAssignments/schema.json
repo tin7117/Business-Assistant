@@ -1,0 +1,193 @@
+{
+  "formatVersion": 1,
+  "name": "authorizationPermissionSetAssignments",
+  "physical": {
+    "checkConstraints": [],
+    "columns": [
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "id",
+        "dataType": "string",
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 1
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "subject_type",
+        "dataType": "string",
+        "length": 64,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(64)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 2
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "subject_id",
+        "dataType": "string",
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 3
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "permission_set_key",
+        "dataType": "string",
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 4
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "created_at",
+        "dataType": "datetime",
+        "fractionalSecondsPrecision": 3,
+        "nativeType": "timestamp(3) without time zone",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 5
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "updated_at",
+        "dataType": "datetime",
+        "fractionalSecondsPrecision": 3,
+        "nativeType": "timestamp(3) without time zone",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 6
+      }
+    ],
+    "foreignKeys": [],
+    "indexes": [
+      {
+        "keys": [
+          {
+            "columnName": "permission_set_key",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_authorization_permission_set_assignments_set",
+        "unique": false
+      },
+      {
+        "keys": [
+          {
+            "columnName": "subject_type",
+            "nulls": "last",
+            "order": "asc"
+          },
+          {
+            "columnName": "subject_id",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_authorization_permission_set_assignments_subject",
+        "unique": false
+      },
+      {
+        "backsConstraint": {
+          "kind": "primaryKey",
+          "name": "pk_authorization_permission_set_assignments"
+        },
+        "keys": [
+          {
+            "columnName": "id",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "pk_authorization_permission_set_assignments",
+        "unique": true
+      },
+      {
+        "backsConstraint": {
+          "kind": "unique",
+          "name": "uq_authorization_permission_set_assignments_subject_set"
+        },
+        "keys": [
+          {
+            "columnName": "subject_type",
+            "nulls": "last",
+            "order": "asc"
+          },
+          {
+            "columnName": "subject_id",
+            "nulls": "last",
+            "order": "asc"
+          },
+          {
+            "columnName": "permission_set_key",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "uq_authorization_permission_set_assignments_subject_set",
+        "unique": true
+      }
+    ],
+    "inspection": {
+      "aspects": {
+        "checkConstraints": "complete",
+        "columns": "complete",
+        "comments": "complete",
+        "foreignKeys": "complete",
+        "indexes": "complete",
+        "primaryKey": "complete",
+        "uniqueConstraints": "complete",
+        "viewDefinition": "complete"
+      },
+      "warnings": []
+    },
+    "kind": "table",
+    "primaryKey": {
+      "columns": [
+        "id"
+      ],
+      "name": "pk_authorization_permission_set_assignments"
+    },
+    "schema": "public",
+    "tableName": "authorization_permission_set_assignments",
+    "uniqueConstraints": [
+      {
+        "columns": [
+          "subject_type",
+          "subject_id",
+          "permission_set_key"
+        ],
+        "deferrable": false,
+        "initiallyDeferred": false,
+        "name": "uq_authorization_permission_set_assignments_subject_set"
+      }
+    ]
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "collection": {
+    "constraints": [
+      {
+        "fields": [
+          "id"
+        ],
+        "name": "organizations_pkey",
+        "type": "primary"
+      },
+      {
+        "deferrable": false,
+        "fields": [
+          "code"
+        ],
+        "name": "uq_organizations_code",
+        "type": "unique"
+      },
+      {
+        "fields": [
+          "id"
+        ],
+        "mode": "index",
+        "name": "organizations_pkey",
+        "type": "unique"
+      }
+    ],
+    "db": {
+      "schema": "public"
+    },
+    "fields": [
+      {
+        "autoIncrement": true,
+        "db": {
+          "defaultExpression": "nextval('organizations_id_seq'::regclass)",
+          "integerBits": 32,
+          "nativeType": "integer",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "integer"
+        },
+        "name": "id",
+        "nullable": false,
+        "type": "integer",
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(64)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 64,
+        "name": "code",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "name",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "nativeType": "text",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "text"
+        },
+        "name": "description",
+        "nullable": true,
+        "type": "text"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(512)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 512,
+        "name": "website",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "email",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(64)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 64,
+        "name": "phone",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "nativeType": "text",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "text"
+        },
+        "name": "address",
+        "nullable": true,
+        "type": "text"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "defaultExpression": "'draft'::character varying",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "defaultValue": "draft",
+        "length": 255,
+        "name": "status",
+        "nullable": false,
+        "type": "enum",
+        "values": [
+          "draft",
+          "active",
+          "inactive"
+        ]
+      }
+    ],
+    "indexes": [
+      {
+        "db": {
+          "keys": [
+            {
+              "field": "id",
+              "nulls": "last",
+              "order": "asc"
+            }
+          ],
+          "unique": true
+        },
+        "fields": [
+          "id"
+        ],
+        "name": "organizations_pkey",
+        "order": {
+          "id": "asc"
+        },
+        "type": "btree"
+      }
+    ],
+    "kind": "table",
+    "name": "organizations",
+    "naming": {
+      "tablePrefix": "",
+      "underscored": true
+    }
+  },
+  "formatVersion": 1,
+  "name": "organizations",
+  "warnings": []
+}

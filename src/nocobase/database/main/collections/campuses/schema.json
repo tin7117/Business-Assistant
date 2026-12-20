@@ -1,0 +1,344 @@
+{
+  "formatVersion": 1,
+  "name": "campuses",
+  "physical": {
+    "checkConstraints": [],
+    "columns": [
+      {
+        "autoIncrement": true,
+        "columnName": "id",
+        "dataType": "integer",
+        "default": {
+          "expression": "nextval('campuses_id_seq'::regclass)"
+        },
+        "integerBits": 32,
+        "nativeType": "integer",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 1,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "brand_id",
+        "dataType": "integer",
+        "integerBits": 32,
+        "nativeType": "integer",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 2,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "code",
+        "dataType": "string",
+        "length": 64,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(64)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 3
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "name",
+        "dataType": "string",
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 4
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "address",
+        "dataType": "text",
+        "nativeType": "text",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 5
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "city",
+        "dataType": "string",
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 6
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "district",
+        "dataType": "string",
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 7
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "ward",
+        "dataType": "string",
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 8
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "phone",
+        "dataType": "string",
+        "length": 64,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(64)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 9
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "email",
+        "dataType": "string",
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 10
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "timezone",
+        "dataType": "string",
+        "default": {
+          "expression": "'Asia/Ho_Chi_Minh'::character varying",
+          "value": "Asia/Ho_Chi_Minh"
+        },
+        "length": 64,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(64)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 11
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "status",
+        "dataType": "string",
+        "default": {
+          "expression": "'draft'::character varying",
+          "value": "draft"
+        },
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 12
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "description",
+        "dataType": "text",
+        "nativeType": "text",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 15
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "opening_hours",
+        "dataType": "json",
+        "nativeType": "json",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 16
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "address_line",
+        "dataType": "text",
+        "nativeType": "text",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 17
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "province",
+        "dataType": "string",
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 18
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "map_url",
+        "dataType": "string",
+        "length": 1024,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(1024)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 19
+      }
+    ],
+    "foreignKeys": [
+      {
+        "columns": [
+          "brand_id"
+        ],
+        "deferrable": false,
+        "initiallyDeferred": false,
+        "name": "fk_campuses_brand_id_brands",
+        "onDelete": "restrict",
+        "onUpdate": "noAction",
+        "referencedCollection": {
+          "schema": "public",
+          "tableName": "brands"
+        },
+        "referencedColumns": [
+          "id"
+        ]
+      }
+    ],
+    "indexes": [
+      {
+        "backsConstraint": {
+          "kind": "primaryKey",
+          "name": "campuses_pkey"
+        },
+        "keys": [
+          {
+            "columnName": "id",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "campuses_pkey",
+        "unique": true
+      },
+      {
+        "keys": [
+          {
+            "columnName": "brand_id",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_campuses_brand_id",
+        "unique": false
+      },
+      {
+        "backsConstraint": {
+          "kind": "unique",
+          "name": "uq_campuses_brand_code"
+        },
+        "keys": [
+          {
+            "columnName": "brand_id",
+            "nulls": "last",
+            "order": "asc"
+          },
+          {
+            "columnName": "code",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "uq_campuses_brand_code",
+        "unique": true
+      }
+    ],
+    "inspection": {
+      "aspects": {
+        "checkConstraints": "complete",
+        "columns": "complete",
+        "comments": "complete",
+        "foreignKeys": "complete",
+        "indexes": "complete",
+        "primaryKey": "complete",
+        "uniqueConstraints": "complete",
+        "viewDefinition": "complete"
+      },
+      "warnings": []
+    },
+    "kind": "table",
+    "primaryKey": {
+      "columns": [
+        "id"
+      ],
+      "name": "campuses_pkey"
+    },
+    "schema": "public",
+    "tableName": "campuses",
+    "uniqueConstraints": [
+      {
+        "columns": [
+          "brand_id",
+          "code"
+        ],
+        "deferrable": false,
+        "initiallyDeferred": false,
+        "name": "uq_campuses_brand_code"
+      }
+    ]
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "formatVersion": 1,
+  "name": "aiMessages",
+  "physical": {
+    "checkConstraints": [],
+    "columns": [
+      {
+        "autoIncrement": false,
+        "columnName": "message_id",
+        "dataType": "bigInt",
+        "integerBits": 64,
+        "nativeType": "bigint",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 1,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "session_id",
+        "dataType": "string",
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 2
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "role",
+        "dataType": "string",
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 3
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "content",
+        "dataType": "json",
+        "nativeType": "json",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 4
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "tool_calls",
+        "dataType": "json",
+        "nativeType": "json",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 5
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "attachments",
+        "dataType": "json",
+        "nativeType": "json",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 6
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "work_context",
+        "dataType": "json",
+        "nativeType": "json",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 7
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "metadata",
+        "dataType": "json",
+        "nativeType": "json",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 8
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "created_at",
+        "dataType": "datetime",
+        "fractionalSecondsPrecision": 3,
+        "nativeType": "timestamp(3) without time zone",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 9
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "updated_at",
+        "dataType": "datetime",
+        "fractionalSecondsPrecision": 3,
+        "nativeType": "timestamp(3) without time zone",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 10
+      }
+    ],
+    "foreignKeys": [],
+    "indexes": [
+      {
+        "keys": [
+          {
+            "columnName": "session_id",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_ai_messages_session",
+        "unique": false
+      },
+      {
+        "backsConstraint": {
+          "kind": "primaryKey",
+          "name": "pk_ai_messages"
+        },
+        "keys": [
+          {
+            "columnName": "message_id",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "pk_ai_messages",
+        "unique": true
+      }
+    ],
+    "inspection": {
+      "aspects": {
+        "checkConstraints": "complete",
+        "columns": "complete",
+        "comments": "complete",
+        "foreignKeys": "complete",
+        "indexes": "complete",
+        "primaryKey": "complete",
+        "uniqueConstraints": "complete",
+        "viewDefinition": "complete"
+      },
+      "warnings": []
+    },
+    "kind": "table",
+    "primaryKey": {
+      "columns": [
+        "message_id"
+      ],
+      "name": "pk_ai_messages"
+    },
+    "schema": "public",
+    "tableName": "ai_messages",
+    "uniqueConstraints": []
+  }
+}

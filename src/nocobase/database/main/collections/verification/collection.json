@@ -1,0 +1,151 @@
+{
+  "collection": {
+    "constraints": [
+      {
+        "fields": [
+          "id"
+        ],
+        "name": "pk_verification",
+        "type": "primary"
+      }
+    ],
+    "db": {
+      "schema": "public"
+    },
+    "fields": [
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(64)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 64,
+        "name": "id",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(320)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 320,
+        "name": "identifier",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "nativeType": "text",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "text"
+        },
+        "name": "value",
+        "nullable": false,
+        "type": "text"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "timestamp(3) without time zone",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "datetime"
+        },
+        "fractionalSecondsPrecision": 3,
+        "name": "expiresAt",
+        "nullable": false,
+        "type": "datetime"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "timestamp(3) without time zone",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "datetime"
+        },
+        "fractionalSecondsPrecision": 3,
+        "name": "createdAt",
+        "nullable": false,
+        "type": "datetime"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "timestamp(3) without time zone",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "datetime"
+        },
+        "fractionalSecondsPrecision": 3,
+        "name": "updatedAt",
+        "nullable": false,
+        "type": "datetime"
+      }
+    ],
+    "indexes": [
+      {
+        "db": {
+          "keys": [
+            {
+              "field": "expiresAt",
+              "nulls": "last",
+              "order": "asc"
+            }
+          ],
+          "unique": false
+        },
+        "fields": [
+          "expiresAt"
+        ],
+        "name": "idx_verification_expires_at",
+        "order": {
+          "expiresAt": "asc"
+        },
+        "type": "btree"
+      },
+      {
+        "db": {
+          "keys": [
+            {
+              "field": "identifier",
+              "nulls": "last",
+              "order": "asc"
+            }
+          ],
+          "unique": false
+        },
+        "fields": [
+          "identifier"
+        ],
+        "name": "idx_verification_identifier",
+        "order": {
+          "identifier": "asc"
+        },
+        "type": "btree"
+      }
+    ],
+    "kind": "table",
+    "name": "verification",
+    "naming": {
+      "tablePrefix": "",
+      "underscored": true
+    }
+  },
+  "formatVersion": 1,
+  "name": "verification",
+  "warnings": []
+}

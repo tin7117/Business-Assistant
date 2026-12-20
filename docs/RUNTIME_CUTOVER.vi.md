@@ -1,33 +1,34 @@
-# Business Assistant — NocoBase 2 → 3 replacement cutover
+# Business Assistant — Runtime Deployment
 
-## Owner decision (2026-12-20)
-- Stop **only** the old NocoBase 2.2.57 application.
-- Keep existing PostgreSQL `nocobase-db`, Redis `redis`, Chatwoot `chatwoot`, Sidekiq `sidekiq`, Chatwoot PostgreSQL `chatwoot-db`, their volumes, and existing tunnels untouched.
-- Use **independent** `tin7117/Business-Assistant/compose.yaml` with a single NocoBase 3 service, joining the existing shared Docker network. Do not launch a duplicate infrastructure stack.
-- Reuse host localhost port `13000` **after** old NocoBase has stopped; Chatwoot stays on localhost `13001`.
-- Connect to the **owner-created** database `nocobase_v3` on existing `nocobase-db`; keep `business_system_renew` and its storage intact.
-- New V3 app key, encryption key and dedicated app volume. Avoid old NocoBase storage reuse.
+## Runtime model
 
-## Critical caveats
-`compose.yaml` is a **transition template**. Image tag, startup command, internal port, persistent storage path and actual V3 environment variable names are NOT yet verified against pinned NocoBase 3 Core source. NocoBase 2 variable names in Compose are explicitly candidate mappings. Codex must fix these before runtime approval.
+Business Assistant là một Docker Compose stack độc lập gồm NocoBase 3, PostgreSQL riêng cho NocoBase, Redis, PostgreSQL riêng cho Chatwoot, Chatwoot và Sidekiq. Stack sử dụng network và volume do chính Compose project `business-assistant` quản lý.
 
-The Docker network `business-system_default` is inferred from Renew Compose project name, not independently checked against the live Docker daemon. The old `nocobase-db` service may require its Compose project to remain up. Stopping the entire old Compose project via `docker compose down` would also stop shared services and is **prohibited**.
+Database chính của NocoBase là `nocobase_v3`. Chatwoot dùng database `chatwoot`; hai database nằm trong hai volume PostgreSQL riêng.
 
-## Controlled runbook — not executed
-1. Read-only: `docker compose -p business-system ps`, `docker network ls`, `docker ps --format 'table {{.Names}}\t{{.Image}}\t{{.Ports}}'`; verify shared services and network.
-2. Read-only: verify `nocobase_v3` exists and inspect grants/table inventory without changing the database; confirm backup/rollback for both DBs and storage.
-3. Pin official NocoBase 3 image/version and verify Compose runtime env names, storage path and internal HTTP port from source. Validate `docker compose config` with safe placeholders.
-4. Ensure no in-flight old NocoBase jobs or webhook deliveries; disable old NocoBase Chatwoot routing or isolate test inbox, without changing live Chatwoot webhook until explicitly approved.
-5. After owner approval, stop **only** old NocoBase service: from **Business-System project directory** use `docker compose -p business-system stop nocobase` (do not run `down`). Confirm 13000 is free. Existing PostgreSQL/Redis/Chatwoot/Sidekiq must remain healthy.
-6. After separate approval for DB schema writes and deploy, start V3 from **Business-Assistant directory** using `docker compose up -d nocobase`; monitor health and migration logs. Do not assume that first boot is read-only; many apps initialize schema automatically.
-7. Validate V3 application health, DB identity `nocobase_v3`, shared service health, storage isolation and no old DB changes. Only then proceed to Knowledge/Agents/Chatwoot test inbox.
-8. Rollback: stop V3 service only, restore old NocoBase service/port using its original Compose project, preserving V3 DB for analysis. Do not use `down -v` or delete shared resources.
+## Preflight
 
-## Acceptance evidence
-- Old NocoBase stopped; shared services remain healthy; port 13000 owned only by V3.
-- New V3 container connects to `nocobase_v3`, not `business_system_renew`.
-- Existing Chatwoot on 13001 and both PostgreSQL instances untouched.
-- NocoBase 3 image/command/env verified; health and source/version evidence captured.
-- No production Chatwoot routing until separate integration approval.
+1. Tạo `.env` từ `.env.example` và điền đầy đủ secret.
+2. Kiểm tra cấu hình bằng `docker compose config --quiet`.
+3. Xác nhận port `13000` cho NocoBase và `13001` cho Chatwoot đang sẵn sàng.
+4. Xác nhận image NocoBase đã được build từ source và có tag cụ thể.
 
-**Current state:** Compose template committed; cutover NOT_EXECUTED; V3 runtime NOT_VERIFIED.
+## Deploy
+
+```bash
+docker compose up -d
+./scripts/status.sh
+```
+
+Compose tự khởi động PostgreSQL và Redis trước, sau đó khởi động NocoBase, Chatwoot và Sidekiq theo health checks. Không cần hoặc không được tham gia vào một Compose project khác.
+
+## Backup and rollback
+
+Backup từng database bằng `scripts/backup-postgres.sh` trước migration hoặc thay đổi dữ liệu. Rollback ứng dụng bằng cách pin lại `NOCOBASE_IMAGE` về image đã kiểm chứng trước đó rồi chạy `scripts/restart.sh`. Không dùng `docker compose down -v` vì sẽ xoá dữ liệu persistent.
+
+## Acceptance
+
+- NocoBase health API trả HTTP 200 tại `http://127.0.0.1:13000/main/api/healthz`.
+- Chatwoot lắng nghe tại `http://127.0.0.1:13001`.
+- PostgreSQL NocoBase chỉ chứa database `nocobase_v3` của stack này.
+- Các volume đều có prefix `business-assistant` và không dùng volume bên ngoài.

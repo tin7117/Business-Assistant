@@ -1,0 +1,198 @@
+{
+  "formatVersion": 1,
+  "name": "session",
+  "physical": {
+    "checkConstraints": [],
+    "columns": [
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "id",
+        "dataType": "string",
+        "length": 64,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(64)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 1
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "expires_at",
+        "dataType": "datetime",
+        "fractionalSecondsPrecision": 3,
+        "nativeType": "timestamp(3) without time zone",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 2
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "token",
+        "dataType": "string",
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 3
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "created_at",
+        "dataType": "datetime",
+        "fractionalSecondsPrecision": 3,
+        "nativeType": "timestamp(3) without time zone",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 4
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "updated_at",
+        "dataType": "datetime",
+        "fractionalSecondsPrecision": 3,
+        "nativeType": "timestamp(3) without time zone",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 5
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "ip_address",
+        "dataType": "string",
+        "length": 128,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(128)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 6
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "user_agent",
+        "dataType": "text",
+        "nativeType": "text",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 7
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "user_id",
+        "dataType": "string",
+        "length": 64,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(64)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 8
+      }
+    ],
+    "foreignKeys": [],
+    "indexes": [
+      {
+        "keys": [
+          {
+            "columnName": "expires_at",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_session_expires_at",
+        "unique": false
+      },
+      {
+        "keys": [
+          {
+            "columnName": "user_id",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_session_user",
+        "unique": false
+      },
+      {
+        "backsConstraint": {
+          "kind": "primaryKey",
+          "name": "pk_session"
+        },
+        "keys": [
+          {
+            "columnName": "id",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "pk_session",
+        "unique": true
+      },
+      {
+        "backsConstraint": {
+          "kind": "unique",
+          "name": "uq_session_token"
+        },
+        "keys": [
+          {
+            "columnName": "token",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "uq_session_token",
+        "unique": true
+      }
+    ],
+    "inspection": {
+      "aspects": {
+        "checkConstraints": "complete",
+        "columns": "complete",
+        "comments": "complete",
+        "foreignKeys": "complete",
+        "indexes": "complete",
+        "primaryKey": "complete",
+        "uniqueConstraints": "complete",
+        "viewDefinition": "complete"
+      },
+      "warnings": []
+    },
+    "kind": "table",
+    "primaryKey": {
+      "columns": [
+        "id"
+      ],
+      "name": "pk_session"
+    },
+    "schema": "public",
+    "tableName": "session",
+    "uniqueConstraints": [
+      {
+        "columns": [
+          "token"
+        ],
+        "deferrable": false,
+        "initiallyDeferred": false,
+        "name": "uq_session_token"
+      }
+    ]
+  }
+}

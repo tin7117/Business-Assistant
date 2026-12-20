@@ -1,0 +1,418 @@
+{
+  "formatVersion": 1,
+  "name": "workflowRuns",
+  "physical": {
+    "checkConstraints": [],
+    "columns": [
+      {
+        "autoIncrement": false,
+        "columnName": "id",
+        "dataType": "bigInt",
+        "integerBits": 64,
+        "nativeType": "bigint",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 1,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "workflow_id",
+        "dataType": "bigInt",
+        "integerBits": 64,
+        "nativeType": "bigint",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 2,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "workflow_key",
+        "dataType": "string",
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 3
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "hash",
+        "dataType": "string",
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 4
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "event_key",
+        "dataType": "string",
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 5
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "input",
+        "dataType": "json",
+        "default": {
+          "expression": "'{}'::json",
+          "value": "{}"
+        },
+        "nativeType": "json",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 6
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "parameters",
+        "dataType": "json",
+        "default": {
+          "expression": "'{}'::json",
+          "value": "{}"
+        },
+        "nativeType": "json",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 7
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "status",
+        "dataType": "integer",
+        "integerBits": 32,
+        "nativeType": "integer",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 8,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "dispatched",
+        "dataType": "boolean",
+        "default": {
+          "expression": "false",
+          "value": false
+        },
+        "nativeType": "boolean",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 9
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "parent_run_id",
+        "dataType": "bigInt",
+        "integerBits": 64,
+        "nativeType": "bigint",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 10,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "stack",
+        "dataType": "json",
+        "nativeType": "json",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 11
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "output",
+        "dataType": "json",
+        "nativeType": "json",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 12
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "started_at",
+        "dataType": "datetimeTz",
+        "fractionalSecondsPrecision": 3,
+        "nativeType": "timestamp(3) with time zone",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 13
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "finished_at",
+        "dataType": "datetimeTz",
+        "fractionalSecondsPrecision": 3,
+        "nativeType": "timestamp(3) with time zone",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 14
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "expires_at",
+        "dataType": "datetimeTz",
+        "fractionalSecondsPrecision": 3,
+        "nativeType": "timestamp(3) with time zone",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 15
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "created_at",
+        "dataType": "datetimeTz",
+        "fractionalSecondsPrecision": 3,
+        "nativeType": "timestamp(3) with time zone",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 16
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "manually",
+        "dataType": "boolean",
+        "default": {
+          "expression": "false",
+          "value": false
+        },
+        "nativeType": "boolean",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 17
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "reason",
+        "dataType": "string",
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 18
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "source_type",
+        "dataType": "string",
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 19
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "source_id",
+        "dataType": "string",
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 20
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "lease_token",
+        "dataType": "string",
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 21
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "lease_expires_at",
+        "dataType": "datetimeTz",
+        "fractionalSecondsPrecision": 3,
+        "nativeType": "timestamp(3) with time zone",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 22
+      }
+    ],
+    "foreignKeys": [],
+    "indexes": [
+      {
+        "keys": [
+          {
+            "columnName": "dispatched",
+            "nulls": "last",
+            "order": "asc"
+          },
+          {
+            "columnName": "id",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_workflow_runs_dispatched_id",
+        "unique": false
+      },
+      {
+        "backsConstraint": {
+          "kind": "unique",
+          "name": "idx_workflow_runs_event_key"
+        },
+        "keys": [
+          {
+            "columnName": "event_key",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_workflow_runs_event_key",
+        "unique": true
+      },
+      {
+        "backsConstraint": {
+          "kind": "primaryKey",
+          "name": "idx_workflow_runs_id"
+        },
+        "keys": [
+          {
+            "columnName": "id",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_workflow_runs_id",
+        "unique": true
+      },
+      {
+        "keys": [
+          {
+            "columnName": "parent_run_id",
+            "nulls": "last",
+            "order": "asc"
+          },
+          {
+            "columnName": "status",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_workflow_runs_parent_run_id_status",
+        "unique": false
+      },
+      {
+        "keys": [
+          {
+            "columnName": "source_type",
+            "nulls": "last",
+            "order": "asc"
+          },
+          {
+            "columnName": "source_id",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_workflow_runs_source_type_source_id",
+        "unique": false
+      },
+      {
+        "keys": [
+          {
+            "columnName": "status",
+            "nulls": "last",
+            "order": "asc"
+          },
+          {
+            "columnName": "expires_at",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_workflow_runs_status_expires_at",
+        "unique": false
+      },
+      {
+        "keys": [
+          {
+            "columnName": "workflow_id",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_workflow_runs_workflow_id",
+        "unique": false
+      }
+    ],
+    "inspection": {
+      "aspects": {
+        "checkConstraints": "complete",
+        "columns": "complete",
+        "comments": "complete",
+        "foreignKeys": "complete",
+        "indexes": "complete",
+        "primaryKey": "complete",
+        "uniqueConstraints": "complete",
+        "viewDefinition": "complete"
+      },
+      "warnings": []
+    },
+    "kind": "table",
+    "primaryKey": {
+      "columns": [
+        "id"
+      ],
+      "name": "idx_workflow_runs_id"
+    },
+    "schema": "public",
+    "tableName": "workflow_runs",
+    "uniqueConstraints": [
+      {
+        "columns": [
+          "event_key"
+        ],
+        "deferrable": false,
+        "initiallyDeferred": false,
+        "name": "idx_workflow_runs_event_key"
+      }
+    ]
+  }
+}

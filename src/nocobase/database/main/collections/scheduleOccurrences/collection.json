@@ -1,0 +1,372 @@
+{
+  "collection": {
+    "constraints": [
+      {
+        "fields": [
+          "id"
+        ],
+        "name": "idx_schedule_occurrences_id",
+        "type": "primary"
+      },
+      {
+        "deferrable": false,
+        "fields": [
+          "scheduleId"
+        ],
+        "name": "fk_schedule_occurrences_schedule_id_schedule_definitions",
+        "onDelete": "restrict",
+        "onUpdate": "no action",
+        "references": {
+          "collection": "scheduleDefinitions",
+          "fields": [
+            "id"
+          ]
+        },
+        "type": "foreignKey"
+      }
+    ],
+    "db": {
+      "schema": "public"
+    },
+    "fields": [
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "id",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "scheduleId",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "definitionHash",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "status",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "reason",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "targetType",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "json",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "json"
+        },
+        "name": "targetReceipt",
+        "nullable": true,
+        "type": "json"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "targetReferenceType",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "targetReferenceId",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "json",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "json"
+        },
+        "name": "resultSummary",
+        "nullable": true,
+        "type": "json"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "defaultExpression": "1",
+          "integerBits": 32,
+          "nativeType": "integer",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "integer"
+        },
+        "defaultValue": 1,
+        "name": "executionCount",
+        "nullable": false,
+        "type": "integer",
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "timestamp(3) with time zone",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "datetimeTz"
+        },
+        "fractionalSecondsPrecision": 3,
+        "name": "startedAt",
+        "nullable": false,
+        "type": "datetimeTz"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "timestamp(3) with time zone",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "datetimeTz"
+        },
+        "fractionalSecondsPrecision": 3,
+        "name": "lastStartedAt",
+        "nullable": false,
+        "type": "datetimeTz"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "timestamp(3) with time zone",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "datetimeTz"
+        },
+        "fractionalSecondsPrecision": 3,
+        "name": "acceptedAt",
+        "nullable": true,
+        "type": "datetimeTz"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "timestamp(3) with time zone",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "datetimeTz"
+        },
+        "fractionalSecondsPrecision": 3,
+        "name": "lastObservedAt",
+        "nullable": true,
+        "type": "datetimeTz"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "timestamp(3) with time zone",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "datetimeTz"
+        },
+        "fractionalSecondsPrecision": 3,
+        "name": "observationDeadlineAt",
+        "nullable": true,
+        "type": "datetimeTz"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "timestamp(3) with time zone",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "datetimeTz"
+        },
+        "fractionalSecondsPrecision": 3,
+        "name": "finishedAt",
+        "nullable": true,
+        "type": "datetimeTz"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "timestamp(3) with time zone",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "datetimeTz"
+        },
+        "fractionalSecondsPrecision": 3,
+        "name": "createdAt",
+        "nullable": false,
+        "type": "datetimeTz"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "timestamp(3) with time zone",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "datetimeTz"
+        },
+        "fractionalSecondsPrecision": 3,
+        "name": "updatedAt",
+        "nullable": false,
+        "type": "datetimeTz"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "timestamp(3) with time zone",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "datetimeTz"
+        },
+        "fractionalSecondsPrecision": 3,
+        "name": "scheduledAt",
+        "nullable": true,
+        "type": "datetimeTz"
+      },
+      {
+        "foreignKey": "scheduleId",
+        "name": "schedule",
+        "target": "scheduleDefinitions",
+        "targetKey": "id",
+        "type": "belongsTo"
+      }
+    ],
+    "indexes": [
+      {
+        "db": {
+          "keys": [
+            {
+              "field": "scheduleId",
+              "nulls": "last",
+              "order": "asc"
+            }
+          ],
+          "unique": false
+        },
+        "fields": [
+          "scheduleId"
+        ],
+        "name": "idx_schedule_occurrences_schedule_id",
+        "order": {
+          "scheduleId": "asc"
+        },
+        "type": "btree"
+      },
+      {
+        "db": {
+          "keys": [
+            {
+              "field": "targetReferenceType",
+              "nulls": "last",
+              "order": "asc"
+            },
+            {
+              "field": "targetReferenceId",
+              "nulls": "last",
+              "order": "asc"
+            }
+          ],
+          "unique": false
+        },
+        "fields": [
+          "targetReferenceType",
+          "targetReferenceId"
+        ],
+        "name": "schedule_occurrences_target_reference_idx",
+        "order": {
+          "targetReferenceId": "asc",
+          "targetReferenceType": "asc"
+        },
+        "type": "btree"
+      }
+    ],
+    "kind": "table",
+    "name": "scheduleOccurrences",
+    "naming": {
+      "tablePrefix": "",
+      "underscored": true
+    }
+  },
+  "formatVersion": 1,
+  "name": "scheduleOccurrences",
+  "warnings": []
+}

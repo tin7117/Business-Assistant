@@ -1,0 +1,68 @@
+{
+  "collection": {
+    "constraints": [
+      {
+        "fields": [
+          "appName"
+        ],
+        "name": "idx_schedule_sync_locks_app_name",
+        "type": "primary"
+      }
+    ],
+    "db": {
+      "schema": "public"
+    },
+    "fields": [
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "appName",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "timestamp(3) with time zone",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "datetimeTz"
+        },
+        "fractionalSecondsPrecision": 3,
+        "name": "createdAt",
+        "nullable": false,
+        "type": "datetimeTz"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "timestamp(3) with time zone",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "datetimeTz"
+        },
+        "fractionalSecondsPrecision": 3,
+        "name": "updatedAt",
+        "nullable": false,
+        "type": "datetimeTz"
+      }
+    ],
+    "indexes": [],
+    "kind": "table",
+    "name": "scheduleSyncLocks",
+    "naming": {
+      "tablePrefix": "",
+      "underscored": true
+    }
+  },
+  "formatVersion": 1,
+  "name": "scheduleSyncLocks",
+  "warnings": []
+}

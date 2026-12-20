@@ -1,0 +1,244 @@
+{
+  "formatVersion": 1,
+  "name": "notificationDeliveryAttempts",
+  "physical": {
+    "checkConstraints": [],
+    "columns": [
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "id",
+        "dataType": "string",
+        "length": 36,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(36)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 1
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "delivery_id",
+        "dataType": "string",
+        "length": 36,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(36)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 2
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "sequence",
+        "dataType": "integer",
+        "integerBits": 32,
+        "nativeType": "integer",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 3,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "provider_type",
+        "dataType": "string",
+        "length": 100,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(100)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 5
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "status",
+        "dataType": "string",
+        "length": 32,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(32)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 6
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "started_at",
+        "dataType": "datetimeTz",
+        "fractionalSecondsPrecision": 3,
+        "nativeType": "timestamp(3) with time zone",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 7
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "finished_at",
+        "dataType": "datetimeTz",
+        "fractionalSecondsPrecision": 3,
+        "nativeType": "timestamp(3) with time zone",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 8
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "provider_message_id",
+        "dataType": "string",
+        "length": 191,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(191)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 9
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "error_category",
+        "dataType": "string",
+        "length": 64,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(64)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 10
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "error_code",
+        "dataType": "string",
+        "length": 191,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(191)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 11
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "error_message",
+        "dataType": "text",
+        "nativeType": "text",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 12
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "retry_resolution",
+        "dataType": "json",
+        "nativeType": "json",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 13
+      }
+    ],
+    "foreignKeys": [],
+    "indexes": [
+      {
+        "backsConstraint": {
+          "kind": "primaryKey",
+          "name": "idx_notification_delivery_attempts_id"
+        },
+        "keys": [
+          {
+            "columnName": "id",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_notification_delivery_attempts_id",
+        "unique": true
+      },
+      {
+        "backsConstraint": {
+          "kind": "unique",
+          "name": "notification_attempt_sequence_unique"
+        },
+        "keys": [
+          {
+            "columnName": "delivery_id",
+            "nulls": "last",
+            "order": "asc"
+          },
+          {
+            "columnName": "sequence",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "notification_attempt_sequence_unique",
+        "unique": true
+      },
+      {
+        "keys": [
+          {
+            "columnName": "delivery_id",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "notification_attempts_delivery_idx",
+        "unique": false
+      }
+    ],
+    "inspection": {
+      "aspects": {
+        "checkConstraints": "complete",
+        "columns": "complete",
+        "comments": "complete",
+        "foreignKeys": "complete",
+        "indexes": "complete",
+        "primaryKey": "complete",
+        "uniqueConstraints": "complete",
+        "viewDefinition": "complete"
+      },
+      "warnings": []
+    },
+    "kind": "table",
+    "primaryKey": {
+      "columns": [
+        "id"
+      ],
+      "name": "idx_notification_delivery_attempts_id"
+    },
+    "schema": "public",
+    "tableName": "notification_delivery_attempts",
+    "uniqueConstraints": [
+      {
+        "columns": [
+          "delivery_id",
+          "sequence"
+        ],
+        "deferrable": false,
+        "initiallyDeferred": false,
+        "name": "notification_attempt_sequence_unique"
+      }
+    ]
+  }
+}

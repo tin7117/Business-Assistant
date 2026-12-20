@@ -1,0 +1,260 @@
+{
+  "collection": {
+    "constraints": [
+      {
+        "fields": [
+          "id"
+        ],
+        "name": "pk_ai_tool_messages",
+        "type": "primary"
+      },
+      {
+        "deferrable": false,
+        "fields": [
+          "toolCallId"
+        ],
+        "name": "idx_ai_tool_messages_tool_call_id",
+        "type": "unique"
+      }
+    ],
+    "db": {
+      "schema": "public"
+    },
+    "fields": [
+      {
+        "autoIncrement": false,
+        "db": {
+          "integerBits": 64,
+          "nativeType": "bigint",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "bigInt"
+        },
+        "name": "id",
+        "nullable": false,
+        "type": "bigInt",
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "uuid",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "uuid"
+        },
+        "name": "sessionId",
+        "nullable": true,
+        "type": "uuid"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "integerBits": 64,
+          "nativeType": "bigint",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "bigInt"
+        },
+        "name": "messageId",
+        "nullable": true,
+        "type": "bigInt",
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "toolCallId",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "toolName",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "status",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "json",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "json"
+        },
+        "name": "content",
+        "nullable": true,
+        "type": "json"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "invokeStatus",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "integerBits": 64,
+          "nativeType": "bigint",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "bigInt"
+        },
+        "name": "invokeStartTime",
+        "nullable": true,
+        "type": "bigInt",
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "integerBits": 64,
+          "nativeType": "bigint",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "bigInt"
+        },
+        "name": "invokeEndTime",
+        "nullable": true,
+        "type": "bigInt",
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "boolean",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "boolean"
+        },
+        "name": "auto",
+        "nullable": true,
+        "type": "boolean"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "execution",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "integerBits": 32,
+          "nativeType": "integer",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "integer"
+        },
+        "name": "interruptActionOrder",
+        "nullable": true,
+        "type": "integer",
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "json",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "json"
+        },
+        "name": "interruptAction",
+        "nullable": true,
+        "type": "json"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "json",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "json"
+        },
+        "name": "userDecision",
+        "nullable": true,
+        "type": "json"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "timestamp(3) without time zone",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "datetime"
+        },
+        "fractionalSecondsPrecision": 3,
+        "name": "createdAt",
+        "nullable": true,
+        "type": "datetime"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "timestamp(3) without time zone",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "datetime"
+        },
+        "fractionalSecondsPrecision": 3,
+        "name": "updatedAt",
+        "nullable": true,
+        "type": "datetime"
+      }
+    ],
+    "indexes": [],
+    "kind": "table",
+    "name": "aiToolMessages",
+    "naming": {
+      "tablePrefix": "",
+      "underscored": true
+    }
+  },
+  "formatVersion": 1,
+  "name": "aiToolMessages",
+  "warnings": []
+}

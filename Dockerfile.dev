@@ -1,0 +1,5 @@
+FROM node:24-slim
+
+RUN corepack enable && corepack prepare pnpm@latest --activate
+RUN mkdir -p /run/config
+WORKDIR /workspace

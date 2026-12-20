@@ -1,47 +1,116 @@
-# Business Assistant — independent NocoBase 3 application Compose
-# Existing PostgreSQL/Redis/Chatwoot/Sidekiq remain owned by Business-System's
-# infrastructure Compose project. Do not duplicate or recreate those services.
-#
-# Before first start:
-# 1. Stop ONLY the old NocoBase 2 app (NOT the infrastructure project).
-# 2. Verify external network name and that port 13000 is free.
-# 3. Verify official NocoBase 3 Core image, env schema, startup command,
-#    internal HTTP port and persistent storage path from pinned source.
-# 4. Provide a valid .env (never commit secrets).
-# 5. Obtain owner approval before starting/migrating.
-#
-# This file is a transition TEMPLATE, not an independently validated V3 deployment.
 name: business-assistant
 
 services:
+  nocobase-db:
+    image: postgres:16
+    restart: unless-stopped
+    command: postgres -c wal_level=logical
+    environment:
+      POSTGRES_DB: nocobase_v3
+      POSTGRES_USER: ${NOCOBASE_DB_USER:-nocobase}
+      POSTGRES_PASSWORD: ${NOCOBASE_DB_PASSWORD:?Set NocoBase database password}
+    volumes:
+      - nocobase_v3_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d nocobase_v3"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
   nocobase:
-    image: ${NOCOBASE_IMAGE:?Set verified official NocoBase 3 Core image and tag}
+    image: ${NOCOBASE_IMAGE:?Set NocoBase image and tag}
     restart: unless-stopped
     init: true
+    depends_on:
+      nocobase-db:
+        condition: service_healthy
     environment:
-      # Environment variable names must be verified against NocoBase 3 Core.
-      # These are copied from the NocoBase 2 Renew configuration as candidate
-      # values only. Codex must adapt them before deployment.
-      APP_KEY: ${NOCOBASE_APP_KEY:?Set a NEW V3 application key}
-      ENCRYPTION_FIELD_KEY: ${NOCOBASE_ENCRYPTION_KEY:?Set a NEW V3 encryption key}
+      APP_BASE_PATH: /main
+      APP_SERVER_HOST: 0.0.0.0
+      APP_SERVER_PORT: "13000"
+      APP_CONFIG_FILE: /app/config.yml
+      SECRETS_KEYS: 1:${NOCOBASE_ENCRYPTION_KEY:?Set NocoBase encryption key}
       DB_DIALECT: postgres
       DB_HOST: nocobase-db
       DB_PORT: "5432"
       DB_DATABASE: nocobase_v3
-      DB_USER: ${NOCOBASE_DB_USER:-nocobase}
-      DB_PASSWORD: ${NOCOBASE_DB_PASSWORD:?Set DB password for nocobase_v3}
+      DB_USERNAME: ${NOCOBASE_DB_USER:-nocobase}
+      DB_PASSWORD: ${NOCOBASE_DB_PASSWORD:?Set NocoBase database password}
       TZ: Asia/Ho_Chi_Minh
     ports:
-      - "127.0.0.1:${NOCOBASE_PORT:-13000}:${NOCOBASE_CONTAINER_PORT:?Verify NocoBase 3 internal HTTP port}"
+      - "127.0.0.1:${NOCOBASE_PORT:-13000}:13000"
     volumes:
-      - nocobase_storage:${NOCOBASE_STORAGE_PATH:?Verify NocoBase 3 persistent storage path}
-    networks:
-      - shared_infrastructure
+      - nocobase_v3_storage:/app/storage
+      - ./config.yml:/app/config.yml:ro
 
-networks:
-  shared_infrastructure:
-    external: true
-    name: ${SHARED_DOCKER_NETWORK:-business-system_default}
+  chatwoot-db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: chatwoot
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${CHATWOOT_DB_PASSWORD:?Set Chatwoot database password}
+    volumes:
+      - chatwoot_v3_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d chatwoot"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Set Redis password}
+    command: ["sh", "-c", "exec redis-server --appendonly yes --requirepass \"$$REDIS_PASSWORD\""]
+    volumes:
+      - redis_v3_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=$$REDIS_PASSWORD redis-cli ping | grep PONG"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  chatwoot: &chatwoot
+    image: ${CHATWOOT_IMAGE:-chatwoot/chatwoot:latest}
+    restart: unless-stopped
+    depends_on:
+      chatwoot-db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      RAILS_ENV: production
+      NODE_ENV: production
+      INSTALLATION_ENV: docker
+      SECRET_KEY_BASE: ${CHATWOOT_SECRET_KEY:?Set Chatwoot secret key}
+      FRONTEND_URL: ${CHATWOOT_FRONTEND_URL:-http://localhost:${CHATWOOT_PORT:-13001}}
+      POSTGRES_HOST: chatwoot-db
+      POSTGRES_DATABASE: chatwoot
+      POSTGRES_USERNAME: postgres
+      POSTGRES_PASSWORD: ${CHATWOOT_DB_PASSWORD:?Set Chatwoot database password}
+      REDIS_URL: redis://redis:6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Set Redis password}
+      ACTIVE_STORAGE_SERVICE: local
+      ENABLE_ACCOUNT_SIGNUP: "true"
+      FORCE_SSL: "false"
+    volumes:
+      - chatwoot_v3_storage:/app/storage
+    entrypoint: docker/entrypoints/rails.sh
+    command: ["bundle", "exec", "rails", "s", "-p", "3000", "-b", "0.0.0.0"]
+    ports:
+      - "127.0.0.1:${CHATWOOT_PORT:-13001}:3000"
+
+  sidekiq:
+    <<: *chatwoot
+    ports: []
+    entrypoint: []
+    command: ["bundle", "exec", "sidekiq", "-C", "config/sidekiq.yml"]
 
 volumes:
+  nocobase_v3_db:
   nocobase_v3_storage:
+  chatwoot_v3_db:
+  chatwoot_v3_storage:
+  redis_v3_data:

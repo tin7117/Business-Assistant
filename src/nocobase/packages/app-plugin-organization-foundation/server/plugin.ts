@@ -1,0 +1,36 @@
+import path from 'node:path';
+
+import { defineServerPlugin, type AppServerPlugin } from '@nocobase/app-server/plugins';
+import { defineRepositoryApiRoutes } from '@nocobase/app-server/router';
+
+const crudActions = {
+  findMany: { maxLimit: 100 },
+  findOne: {},
+  count: {},
+  createOne: {},
+  updateOne: {},
+  deleteOne: {},
+};
+
+const crudPolicy = {
+  read: true,
+  create: true,
+  update: true,
+  delete: true,
+};
+
+const organizationRoutes = defineRepositoryApiRoutes({
+  repositories: [
+    { name: 'organizations', actions: crudActions, policy: crudPolicy },
+    { name: 'brands', actions: crudActions, policy: crudPolicy },
+    { name: 'campuses', actions: crudActions, policy: crudPolicy },
+  ],
+});
+
+const plugin: AppServerPlugin = defineServerPlugin({
+  baseDir: path.resolve(import.meta.dirname, '..'),
+  packageName: '@business-assistant/app-plugin-organization-foundation',
+  routes: [organizationRoutes],
+});
+
+export default plugin;

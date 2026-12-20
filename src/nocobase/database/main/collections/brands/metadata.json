@@ -1,0 +1,50 @@
+{
+  "document": {
+    "fields": {
+      "code": {
+        "type": "string"
+      },
+      "description": {
+        "type": "text"
+      },
+      "email": {
+        "type": "string"
+      },
+      "id": {
+        "type": "integer"
+      },
+      "name": {
+        "type": "string"
+      },
+      "organizationId": {
+        "type": "integer"
+      },
+      "phone": {
+        "type": "string"
+      },
+      "status": {
+        "type": "enum",
+        "values": [
+          "draft",
+          "active",
+          "inactive"
+        ]
+      },
+      "website": {
+        "type": "string"
+      }
+    },
+    "name": "brands",
+    "relations": {
+      "organization": {
+        "foreignKey": "organizationId",
+        "target": "organizations",
+        "targetKey": "id",
+        "type": "belongsTo"
+      }
+    },
+    "version": 1
+  },
+  "formatVersion": 1,
+  "name": "brands"
+}

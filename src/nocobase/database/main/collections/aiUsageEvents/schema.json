@@ -1,0 +1,497 @@
+{
+  "formatVersion": 1,
+  "name": "aiUsageEvents",
+  "physical": {
+    "checkConstraints": [],
+    "columns": [
+      {
+        "autoIncrement": false,
+        "columnName": "id",
+        "dataType": "bigInt",
+        "integerBits": 64,
+        "nativeType": "bigint",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 1,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "occurred_at",
+        "dataType": "bigInt",
+        "integerBits": 64,
+        "nativeType": "bigint",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 2,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "session_id",
+        "dataType": "uuid",
+        "nativeType": "uuid",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 3
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "message_id",
+        "dataType": "bigInt",
+        "integerBits": 64,
+        "nativeType": "bigint",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 4,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "user_id",
+        "dataType": "string",
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 5
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "ai_employee_username",
+        "dataType": "string",
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 6
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "from",
+        "dataType": "string",
+        "default": {
+          "expression": "'main-agent'::character varying",
+          "value": "main-agent"
+        },
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 7
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "category",
+        "dataType": "string",
+        "default": {
+          "expression": "'chat'::character varying",
+          "value": "chat"
+        },
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 8
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "event_type",
+        "dataType": "string",
+        "default": {
+          "expression": "'llm_message'::character varying",
+          "value": "llm_message"
+        },
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 9
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "role",
+        "dataType": "string",
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 10
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "provider",
+        "dataType": "string",
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 11
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "llm_service",
+        "dataType": "string",
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 12
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "model",
+        "dataType": "string",
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 13
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "input_tokens",
+        "dataType": "bigInt",
+        "default": {
+          "expression": "'0'::bigint",
+          "value": "0"
+        },
+        "integerBits": 64,
+        "nativeType": "bigint",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 14,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "output_tokens",
+        "dataType": "bigInt",
+        "default": {
+          "expression": "'0'::bigint",
+          "value": "0"
+        },
+        "integerBits": 64,
+        "nativeType": "bigint",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 15,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "total_tokens",
+        "dataType": "bigInt",
+        "default": {
+          "expression": "'0'::bigint",
+          "value": "0"
+        },
+        "integerBits": 64,
+        "nativeType": "bigint",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 16,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "cached_tokens",
+        "dataType": "bigInt",
+        "default": {
+          "expression": "'0'::bigint",
+          "value": "0"
+        },
+        "integerBits": 64,
+        "nativeType": "bigint",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 17,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "reasoning_tokens",
+        "dataType": "bigInt",
+        "default": {
+          "expression": "'0'::bigint",
+          "value": "0"
+        },
+        "integerBits": 64,
+        "nativeType": "bigint",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 18,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "tool_call_count",
+        "dataType": "integer",
+        "default": {
+          "expression": "0",
+          "value": 0
+        },
+        "integerBits": 32,
+        "nativeType": "integer",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 19,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "auto_tool_call_count",
+        "dataType": "integer",
+        "default": {
+          "expression": "0",
+          "value": 0
+        },
+        "integerBits": 32,
+        "nativeType": "integer",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 20,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "status",
+        "dataType": "string",
+        "default": {
+          "expression": "'success'::character varying",
+          "value": "success"
+        },
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 21
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "raw_usage_metadata",
+        "dataType": "json",
+        "nativeType": "json",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 22
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "raw_response_metadata",
+        "dataType": "json",
+        "nativeType": "json",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 23
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "occurred_hour",
+        "dataType": "bigInt",
+        "integerBits": 64,
+        "nativeType": "bigint",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 24,
+        "unsigned": false
+      }
+    ],
+    "foreignKeys": [
+      {
+        "columns": [
+          "ai_employee_username"
+        ],
+        "deferrable": false,
+        "initiallyDeferred": false,
+        "name": "fk_ai_usage_events_ai_employee_username_ai_employees",
+        "onDelete": "noAction",
+        "onUpdate": "noAction",
+        "referencedCollection": {
+          "schema": "public",
+          "tableName": "ai_employees"
+        },
+        "referencedColumns": [
+          "username"
+        ]
+      },
+      {
+        "columns": [
+          "user_id"
+        ],
+        "deferrable": false,
+        "initiallyDeferred": false,
+        "name": "fk_ai_usage_events_user_id_user",
+        "onDelete": "noAction",
+        "onUpdate": "noAction",
+        "referencedCollection": {
+          "schema": "public",
+          "tableName": "user"
+        },
+        "referencedColumns": [
+          "id"
+        ]
+      }
+    ],
+    "indexes": [
+      {
+        "keys": [
+          {
+            "columnName": "ai_employee_username",
+            "nulls": "last",
+            "order": "asc"
+          },
+          {
+            "columnName": "occurred_at",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_ai_usage_events_employee_occurred",
+        "unique": false
+      },
+      {
+        "keys": [
+          {
+            "columnName": "occurred_hour",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_ai_usage_events_hour",
+        "unique": false
+      },
+      {
+        "keys": [
+          {
+            "columnName": "occurred_at",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_ai_usage_events_occurred",
+        "unique": false
+      },
+      {
+        "keys": [
+          {
+            "columnName": "session_id",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_ai_usage_events_session",
+        "unique": false
+      },
+      {
+        "keys": [
+          {
+            "columnName": "user_id",
+            "nulls": "last",
+            "order": "asc"
+          },
+          {
+            "columnName": "occurred_at",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_ai_usage_events_user_occurred",
+        "unique": false
+      },
+      {
+        "backsConstraint": {
+          "kind": "unique",
+          "name": "uq_ai_usage_events_message_type"
+        },
+        "keys": [
+          {
+            "columnName": "message_id",
+            "nulls": "last",
+            "order": "asc"
+          },
+          {
+            "columnName": "event_type",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "uq_ai_usage_events_message_type",
+        "unique": true
+      }
+    ],
+    "inspection": {
+      "aspects": {
+        "checkConstraints": "complete",
+        "columns": "complete",
+        "comments": "complete",
+        "foreignKeys": "complete",
+        "indexes": "complete",
+        "primaryKey": "complete",
+        "uniqueConstraints": "complete",
+        "viewDefinition": "complete"
+      },
+      "warnings": []
+    },
+    "kind": "table",
+    "schema": "public",
+    "tableName": "ai_usage_events",
+    "uniqueConstraints": [
+      {
+        "columns": [
+          "message_id",
+          "event_type"
+        ],
+        "deferrable": false,
+        "initiallyDeferred": false,
+        "name": "uq_ai_usage_events_message_type"
+      }
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "collection": {
+    "constraints": [
+      {
+        "fields": [
+          "key"
+        ],
+        "name": "idx_workflow_stats_key",
+        "type": "primary"
+      }
+    ],
+    "db": {
+      "schema": "public"
+    },
+    "fields": [
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "key",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "defaultExpression": "'0'::bigint",
+          "integerBits": 64,
+          "nativeType": "bigint",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "bigInt"
+        },
+        "defaultValue": "0",
+        "name": "executed",
+        "nullable": false,
+        "type": "bigInt",
+        "unsigned": false
+      }
+    ],
+    "indexes": [],
+    "kind": "table",
+    "name": "workflowStats",
+    "naming": {
+      "tablePrefix": "",
+      "underscored": true
+    }
+  },
+  "formatVersion": 1,
+  "name": "workflowStats",
+  "warnings": []
+}

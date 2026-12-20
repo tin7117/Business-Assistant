@@ -1,0 +1,42 @@
+{
+  "document": {
+    "fields": {
+      "address": {
+        "type": "text"
+      },
+      "code": {
+        "type": "string"
+      },
+      "description": {
+        "type": "text"
+      },
+      "email": {
+        "type": "string"
+      },
+      "id": {
+        "type": "integer"
+      },
+      "name": {
+        "type": "string"
+      },
+      "phone": {
+        "type": "string"
+      },
+      "status": {
+        "type": "enum",
+        "values": [
+          "draft",
+          "active",
+          "inactive"
+        ]
+      },
+      "website": {
+        "type": "string"
+      }
+    },
+    "name": "organizations",
+    "version": 1
+  },
+  "formatVersion": 1,
+  "name": "organizations"
+}
