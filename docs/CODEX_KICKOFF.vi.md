@@ -1,6 +1,6 @@
 # Codex — Initial implementation assignment for Business Assistant
 
-**Target:** `tin7117/Business-Assistant` on `main` (or a new feature branch with PR). This is a NEW repository, not `Business-System` branch `v3/native-core`. Read README, PROJECT_VISION, ARCHITECTURE, ROADMAP and IMPLEMENTATION_PLAN first.
+**Target:** `tin7117/Business-Assistant` on `main` (or a new feature branch with PR). This is a NEW repository, not `Business-System` branch `v3/native-core`. Read README, PROJECT_VISION, ARCHITECTURE, ROADMAP, IMPLEMENTATION_PLAN, **docs/RUNTIME_INFRASTRUCTURE.vi.md**, **infra/README.md**, and **.env.infrastructure.example** first. Renew infrastructure facts are now inventoried from actual compose source; verify official V3 runtime variables before writing deployable config.
 
 ## Scope: V3.0 audit + V3.1 source-only bootstrap
 1. Inspect repo, branch, status and available infrastructure documentation. Source of historical reference only: `tin7117/Business-System` frozen Renew R3b. Do not copy old 2.x runtime/plugin files, lockfiles, metadata or migration history.
