@@ -35,7 +35,7 @@ services:
       - nocobase_v3_dev_node_modules:/workspace/node_modules
       - nocobase_v3_dev_pnpm_store:/pnpm-store
       - nocobase_v3_dev_storage:/workspace/storage
-      - ./src/nocobase/config.yml:/workspace/config.yml:ro
+      - ./config.yml:/workspace/config.yml:ro
 
 volumes:
   nocobase_v3_dev_node_modules:
