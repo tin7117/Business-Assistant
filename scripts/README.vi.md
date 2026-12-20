@@ -1,7 +1,16 @@
 # Vận hành local
 
-Các script này chỉ quản lý NocoBase 3 và database `nocobase_v3`. Không script
-nào tạo lại, dừng hoặc restart PostgreSQL, Redis hay Chatwoot.
+Runtime production dùng `compose.yaml`; runtime development dùng `compose.dev.yaml` và có hạ tầng riêng hoàn toàn.
+
+Khởi động development bằng một lệnh:
+
+```bash
+docker compose -f compose.dev.yaml up --build
+```
+
+Stack dev có PostgreSQL, Redis, Chatwoot, Sidekiq và NocoBase source-mounted. Các volume dev có hậu tố `_dev`, không dùng volume production.
+
+Các script dưới đây quản lý stack mặc định từ `compose.yaml`:
 
 ```bash
 scripts/init.sh                 # kiểm tra .env, config, Compose và DB; không start
