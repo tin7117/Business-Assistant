@@ -17,6 +17,8 @@ backups/
 tmp/
 *.log
 node_modules/
+**/.agents/
+**/.claude/
 vendor/
 dist/
 coverage/
