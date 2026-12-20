@@ -5,7 +5,7 @@
         "type": "text"
       },
       "brandId": {
-        "type": "uuid"
+        "type": "integer"
       },
       "city": {
         "type": "string"
@@ -20,7 +20,7 @@
         "type": "string"
       },
       "id": {
-        "type": "uuid"
+        "type": "integer"
       },
       "name": {
         "type": "string"
@@ -31,6 +31,7 @@
       "status": {
         "type": "enum",
         "values": [
+          "draft",
           "active",
           "inactive"
         ]

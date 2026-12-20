@@ -5,13 +5,18 @@
     "checkConstraints": [],
     "columns": [
       {
-        "autoIncrement": false,
+        "autoIncrement": true,
         "columnName": "id",
-        "dataType": "uuid",
-        "nativeType": "uuid",
+        "dataType": "integer",
+        "default": {
+          "expression": "nextval('organizations_id_seq'::regclass)"
+        },
+        "integerBits": 32,
+        "nativeType": "integer",
         "nativeTypeSchema": "pg_catalog",
         "nullable": false,
-        "ordinalPosition": 1
+        "ordinalPosition": 1,
+        "unsigned": false
       },
       {
         "autoIncrement": false,
@@ -115,8 +120,8 @@
         "columnName": "status",
         "dataType": "string",
         "default": {
-          "expression": "'active'::character varying",
-          "value": "active"
+          "expression": "'draft'::character varying",
+          "value": "draft"
         },
         "length": 255,
         "lengthUnit": "characters",
@@ -131,7 +136,7 @@
       {
         "backsConstraint": {
           "kind": "primaryKey",
-          "name": "idx_organizations_id"
+          "name": "organizations_pkey"
         },
         "keys": [
           {
@@ -141,7 +146,7 @@
           }
         ],
         "method": "btree",
-        "name": "idx_organizations_id",
+        "name": "organizations_pkey",
         "unique": true
       },
       {
@@ -153,7 +158,7 @@
           }
         ],
         "method": "btree",
-        "name": "idx_organizations_id",
+        "name": "organizations_pkey",
         "unique": true
       },
       {
@@ -191,7 +196,7 @@
       "columns": [
         "id"
       ],
-      "name": "idx_organizations_id"
+      "name": "organizations_pkey"
     },
     "schema": "public",
     "tableName": "organizations",

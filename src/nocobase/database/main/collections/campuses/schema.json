@@ -5,22 +5,29 @@
     "checkConstraints": [],
     "columns": [
       {
-        "autoIncrement": false,
+        "autoIncrement": true,
         "columnName": "id",
-        "dataType": "uuid",
-        "nativeType": "uuid",
+        "dataType": "integer",
+        "default": {
+          "expression": "nextval('campuses_id_seq'::regclass)"
+        },
+        "integerBits": 32,
+        "nativeType": "integer",
         "nativeTypeSchema": "pg_catalog",
         "nullable": false,
-        "ordinalPosition": 1
+        "ordinalPosition": 1,
+        "unsigned": false
       },
       {
         "autoIncrement": false,
         "columnName": "brand_id",
-        "dataType": "uuid",
-        "nativeType": "uuid",
+        "dataType": "integer",
+        "integerBits": 32,
+        "nativeType": "integer",
         "nativeTypeSchema": "pg_catalog",
         "nullable": false,
-        "ordinalPosition": 2
+        "ordinalPosition": 2,
+        "unsigned": false
       },
       {
         "autoIncrement": false,
@@ -158,8 +165,8 @@
         "columnName": "status",
         "dataType": "string",
         "default": {
-          "expression": "'active'::character varying",
-          "value": "active"
+          "expression": "'draft'::character varying",
+          "value": "draft"
         },
         "length": 255,
         "lengthUnit": "characters",
@@ -190,6 +197,22 @@
     ],
     "indexes": [
       {
+        "backsConstraint": {
+          "kind": "primaryKey",
+          "name": "campuses_pkey"
+        },
+        "keys": [
+          {
+            "columnName": "id",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "campuses_pkey",
+        "unique": true
+      },
+      {
         "keys": [
           {
             "columnName": "brand_id",
@@ -200,22 +223,6 @@
         "method": "btree",
         "name": "idx_campuses_brand_id",
         "unique": false
-      },
-      {
-        "backsConstraint": {
-          "kind": "primaryKey",
-          "name": "idx_campuses_id"
-        },
-        "keys": [
-          {
-            "columnName": "id",
-            "nulls": "last",
-            "order": "asc"
-          }
-        ],
-        "method": "btree",
-        "name": "idx_campuses_id",
-        "unique": true
       },
       {
         "backsConstraint": {
@@ -257,7 +264,7 @@
       "columns": [
         "id"
       ],
-      "name": "idx_campuses_id"
+      "name": "campuses_pkey"
     },
     "schema": "public",
     "tableName": "campuses",

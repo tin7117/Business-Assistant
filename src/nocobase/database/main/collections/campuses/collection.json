@@ -5,7 +5,7 @@
         "fields": [
           "id"
         ],
-        "name": "idx_campuses_id",
+        "name": "campuses_pkey",
         "type": "primary"
       },
       {
@@ -39,26 +39,31 @@
     },
     "fields": [
       {
-        "autoIncrement": false,
+        "autoIncrement": true,
         "db": {
-          "nativeType": "uuid",
+          "defaultExpression": "nextval('campuses_id_seq'::regclass)",
+          "integerBits": 32,
+          "nativeType": "integer",
           "nativeTypeSchema": "pg_catalog",
-          "physicalDataType": "uuid"
+          "physicalDataType": "integer"
         },
         "name": "id",
         "nullable": false,
-        "type": "uuid"
+        "type": "integer",
+        "unsigned": false
       },
       {
         "autoIncrement": false,
         "db": {
-          "nativeType": "uuid",
+          "integerBits": 32,
+          "nativeType": "integer",
           "nativeTypeSchema": "pg_catalog",
-          "physicalDataType": "uuid"
+          "physicalDataType": "integer"
         },
         "name": "brandId",
         "nullable": false,
-        "type": "uuid"
+        "type": "integer",
+        "unsigned": false
       },
       {
         "autoIncrement": false,
@@ -210,18 +215,19 @@
           "characterSet": "UTF8",
           "collation": "default",
           "collationSchema": "pg_catalog",
-          "defaultExpression": "'active'::character varying",
+          "defaultExpression": "'draft'::character varying",
           "lengthUnit": "characters",
           "nativeType": "character varying(255)",
           "nativeTypeSchema": "pg_catalog",
           "physicalDataType": "string"
         },
-        "defaultValue": "active",
+        "defaultValue": "draft",
         "length": 255,
         "name": "status",
         "nullable": false,
         "type": "enum",
         "values": [
+          "draft",
           "active",
           "inactive"
         ]

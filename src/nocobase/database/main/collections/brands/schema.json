@@ -5,22 +5,29 @@
     "checkConstraints": [],
     "columns": [
       {
-        "autoIncrement": false,
+        "autoIncrement": true,
         "columnName": "id",
-        "dataType": "uuid",
-        "nativeType": "uuid",
+        "dataType": "integer",
+        "default": {
+          "expression": "nextval('brands_id_seq'::regclass)"
+        },
+        "integerBits": 32,
+        "nativeType": "integer",
         "nativeTypeSchema": "pg_catalog",
         "nullable": false,
-        "ordinalPosition": 1
+        "ordinalPosition": 1,
+        "unsigned": false
       },
       {
         "autoIncrement": false,
         "columnName": "organization_id",
-        "dataType": "uuid",
-        "nativeType": "uuid",
+        "dataType": "integer",
+        "integerBits": 32,
+        "nativeType": "integer",
         "nativeTypeSchema": "pg_catalog",
         "nullable": false,
-        "ordinalPosition": 2
+        "ordinalPosition": 2,
+        "unsigned": false
       },
       {
         "autoIncrement": false,
@@ -112,8 +119,8 @@
         "columnName": "status",
         "dataType": "string",
         "default": {
-          "expression": "'active'::character varying",
-          "value": "active"
+          "expression": "'draft'::character varying",
+          "value": "draft"
         },
         "length": 255,
         "lengthUnit": "characters",
@@ -146,7 +153,7 @@
       {
         "backsConstraint": {
           "kind": "primaryKey",
-          "name": "idx_brands_id"
+          "name": "brands_pkey"
         },
         "keys": [
           {
@@ -156,7 +163,7 @@
           }
         ],
         "method": "btree",
-        "name": "idx_brands_id",
+        "name": "brands_pkey",
         "unique": true
       },
       {
@@ -168,7 +175,7 @@
           }
         ],
         "method": "btree",
-        "name": "idx_brands_id",
+        "name": "brands_pkey",
         "unique": true
       },
       {
@@ -223,7 +230,7 @@
       "columns": [
         "id"
       ],
-      "name": "idx_brands_id"
+      "name": "brands_pkey"
     },
     "schema": "public",
     "tableName": "brands",

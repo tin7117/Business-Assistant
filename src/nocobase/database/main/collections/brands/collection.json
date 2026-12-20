@@ -5,7 +5,7 @@
         "fields": [
           "id"
         ],
-        "name": "idx_brands_id",
+        "name": "brands_pkey",
         "type": "primary"
       },
       {
@@ -38,7 +38,7 @@
           "id"
         ],
         "mode": "index",
-        "name": "idx_brands_id",
+        "name": "brands_pkey",
         "type": "unique"
       }
     ],
@@ -47,26 +47,31 @@
     },
     "fields": [
       {
-        "autoIncrement": false,
+        "autoIncrement": true,
         "db": {
-          "nativeType": "uuid",
+          "defaultExpression": "nextval('brands_id_seq'::regclass)",
+          "integerBits": 32,
+          "nativeType": "integer",
           "nativeTypeSchema": "pg_catalog",
-          "physicalDataType": "uuid"
+          "physicalDataType": "integer"
         },
         "name": "id",
         "nullable": false,
-        "type": "uuid"
+        "type": "integer",
+        "unsigned": false
       },
       {
         "autoIncrement": false,
         "db": {
-          "nativeType": "uuid",
+          "integerBits": 32,
+          "nativeType": "integer",
           "nativeTypeSchema": "pg_catalog",
-          "physicalDataType": "uuid"
+          "physicalDataType": "integer"
         },
         "name": "organizationId",
         "nullable": false,
-        "type": "uuid"
+        "type": "integer",
+        "unsigned": false
       },
       {
         "autoIncrement": false,
@@ -168,18 +173,19 @@
           "characterSet": "UTF8",
           "collation": "default",
           "collationSchema": "pg_catalog",
-          "defaultExpression": "'active'::character varying",
+          "defaultExpression": "'draft'::character varying",
           "lengthUnit": "characters",
           "nativeType": "character varying(255)",
           "nativeTypeSchema": "pg_catalog",
           "physicalDataType": "string"
         },
-        "defaultValue": "active",
+        "defaultValue": "draft",
         "length": 255,
         "name": "status",
         "nullable": false,
         "type": "enum",
         "values": [
+          "draft",
           "active",
           "inactive"
         ]
@@ -207,7 +213,7 @@
         "fields": [
           "id"
         ],
-        "name": "idx_brands_id",
+        "name": "brands_pkey",
         "order": {
           "id": "asc"
         },

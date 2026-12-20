@@ -11,13 +11,13 @@
         "type": "string"
       },
       "id": {
-        "type": "uuid"
+        "type": "integer"
       },
       "name": {
         "type": "string"
       },
       "organizationId": {
-        "type": "uuid"
+        "type": "integer"
       },
       "phone": {
         "type": "string"
@@ -25,6 +25,7 @@
       "status": {
         "type": "enum",
         "values": [
+          "draft",
           "active",
           "inactive"
         ]
