@@ -19,13 +19,13 @@ Baseline NocoBase: pinned V3 Core `88bc9ebbfea34933a713c04926267786f1cb3378`.
 | Native auto-ID | PASS | native `increments()` generated IDs without caller-supplied IDs |
 | Schema reproducibility | PASS | two clean disposable databases passed schema and CRUD smoke tests |
 | V3.2-A | PASS | native schema, constraints and CRUD reproduced |
-| Native admin UI | PASS (code-first build) | three client routes registered and production build passed |
-| UI reproducibility | NOT_RUN | code-first source is version-controlled; second-runtime browser verification pending |
+| Native admin UI | PASS | three client routes registered; typecheck/build passed |
+| UI reproducibility | PASS | same image/migration/seed passed on disposable runtimes #1 and #2 |
 | V2 seed source | PASS | `Business-System/docs/planning/R1_NATIVE_MODEL.json`, cross-check `scripts/r1-identity-seed.mjs` |
 | Seed import | PASS | 1 organization, 1 brand, 5 campuses; original `draft` preserved |
 | Seed idempotency | PASS | second run kept counts at 1/1/5 |
 | Infrastructure integrity | PASS | existing runtime health unchanged |
-| Final V3.2 | NOT_READY | authenticated browser CRUD verification pending |
+| Final V3.2 | READY | Gate 4 browser and second-runtime verification passed |
 
 ## Important limitation
 
@@ -41,7 +41,21 @@ V2 seed was imported with `draft` preserved. Seed is versioned in `seeds/organiz
 
 ## Gate 4 code-first implementation
 
-Per owner decision, Gate 4 uses official code-first client contributions. The Organization plugin registers `/organizations`, `/brands` and `/campuses` through `defineClientPlugin` and `defineAppRoutes`; pages use the existing workspace `Button` and `Input` components and call `/api/{collection}/{action}` Repository routes. Typecheck and production build PASS. Playwright reached the disposable runtime login page, but the synthetic admin session was not established, so authenticated browser CRUD remains `BLOCKED` and no PASS is claimed.
+Per owner decision, Gate 4 uses official code-first client contributions. The Organization plugin registers `/organizations`, `/brands` and `/campuses` through `defineClientPlugin` and `defineAppRoutes`; pages use the existing workspace `Button` and `Input` components and call `/api/{collection}/{action}` Repository routes. Typecheck, production build and authenticated Playwright CRUD PASS on both disposable runtimes.
+
+## Browser evidence — Gate 4 completion
+
+Authentication was verified from installed source `@nocobase/app-plugin-authentication/dist/server/testing.js`: official route is `POST /api/auth/sign-in/username` with `{ username, password }`; Better Auth returns `set-cookie: __Secure-main-13000.session_token=...`. Playwright used this official route in-page, then retained the browser cookie.
+
+Runtime #1 (`127.0.0.1:13024`, isolated database): seed counts `1/1/5`; all three pages loaded seeded records; Organization create/reload PASS; Brand Organization selector/create/reload PASS; Campus Brand selector/create/reload PASS.
+
+Runtime #2 (`127.0.0.1:13025`, clean isolated database): identical seed counts and the same Playwright results. Trace summary:
+
+```json
+{"organizations":{"title":"Organizations","hasExpected":true},"brands":{"title":"Brands","hasExpected":true},"campuses":{"title":"Campuses","hasExpected":true},"organizationCreate":true,"brandCreateAndParent":true,"campusCreateAndParent":true}
+```
+
+The browser smoke script is `scripts/gate4-browser-smoke.mjs`. Both disposable runtimes were cleaned after evidence capture. Existing runtime health remained HTTP 200.
 
 ## Cleanup
 
