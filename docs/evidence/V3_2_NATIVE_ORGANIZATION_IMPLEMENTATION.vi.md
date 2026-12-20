@@ -77,6 +77,12 @@ Rerun:  organizations=1, brands=1, campuses=5
 
 Kết luận: demo runtime đã có Organization Foundation seed đầy đủ, giữ nguyên status `draft`, quan hệ Organization → Brand → Campus hợp lệ và seed idempotent.
 
+## Admin UI completion follow-up
+
+Commit `cdd22ec` bổ sung cho ba trang code-first: relation columns hiển thị `code — name` thay vì ID, detail panel, edit form, delete action có confirmation, refresh sau mutation, required parent validation và hiển thị lỗi backend (bao gồm parent-delete restriction). Typecheck và production build đã PASS.
+
+Browser CRUD UAT sau thay đổi này chưa chạy trên demo runtime; seed records không bị sửa. Cần owner chạy manual UAT hoặc cấp phép disposable browser run trước khi đánh dấu các acceptance case mới là PASS.
+
 ## Cleanup
 
 Runtime disposable vẫn được giữ tạm để tái kiểm tra; chưa triển khai vào demo runtime. Sau khi owner xác nhận evidence, có thể dọn container/database/volume disposable.
