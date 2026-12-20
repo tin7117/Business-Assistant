@@ -5,10 +5,10 @@ Runtime production dùng `compose.yaml`; runtime development dùng `compose.dev.
 Khởi động development bằng một lệnh:
 
 ```bash
-docker compose -f compose.dev.yaml up --build
+docker compose -f compose.yaml -f compose.dev.yaml up --build nocobase
 ```
 
-Stack dev có PostgreSQL, Redis, Chatwoot, Sidekiq và NocoBase source-mounted. Các volume dev có hậu tố `_dev`, không dùng volume production.
+Lệnh trên chỉ start NocoBase source-mounted và dependency `nocobase-db`; không start Chatwoot, Redis hoặc Sidekiq. Các volume dev có hậu tố `_dev`, không dùng volume production.
 
 Các script dưới đây quản lý stack mặc định từ `compose.yaml`:
 
