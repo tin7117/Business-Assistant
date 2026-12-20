@@ -43,6 +43,18 @@ Không tạo Space bằng collection tùy biến hoặc import FAQ trong bước
 - Mở `/main/knowledge` và xác nhận `GET /api/knowledge/spaces` trả HTTP 200.
 - Chỉ sau khi UI hoạt động mới tạo folders/articles hoặc import dữ liệu đã được duyệt.
 
+## Knowledge seed từ Business-System V2
+
+`seeds/knowledge-native.json` là manifest V3 được chuẩn hóa từ `knowledge_ready.json` của Business-System V2:
+
+- 78 FAQ ready;
+- giữ `external_id`, `topic`, `source_ids` và campus codes;
+- chuyển `question + answer` thành `title/content`;
+- tất cả giữ trạng thái `pending_review`;
+- không bao gồm 30 FAQ blocked, admin notes hoặc source URLs.
+
+Seed này chỉ được apply sau khi Owner duyệt import. Trước khi apply phải kiểm tra đủ Space theo `organization/brand/campus`, backup database và validate parent codes; không tự động publish hoặc tạo embeddings.
+
 ## Evidence Development
 
 Triển khai Space Mapping trên Development phải backup `nocobase_v3` trước khi restart NocoBase. Chỉ restart service `nocobase`; không restart Chatwoot, Gateway, Redis hoặc Sidekiq. Sau restart xác nhận `GET /api/knowledge/spaces`, `GET /api/knowledge/indexing` và `GET /api/knowledge/proposals` trả HTTP 200. Không coi Space provisioning là bằng chứng rằng Folder/Article CRUD đã được kiểm thử; hai thao tác đó cần authenticated browser UAT riêng.
