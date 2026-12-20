@@ -49,3 +49,19 @@ file), sau đó kiểm tra digest và cấu hình `NOCOBASE_IMAGE` tương ứng
 
 Không đọc hoặc commit `.env`, không dùng credential thật trong validation, và
 không tác động service/runtime hiện hữu.
+
+## Dev runtime verification
+
+Sau khi được owner yêu cầu khởi tạo dev runtime:
+
+- Image local được build lại với `@nocobase/db-postgres` và lockfile đồng bộ.
+- Database mới `nocobase_v3` được tạo trong PostgreSQL hiện hữu; database legacy
+  không bị tác động.
+- `node dist/cli/index.js config check --connect`: PASS.
+- Container `business-assistant-nocobase-1`: running, health `healthy`.
+- `GET http://127.0.0.1:13000/main/api/healthz`: PASS, trả `ok: true`.
+- Database `nocobase_v3`: 48 bảng public sau lần khởi tạo đầu tiên.
+- Không restart Redis, Chatwoot hoặc ngrok/cloudflared.
+
+Runtime đã được khởi tạo ở Development; chưa cấu hình nghiệp vụ hoặc migrate dữ
+liệu từ hệ thống cũ.
