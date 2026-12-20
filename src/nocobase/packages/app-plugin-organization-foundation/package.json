@@ -4,6 +4,12 @@
   "version": "0.1.0",
   "type": "module",
   "sideEffects": false,
+  "imports": {
+    "#components/*": {
+      "development": "../../client/components/*.js",
+      "default": "../../client/components/*.js"
+    }
+  },
   "exports": {
     "./client": {
       "types": "./client/index.ts",
