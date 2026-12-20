@@ -25,6 +25,7 @@ const organizationRoutes = defineRepositoryApiRoutes({
     { name: 'organizations', actions: crudActions, policy: crudPolicy },
     { name: 'brands', actions: crudActions, policy: crudPolicy },
     { name: 'campuses', actions: crudActions, policy: crudPolicy },
+    { name: 'knowledgeDocumentMetadata', actions: crudActions, policy: crudPolicy },
   ],
 });
 
@@ -33,6 +34,7 @@ const plugin: AppServerPlugin = defineServerPlugin({
   packageName: '@business-assistant/app-plugin-organization-foundation',
   serviceProviders: [KnowledgeAccessProvider],
   routes: [organizationRoutes],
+  database: { migrations: './database/migrations' },
 });
 
 export default plugin;
