@@ -45,4 +45,5 @@ container without approval.
 - `SOURCE_PASS`: plugin package and exports prepared.
 - `SOURCE_VERIFIED`: registration roots and production export convention.
 - `RUNTIME_PASS`: `NOT_RUN` — current runtime was not restarted.
-- `BUILD_PASS`: pending generated application workspace integration.
+- `BUILD_PASS`: `BLOCKED` pending generated application workspace integration;
+  official scaffold download did not complete.
