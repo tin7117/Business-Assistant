@@ -36,7 +36,7 @@ Chọn **Option B — Native Collections + Native CRUD/UI**.
 
 `brand` required `belongsTo brands`, `code`, `name`, `address`, `city`, `district`, `ward`, `phone`, `email`, `timezone` default `Asia/Ho_Chi_Minh`, `status`. Composite unique `(brand, code)`. Không duplicate `organization_id`.
 
-`BLOCKED`: The installed NocoBase 3 release set exposes routing/layout primitives but does not include a Page Designer, Table Block, Form Block, Detail Block or persisted native admin-page configuration API. Building the requested pages would require custom UI code or undocumented metadata writes, both prohibited by the task.
+`DECIDED`: Per owner decision, Gate 4 is redefined for NocoBase 3 code-first UI. The Organization plugin contributes React/TypeScript pages through the official `defineClientPlugin` / `defineAppRoutes` APIs, using the workspace shadcn-style `Button` and `Input` components and native Repository API routes. This is a code-first page contribution, not a custom UI framework or metadata writer.
 
 ## Gate 1 audit — 20-12-2026
 
