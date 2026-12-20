@@ -39,7 +39,9 @@ const clientPlugins: AppClientPlugins = defineClientPlugins([
   file(),
   scheduler(),
   organizationFoundation(),
-  knowledge(),
+  // Organization Foundation owns the single /knowledge route and composes the
+  // native KnowledgePage with the entity Space selector.
+  knowledge({ routes: false }),
 ]);
 
 export default clientPlugins;
