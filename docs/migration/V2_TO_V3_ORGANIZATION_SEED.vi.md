@@ -30,4 +30,6 @@ The authoritative V2 source consistently uses `draft` for the organization, bran
 
 No records are imported by this document alone.
 
+V3.2 owner acceptance does not change this mapping. Reconciliation of the complete five-campus seed against the current dev database is deferred and this document remains source mapping only.
+
 `STATUS_MAPPING_RESOLVED`: source vocabulary is `draft`; no automatic mapping was applied. Seed asset: `seeds/organization-foundation.json`. Execution: `node scripts/seed-organization-foundation.mjs <base-api-url>`.

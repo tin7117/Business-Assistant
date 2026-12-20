@@ -1,6 +1,6 @@
 # ADR V3.2 — Native Organization Foundation
 
-Status: `DECIDED`; Gate 1 passed in disposable validation.
+Status: `PASS_OWNER_ACCEPTED`; owner accepted on 20-12-2026.
 
 ## Context
 
