@@ -1,0 +1,47 @@
+# Business Assistant — independent NocoBase 3 application Compose
+# Existing PostgreSQL/Redis/Chatwoot/Sidekiq remain owned by Business-System's
+# infrastructure Compose project. Do not duplicate or recreate those services.
+#
+# Before first start:
+# 1. Stop ONLY the old NocoBase 2 app (NOT the infrastructure project).
+# 2. Verify external network name and that port 13000 is free.
+# 3. Verify official NocoBase 3 Core image, env schema, startup command,
+#    internal HTTP port and persistent storage path from pinned source.
+# 4. Provide a valid .env (never commit secrets).
+# 5. Obtain owner approval before starting/migrating.
+#
+# This file is a transition TEMPLATE, not an independently validated V3 deployment.
+name: business-assistant
+
+services:
+  nocobase:
+    image: ${NOCOBASE_V3_IMAGE:?Set verified official NocoBase 3 Core image and tag}
+    restart: unless-stopped
+    init: true
+    environment:
+      # Environment variable names must be verified against NocoBase 3 Core.
+      # These are copied from the NocoBase 2 Renew configuration as candidate
+      # values only. Codex must adapt them before deployment.
+      APP_KEY: ${NOCOBASE_APP_KEY:?Set a NEW V3 application key}
+      ENCRYPTION_FIELD_KEY: ${NOCOBASE_ENCRYPTION_KEY:?Set a NEW V3 encryption key}
+      DB_DIALECT: postgres
+      DB_HOST: nocobase-db
+      DB_PORT: "5432"
+      DB_DATABASE: nocobase_v3
+      DB_USER: ${NOCOBASE_DB_USER:-nocobase}
+      DB_PASSWORD: ${NOCOBASE_DB_PASSWORD:?Set DB password for nocobase_v3}
+      TZ: Asia/Ho_Chi_Minh
+    ports:
+      - "127.0.0.1:${NOCOBASE_PORT:-13000}:${NOCOBASE_V3_CONTAINER_PORT:?Verify NocoBase 3 internal HTTP port}"
+    volumes:
+      - nocobase_v3_storage:${NOCOBASE_V3_STORAGE_PATH:?Verify NocoBase 3 persistent storage path}
+    networks:
+      - shared_infrastructure
+
+networks:
+  shared_infrastructure:
+    external: true
+    name: ${SHARED_DOCKER_NETWORK:-business-system_default}
+
+volumes:
+  nocobase_v3_storage:
