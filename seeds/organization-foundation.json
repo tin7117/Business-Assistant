@@ -1,0 +1,11 @@
+{
+  "organizations": [{"code":"BUSY_BEES","name":"Busy Bees","status":"draft"}],
+  "brands": [{"code":"SMALL_WONDER","name":"Small Wonder","organization_code":"BUSY_BEES","status":"draft"}],
+  "campuses": [
+    {"code":"QUAN_4","brand_code":"SMALL_WONDER","name":"Vĩnh Hội","status":"draft","address":"Tầng trệt chung cư De La Sol, Số 1 Tôn Thất Thuyết","ward":"Vĩnh Hội","city":"Thành phố Hồ Chí Minh","email":"admissions.vn@smallwonderpreschool.com"},
+    {"code":"THU_DUC","brand_code":"SMALL_WONDER","name":"Hiệp Bình","status":"draft","address":"Tầng 3, tòa tháp The Bliss (Tháp B, B3.01–B3.08), chung cư Urban Green, Số 1 Đường số 6","ward":"Hiệp Bình","city":"Thành phố Hồ Chí Minh","phone":"0973 000 819"},
+    {"code":"GO_VAP","brand_code":"SMALL_WONDER","name":"An Hội Đông","status":"draft","address":"616/36 Đường Lê Đức Thọ","ward":"An Hội Đông","city":"Thành phố Hồ Chí Minh","phone":"0287 779 6431","email":"admissions.vn@smallwonderpreschool.com","timezone":"Asia/Ho_Chi_Minh"},
+    {"code":"BINH_LOI","brand_code":"SMALL_WONDER","name":"Bình Lợi Trung","status":"draft","address":"102 Bình Lợi","ward":"Bình Lợi Trung","city":"Thành phố Hồ Chí Minh","email":"admissions.vn@smallwonderpreschool.com"},
+    {"code":"BINH_THANH","brand_code":"SMALL_WONDER","name":"Thạnh Mỹ Tây","status":"draft","address":"591 Điện Biên Phủ","ward":"Thạnh Mỹ Tây","city":"Thành phố Hồ Chí Minh","email":"admissions.vn@smallwonderpreschool.com"}
+  ]
+}

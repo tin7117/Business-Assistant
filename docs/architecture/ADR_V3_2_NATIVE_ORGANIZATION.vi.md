@@ -1,6 +1,6 @@
 # ADR V3.2 — Native Organization Foundation
 
-Status: `DECIDED` for implementation review; implementation is restricted to disposable environments. Gate 1 remains blocked by native ID behavior.
+Status: `DECIDED`; Gate 1 passed in disposable validation.
 
 ## Context
 
@@ -40,9 +40,9 @@ Chọn **Option B — Native Collections + Native CRUD/UI**.
 
 ## Gate 1 audit — 20-12-2026
 
-`BLOCKED`: `defineRepositoryApiRoutes()` is a thin native adapter over `databaseManagerToken.repository()` (installed source: `@nocobase/app-server/dist/router/repository-routes.js`). It is not a custom CRUD framework. However, `createOne` does not auto-populate a missing primary-key value for migration-defined UUID/string fields. Runtime evidence: `POST /api/organizations/createOne` without `values.id` returned HTTP 500 with PostgreSQL `null value in column "id"`. Supplying an explicit UUID succeeds. No custom ID hook was added.
+`VERIFIED`: `defineRepositoryApiRoutes()` is a thin native adapter over `databaseManagerToken.repository()` (installed source: `@nocobase/app-server/dist/router/repository-routes.js`). The three collections use native `increments()` primary keys. Runtime `createOne` calls without `values.id` generated IDs and preserved parent foreign keys in two clean disposable databases.
 
-`BLOCKED`: V2 authoritative seed uses `draft`; the current schema only has `active/inactive`, so no automatic mapping was applied.
+`VERIFIED`: V2 authoritative seed consistently uses `draft`; V3 preserves `draft`, `active` and `inactive` without remapping.
 
 ## V2 seed strategy
 

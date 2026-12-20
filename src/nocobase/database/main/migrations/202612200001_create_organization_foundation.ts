@@ -5,7 +5,7 @@ const migration: MigrationDefinition = defineMigration({
 
   async up({ builder }) {
     await builder.createCollection('organizations', (collection) => {
-      collection.uuid('id').primary();
+      collection.increments('id').primary();
       collection.string('code', { length: 64 }).notNull();
       collection.string('name', { length: 255 }).notNull();
       collection.text('description').nullable();
@@ -13,18 +13,18 @@ const migration: MigrationDefinition = defineMigration({
       collection.string('email', { length: 255 }).nullable();
       collection.string('phone', { length: 64 }).nullable();
       collection.text('address').nullable();
-      collection.enum('status', { values: ['active', 'inactive'] as const }).notNull().defaultTo('active');
+      collection.enum('status', { values: ['draft', 'active', 'inactive'] as const }).notNull().defaultTo('draft');
       collection.unique('code', { name: 'uq_organizations_code' });
     });
 
     await builder.createCollection('brands', (collection) => {
-      collection.uuid('id').primary();
-      collection.uuid('organizationId').notNull();
+      collection.increments('id').primary();
+      collection.integer('organizationId').notNull();
       collection
         .belongsTo('organization', 'organizations')
         .targetKey('id')
         .foreignKey('organizationId')
-        .foreignKeyType('uuid')
+        .foreignKeyType('integer')
         .constraints(true)
         .onDelete('restrict')
         .index();
@@ -34,18 +34,18 @@ const migration: MigrationDefinition = defineMigration({
       collection.string('website', { length: 512 }).nullable();
       collection.string('email', { length: 255 }).nullable();
       collection.string('phone', { length: 64 }).nullable();
-      collection.enum('status', { values: ['active', 'inactive'] as const }).notNull().defaultTo('active');
+      collection.enum('status', { values: ['draft', 'active', 'inactive'] as const }).notNull().defaultTo('draft');
       collection.unique(['organizationId', 'code'], { name: 'uq_brands_organization_code' });
     });
 
     await builder.createCollection('campuses', (collection) => {
-      collection.uuid('id').primary();
-      collection.uuid('brandId').notNull();
+      collection.increments('id').primary();
+      collection.integer('brandId').notNull();
       collection
         .belongsTo('brand', 'brands')
         .targetKey('id')
         .foreignKey('brandId')
-        .foreignKeyType('uuid')
+        .foreignKeyType('integer')
         .constraints(true)
         .onDelete('restrict')
         .index();
@@ -58,7 +58,7 @@ const migration: MigrationDefinition = defineMigration({
       collection.string('phone', { length: 64 }).nullable();
       collection.string('email', { length: 255 }).nullable();
       collection.string('timezone', { length: 64 }).notNull().defaultTo('Asia/Ho_Chi_Minh');
-      collection.enum('status', { values: ['active', 'inactive'] as const }).notNull().defaultTo('active');
+      collection.enum('status', { values: ['draft', 'active', 'inactive'] as const }).notNull().defaultTo('draft');
       collection.unique(['brandId', 'code'], { name: 'uq_campuses_brand_code' });
     });
   },

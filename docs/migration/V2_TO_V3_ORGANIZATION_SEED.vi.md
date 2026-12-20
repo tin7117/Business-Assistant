@@ -22,7 +22,7 @@ The source is `Business-System/docs/planning/R1_NATIVE_MODEL.json`, cross-checke
 
 ## Important status decision
 
-The authoritative V2 source uses `draft`, while the approved V3 schema uses only `active`/`inactive`. This is an unresolved semantic mismatch. It must be decided before applying the seed; the implementation must not silently convert `draft` to `active` because that would change publication/lifecycle meaning. Seed import is therefore `SEED_SOURCE_BLOCKED` until the owner chooses a mapping or approves adding `draft` to the V3 status enum.
+The authoritative V2 source consistently uses `draft` for the organization, brand and five campuses. V3 now preserves the vocabulary `draft`/`active`/`inactive`; no status is remapped.
 
 ## Expected hierarchy cross-check
 
@@ -30,4 +30,4 @@ The authoritative V2 source uses `draft`, while the approved V3 schema uses only
 
 No records are imported by this document alone.
 
-`STATUS_MAPPING_BLOCKED`: source vocabulary is `draft`; no automatic mapping was applied. `SEED_NOT_RUN`: native auto-ID is also blocked because `createOne` requires an explicit `values.id` in this release/runtime.
+`STATUS_MAPPING_RESOLVED`: source vocabulary is `draft`; no automatic mapping was applied. Seed asset: `seeds/organization-foundation.json`. Execution: `node scripts/seed-organization-foundation.mjs <base-api-url>`.
