@@ -19,8 +19,8 @@ Baseline NocoBase: pinned V3 Core `88bc9ebbfea34933a713c04926267786f1cb3378`.
 | Native auto-ID | PASS | native `increments()` generated IDs without caller-supplied IDs |
 | Schema reproducibility | PASS | two clean disposable databases passed schema and CRUD smoke tests |
 | V3.2-A | PASS | native schema, constraints and CRUD reproduced |
-| Native admin UI | NOT_RUN | chưa có verified Page/UI blueprint trên NocoBase 3 |
-| UI reproducibility | NOT_RUN | phụ thuộc UI verification |
+| Native admin UI | BLOCKED | installed release has no verified Page Designer/Table/Form/Detail block capability |
+| UI reproducibility | BLOCKED | no supported persisted native UI configuration mechanism found |
 | V2 seed source | PASS | `Business-System/docs/planning/R1_NATIVE_MODEL.json`, cross-check `scripts/r1-identity-seed.mjs` |
 | Seed import | PASS | 1 organization, 1 brand, 5 campuses; original `draft` preserved |
 | Seed idempotency | PASS | second run kept counts at 1/1/5 |
@@ -38,6 +38,10 @@ Source audit: `@nocobase/app-server/dist/router/repository-routes.js` gọi nati
 ## Seed decision
 
 V2 seed was imported with `draft` preserved. Seed is versioned in `seeds/organization-foundation.json` and executed by `scripts/seed-organization-foundation.mjs`.
+
+## Gate 4 capability blocker
+
+Source audit searched the installed release under `src/nocobase/node_modules/@nocobase` and the application packages. No Page Designer, `TableBlock`, `FormBlock`, `DetailBlock`, `DataBlock`, or native UI schema persistence API is present. The app has route/layout primitives only. Therefore native Organizations/Brands/Campuses pages cannot be created under the task constraints without introducing custom React pages or undocumented metadata writes. Browser verification was not run because there is no supported native page to verify.
 
 ## Cleanup
 

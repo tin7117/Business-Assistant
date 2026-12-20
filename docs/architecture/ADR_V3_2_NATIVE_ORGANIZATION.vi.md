@@ -36,7 +36,7 @@ Chọn **Option B — Native Collections + Native CRUD/UI**.
 
 `brand` required `belongsTo brands`, `code`, `name`, `address`, `city`, `district`, `ward`, `phone`, `email`, `timezone` default `Asia/Ho_Chi_Minh`, `status`. Composite unique `(brand, code)`. Không duplicate `organization_id`.
 
-`TO_VERIFY`: Parent deletion behavior and native UI relation selectors must be verified against the isolated runtime before the Gate A decision.
+`BLOCKED`: The installed NocoBase 3 release set exposes routing/layout primitives but does not include a Page Designer, Table Block, Form Block, Detail Block or persisted native admin-page configuration API. Building the requested pages would require custom UI code or undocumented metadata writes, both prohibited by the task.
 
 ## Gate 1 audit — 20-12-2026
 
@@ -60,5 +60,5 @@ Stable codes and explicit parent relations allow future Knowledge relations to O
 
 - `DECIDED`: native schema and constraints are source-defined.
 - `TO_VERIFY`: CRUD, association traversal, delete restriction and duplicate rejection in isolated runtime.
-- `TO_VERIFY`: native UI and UI portability.
+- `BLOCKED`: native UI and UI portability; no supported page/block configuration capability was found in the installed release.
 - `DEFERRED`: Knowledge, ACL isolation, Chatwoot and schedules.
