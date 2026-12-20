@@ -25,7 +25,7 @@ services:
       APP_SERVER_HOST: 0.0.0.0
       APP_SERVER_PORT: "13000"
       APP_CONFIG_FILE: /app/config.yml
-      SECRETS_KEYS: ${NOCOBASE_ENCRYPTION_KEY:?Set a new application secrets key}
+      SECRETS_KEYS: 1:${NOCOBASE_ENCRYPTION_KEY:?Set a new application secrets key}
       DB_DIALECT: postgres
       DB_HOST: nocobase-db
       DB_PORT: "5432"
