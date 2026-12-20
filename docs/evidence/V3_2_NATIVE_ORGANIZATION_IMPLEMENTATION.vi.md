@@ -83,6 +83,12 @@ Commit `cdd22ec` bổ sung cho ba trang code-first: relation columns hiển th�
 
 Browser CRUD UAT sau thay đổi này chưa chạy trên demo runtime; seed records không bị sửa. Cần owner chạy manual UAT hoặc cấp phép disposable browser run trước khi đánh dấu các acceptance case mới là PASS.
 
+## Shadcn UI upgrade
+
+Ba trang đã được nâng cấp trong `src/nocobase/packages/app-plugin-organization-foundation/client/pages/organization-pages.tsx` bằng các primitive có sẵn của workspace: `Dialog`, `Sheet`, `Select`, `Label`, `Badge`, `Button` và `Input`. API Repository, validation quan hệ cha-con và route không thay đổi. UI hiện có header tìm kiếm/Create, form tạo-sửa trong Dialog, bảng semantic có Badge trạng thái, detail trong Sheet và Dialog xác nhận xoá.
+
+Validation source: `pnpm typecheck` PASS; `pnpm build` PASS. Build chỉ tạo artifact source, không deploy và không restart runtime hiện hữu theo phạm vi task. Workspace chưa có primitive `AlertDialog`; Dialog được dùng cho confirmation, giữ cùng hành vi modal và keyboard accessibility.
+
 ## Cleanup
 
 Runtime disposable vẫn được giữ tạm để tái kiểm tra; chưa triển khai vào demo runtime. Sau khi owner xác nhận evidence, có thể dọn container/database/volume disposable.
