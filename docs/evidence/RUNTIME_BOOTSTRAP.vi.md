@@ -30,16 +30,20 @@ Business-Assistant.
 
 - Chưa chạy `docker compose up`.
 - Chưa chạy migration hoặc ghi database.
-- Chưa build image vì repository Business-Assistant chưa có generated app
-  scaffold/lockfile; registry package NocoBase 3 không hoàn tất tải trong môi
-  trường này.
+- Đã build image thành công từ source chính thức, không dùng image NocoBase
+  không xác minh:
+  `business-assistant:nocobase3-bootstrap`
+- Build command:
+  `docker build --platform linux/amd64 -f packages/templates/app-template-default/Dockerfile --build-arg APP_DIR=packages/templates/app-template-default -t business-assistant:nocobase3-bootstrap .`
+- Build result: PASS; client/server build, production dependency packaging và
+  relocatable runtime đều hoàn tất.
 - Chưa kiểm tra runtime kết nối PostgreSQL/Redis.
 
 ## Blocker còn lại
 
-Cần tạo app scaffold chính thức bằng `pnpm create @nocobase/app@beta` từ
-`npm.nocobase.ai`, hoặc owner cung cấp artifact/registry mirror đã được xác
-minh. Không được thay bằng image/tag tự đặt tên.
+Image hiện là local build artifact từ checkout chính thức. Trước deployment
+cần owner quyết định cách phân phối image (local daemon, registry hoặc tar
+file), sau đó kiểm tra digest và cấu hình `NOCOBASE_IMAGE` tương ứng.
 
 ## Safety
 
