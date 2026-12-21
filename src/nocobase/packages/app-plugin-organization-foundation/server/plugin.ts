@@ -5,6 +5,7 @@ import { addRepositoryRequestConstraint, defineApiRoutes, defineRepositoryApiRou
 import { Hono } from 'hono';
 import { databaseManagerToken } from '@nocobase/db';
 import { authorizationToken } from '@nocobase/app-plugin-authorization/server';
+import { authenticationToken } from '@nocobase/app-plugin-authentication';
 import { KnowledgeAccessProvider } from './knowledge-access.js';
 
 const crudActions = {
@@ -39,8 +40,9 @@ const organizationRepositoryRoutes = defineRepositoryApiRoutes({
 const securedRepositories = new Set(['organizations', 'brands', 'campuses', 'campusSchedules']);
 const securedOrganizationRoutes = defineApiRoutes<AppPluginApplication>(async (app) => {
   const router = new Hono();
+  const authentication = app.container.resolve(authenticationToken);
   const authorization = app.container.resolve(authorizationToken);
-  router.use('*', authorization.middleware());
+  router.use('*', authentication.required(), authorization.middleware());
   router.use('*', async (context, next) => {
     const parts = context.req.path.split('/');
     const repository = parts.at(-2) ?? '';
