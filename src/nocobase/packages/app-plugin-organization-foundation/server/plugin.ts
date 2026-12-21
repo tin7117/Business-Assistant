@@ -1,9 +1,10 @@
 import path from 'node:path';
 
 import { defineServerPlugin, type AppPluginApplication, type AppServerPlugin } from '@nocobase/app-server/plugins';
-import { defineApiRoutes, defineRepositoryApiRoutes } from '@nocobase/app-server/router';
+import { addRepositoryRequestConstraint, defineApiRoutes, defineRepositoryApiRoutes } from '@nocobase/app-server/router';
 import { Hono } from 'hono';
 import { databaseManagerToken } from '@nocobase/db';
+import { authorizationToken } from '@nocobase/app-plugin-authorization/server';
 import { KnowledgeAccessProvider } from './knowledge-access.js';
 
 const crudActions = {
@@ -22,16 +23,40 @@ const crudPolicy = {
   delete: true,
 };
 
-const organizationRoutes = defineRepositoryApiRoutes({
+const organizationRepositoryRoutes = defineRepositoryApiRoutes({
   repositories: [
     { name: 'organizations', actions: crudActions, policy: crudPolicy },
     { name: 'brands', actions: crudActions, policy: crudPolicy },
     { name: 'campuses', actions: crudActions, policy: crudPolicy },
+    { name: 'campusSchedules', collection: 'campus_schedules', actions: crudActions, policy: crudPolicy },
     { name: 'knowledgeDocumentMetadata', actions: crudActions, policy: crudPolicy },
     { name: 'knowledgeTopics', actions: crudActions, policy: crudPolicy },
     { name: 'knowledgeSpaceBindings', actions: crudActions, policy: crudPolicy },
     { name: 'kbSpaces', actions: { findMany: { maxLimit: 200 }, findOne: {}, count: {}, createOne: {}, updateOne: {} }, policy: { read: true, create: true, update: true, delete: false } },
   ],
+});
+
+const securedRepositories = new Set(['organizations', 'brands', 'campuses', 'campusSchedules']);
+const securedOrganizationRoutes = defineApiRoutes<AppPluginApplication>(async (app) => {
+  const router = new Hono();
+  const authorization = app.container.resolve(authorizationToken);
+  router.use('*', authorization.middleware());
+  router.use('*', async (context, next) => {
+    const parts = context.req.path.split('/');
+    const repository = parts.at(-2) ?? '';
+    const action = parts.at(-1) ?? '';
+    if (!securedRepositories.has(repository)) return next();
+    const authzContext = (context as any).var?.authz;
+    if (!authzContext) return context.json({ error: { message: 'Authorization context is unavailable.' } }, 403);
+    const collection = repository === 'campusSchedules' ? 'campus_schedules' : repository;
+    const policy = await authorization.database.policyFor(collection, authzContext);
+    const operation = action === 'findMany' || action === 'findOne' || action === 'count' ? 'read' : action === 'createOne' ? 'create' : action === 'updateOne' ? 'update' : action === 'deleteOne' ? 'delete' : '';
+    if (!operation || !policy[operation]) return context.json({ error: { message: 'Permission denied.' } }, 403);
+    addRepositoryRequestConstraint(context, { repository, action: action as any, collection, policy });
+    return next();
+  });
+  router.route('/', await organizationRepositoryRoutes.createRouter(app));
+  return router;
 });
 
 const provisionRoutes = defineApiRoutes<AppPluginApplication>((app) => {
@@ -61,7 +86,7 @@ const plugin: AppServerPlugin = defineServerPlugin({
   baseDir: path.resolve(import.meta.dirname, '..'),
   packageName: '@business-assistant/app-plugin-organization-foundation',
   serviceProviders: [KnowledgeAccessProvider],
-  routes: [organizationRoutes, provisionRoutes],
+  routes: [securedOrganizationRoutes, provisionRoutes],
   database: { migrations: './database/migrations' },
 });
 

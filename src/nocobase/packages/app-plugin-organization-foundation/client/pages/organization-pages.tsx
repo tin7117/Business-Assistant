@@ -589,7 +589,7 @@ function usePage(kind: 'organizations' | 'brands' | 'campuses') {
       const result = await api(
         kind,
         editing ? 'updateOne' : 'createOne',
-        editing ? { filter: { id: form.id }, values } : { values },
+            editing ? { filter: { id: Number(form.id) }, values } : { values },
       );
       const payload = Array.isArray(result)
         ? result
@@ -628,7 +628,7 @@ function usePage(kind: 'organizations' | 'brands' | 'campuses') {
     if (!pending) return;
     const id = pending.id;
     try {
-      await api(kind, 'deleteOne', { filter: { id } });
+      await api(kind, 'deleteOne', { filter: { id: Number(id) } });
       setRows((current) =>
         current.filter((row) => String(row.id) !== String(id)),
       );
