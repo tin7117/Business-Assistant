@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@business-assistant/app-plugin-chatwoot-bridge':
+        specifier: workspace:*
+        version: link:packages/app-plugin-chatwoot-bridge
       '@business-assistant/app-plugin-knowledge-tools':
         specifier: workspace:*
         version: link:packages/app-plugin-knowledge-tools
@@ -348,6 +351,15 @@ importers:
       vitest:
         specifier: ^4.1.10
         version: 4.1.12(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(jsdom@30.1.3(@noble/hashes@2.5.1))(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1))
+
+  packages/app-plugin-chatwoot-bridge:
+    devDependencies:
+      '@nocobase/app-server':
+        specifier: 2.0.0-beta.1
+        version: 2.0.0-beta.1(@nocobase/caching@0.1.0-beta.2)(@nocobase/db-postgres@0.1.0-beta.3(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)))(@nocobase/db-sqlite@0.1.0-beta.4(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/i18n@1.0.0-beta.5(hono@4.13.27)(react-i18next@17.1.13(i18next@26.7.2(typescript@5.9.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3))(react@19.3.1)(typescript@5.9.3))(@nocobase/jobs@0.1.0-beta.2(pg@8.23.1))(@nocobase/queue@0.1.0-beta.8(pg@8.23.1))(@nocobase/service-provider@0.0.2-beta.1)(idb-keyval@6.3.0)(zod-to-json-schema@3.25.2(zod@4.6.7))
+      typescript:
+        specifier: ^5.0.0
+        version: 5.9.3
 
   packages/app-plugin-knowledge-tools:
     dependencies:

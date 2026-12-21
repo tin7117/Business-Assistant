@@ -4,6 +4,8 @@ Ngày kiểm tra: 2026-12-22. Branch: `feature/v3-runtime-bootstrap`. Baseline: 
 
 ## Verified baseline
 
+R3-B1 investigation added the V2 inventory and V3 comparison in `docs/architecture/R3_B_V2_FLOW_PRESERVATION_INVESTIGATION.vi.md`. The V2 gateway is a behavioral reference only; its legacy AI instruction is explicitly excluded from V3.
+
 - Runtime composition dùng `@nocobase/app-plugin-ai-employee`, không dùng `@nocobase/plugin-ai` hoặc `@nocobase/app-plugin-agents`.
 - Custom tool `search_native_knowledge` và employee `ai_assistant_service` đang được đăng ký trong `src/nocobase/packages/app-plugin-knowledge-tools/server/plugin.ts` bằng `defineTools`, `AIResourceRegistrar` và `registerAIEmployees()`.
 - Native invocation contract đã xác minh trong `@nocobase/app-plugin-ai-employee`: `AgentServiceFactory.createAIEmployee({ username, state, actor, runtime })` trả về `AgentService`; `AgentService.invoke()` nhận `AgentInvokeRequest` và chạy dưới `Actor` được truyền vào.
@@ -38,3 +40,11 @@ Ngày kiểm tra: 2026-12-22. Branch: `feature/v3-runtime-bootstrap`. Baseline: 
 - Existing Chatwoot integration source: not present.
 - Runtime Chatwoot E2E: NOT RUN because the security gates and adapter contract are blocked.
 - Production deployment/outbound: NOT RUN.
+
+## Implementation update
+
+Đã triển khai nền tảng inbound độc lập tại `src/nocobase/packages/app-plugin-chatwoot-bridge/`: migration native cho `chatwoot_integrations` và `social_events`, mapping account/inbox động, HMAC webhook verification, lọc incoming message, external event identity ổn định, unique reservation chống duplicate và repository inspection có authentication. Plugin đã được đăng ký trong `src/nocobase/server/plugins.ts` và lockfile đã đồng bộ.
+
+Evidence Development: backup `nocobase_v3` PASS tại `/mnt/nvme/backups/business-assistant/postgres-20261221T175459Z`; image `business-assistant:nocobase3-r3b` đã build và chạy; physical tables `chatwoot_integrations` và `social_events` tồn tại; NocoBase healthy. Request inbound không có authentication trả HTTP 401. Không gửi message Chatwoot nào.
+
+Route inbound hiện vẫn bị application authentication boundary chặn trước khi đến HMAC handler. Vì vậy Chatwoot chưa thể gửi webhook trực tiếp qua route này cho đến khi xác minh public-route authentication contract của NocoBase V3. Đây là blocker route contract cụ thể; implementation hiện trạng là `INBOUND_FOUNDATION_PARTIAL`, chưa phải R3-B PASS.
