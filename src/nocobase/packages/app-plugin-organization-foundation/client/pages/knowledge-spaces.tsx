@@ -37,19 +37,32 @@ export function KnowledgeSpacesPage() {
         if (!response.ok) throw new Error(`Knowledge spaces request failed (${response.status})`);
         const body = await response.json();
         const defaults = (body.data ?? []).map((entry: TreeEntry) => entry.space);
+        const entityLists = await Promise.all(
+          [
+            ['organization', 'organizations'],
+            ['brand', 'brands'],
+            ['campus', 'campuses'],
+          ].map(async ([scope, collection]) => {
+            const response = await fetch(`/main/api/${collection}/findMany`, {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: '{}',
+            });
+            if (!response.ok) throw new Error(`Unable to load ${collection}`);
+            const body = await response.json();
+            return (body.data ?? []).map((entity: Record<string, unknown>) => ({
+              scope,
+              scopeId: String(entity.id),
+              name: String(entity.name ?? entity.code ?? entity.id),
+            }));
+          }),
+        );
+        const entities = entityLists.flat();
         const entitySpaces: Space[] = [];
-        const entities = [
-          ['organization', '1'],
-          ['brand', '1'],
-          ['campus', '1'],
-          ['campus', '2'],
-          ['campus', '3'],
-          ['campus', '4'],
-          ['campus', '5'],
-        ];
-        for (const [scope, scopeId] of entities) {
+        for (const { scope, scopeId, name } of entities) {
           const tree = await loadSpaces({ scope, scopeId });
-          const own = tree.find((entry) => !entry.space.inherited)?.space ?? { scope, scopeId };
+          const own: Space = tree.find((entry) => !entry.space.inherited)?.space ?? { scope, scopeId };
+          own.title = name;
           entitySpaces.push(own);
         }
         setSpaces([...defaults, ...entitySpaces]);

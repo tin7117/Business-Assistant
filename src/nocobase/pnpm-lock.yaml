@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@business-assistant/app-plugin-knowledge-tools':
+        specifier: workspace:*
+        version: link:packages/app-plugin-knowledge-tools
       '@business-assistant/app-plugin-organization-foundation':
         specifier: workspace:*
         version: link:packages/app-plugin-organization-foundation
@@ -19,10 +22,10 @@ importers:
         version: 0.2.0-beta.8(@aws-sdk/client-s3@3.1194.0)(@aws-sdk/credential-provider-node@3.973.2)(@browserbasehq/sdk@2.31.0)(@browserbasehq/stagehand@1.14.0(@playwright/test@1.66.1)(deepmerge@4.3.1)(dotenv@17.4.2)(openai@6.49.0(@aws-sdk/credential-provider-node@3.973.2)(@smithy/signature-v4@5.7.6)(ws@8.23.4)(zod@4.6.7))(zod@4.6.7))(@cfworker/json-schema@4.1.9)(@ibm-cloud/watsonx-ai@1.7.18)(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@nocobase/caching@0.1.0-beta.2)(@nocobase/db@1.0.0-beta.18(better-sqlite3@13.2.0)(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/service-provider@0.0.2-beta.1)(@opentelemetry/api@1.9.1)(@smithy/signature-v4@5.7.6)(ibm-cloud-sdk-core@5.9.8)(ignore@7.0.18)(ioredis@5.11.1)(jsdom@30.1.3(@noble/hashes@2.5.1))(jsonwebtoken@9.0.3)(pg@8.23.1)(playwright@1.66.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(ws@8.23.4)(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7)
       '@nocobase/app-cli':
         specifier: 1.0.0-beta.14
-        version: 1.0.0-beta.14(9a5d4df4f084534849d819664433455d)
+        version: 1.0.0-beta.14(5dcb93f93018f9fb7c5335c9f71446ea)
       '@nocobase/app-plugin-ai-employee':
         specifier: 3.0.0-beta.1
-        version: 3.0.0-beta.1(c6a2c56d954fdc24cb44b0d66b784f5e)
+        version: 3.0.0-beta.1(c487fb81173509f70eb1434b381bcbc8)
       '@nocobase/app-plugin-api-keys':
         specifier: 1.0.0-beta.13
         version: 1.0.0-beta.13(e571d08e714e254de88dc08a221c4012)
@@ -64,19 +67,19 @@ importers:
         version: 0.2.0-beta.10(3af9888ba49dde8d9dd56534ccc7199b)
       '@nocobase/app-plugin-scheduler':
         specifier: 1.0.0-beta.14
-        version: 1.0.0-beta.14(cbacdb1b28d8b366215f5bbd853f417b)
+        version: 1.0.0-beta.14(7fb5b71d3e15150ce798eddac1ff16f8)
       '@nocobase/app-plugin-users':
         specifier: 2.0.0-beta.1
         version: 2.0.0-beta.1(10e3e9d8640b2b58f5a444508cb34b29)
       '@nocobase/app-plugin-workflow':
         specifier: 2.0.0-beta.1
-        version: 2.0.0-beta.1(d014a178deb0633046a96b020e9cd951)
+        version: 2.0.0-beta.1(0d420769b295180d04c44b2edc488009)
       '@nocobase/app-server':
         specifier: 2.0.0-beta.1
         version: 2.0.0-beta.1(@nocobase/caching@0.1.0-beta.2)(@nocobase/db-postgres@0.1.0-beta.3(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)))(@nocobase/db-sqlite@0.1.0-beta.4(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/i18n@1.0.0-beta.5(hono@4.13.27)(react-i18next@17.1.13(i18next@26.7.2(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3))(@nocobase/jobs@0.1.0-beta.2(pg@8.23.1))(@nocobase/queue@0.1.0-beta.8(pg@8.23.1))(@nocobase/service-provider@0.0.2-beta.1)(idb-keyval@6.3.0)(zod-to-json-schema@3.25.2(zod@4.6.7))
       '@nocobase/authorization':
         specifier: 1.0.0-beta.12
-        version: 1.0.0-beta.12(@nocobase/db@1.0.0-beta.18(better-sqlite3@13.2.0)(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))
+        version: 1.0.0-beta.12(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))
       '@nocobase/caching':
         specifier: 0.1.0-beta.2
         version: 0.1.0-beta.2
@@ -152,19 +155,19 @@ importers:
         version: 0.1.0-beta.25(@playwright/test@1.66.1)(prettier@3.10.3)
       '@nocobase/app-testing':
         specifier: 0.1.0-beta.1
-        version: 0.1.0-beta.1(08a7d4014966a05251e057eca8550895)
+        version: 0.1.0-beta.1(c91fc7ecee745cbd9ca8f47cad12eb90)
       '@nocobase/app-websocket':
         specifier: 0.0.1
         version: 0.0.1
       '@nocobase/dev-config':
         specifier: 0.1.0-beta.19
-        version: 0.1.0-beta.19(4dd75e4a7a3e6736a87e99da8cedd2a5)
+        version: 0.1.0-beta.19(@tailwindcss/vite@4.3.5(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1)))(@testing-library/jest-dom@7.0.1(@testing-library/dom@10.4.2)(vitest@4.1.12))(@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3))(@vitejs/plugin-react@4.7.0(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1)))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(jsdom@30.1.3(@noble/hashes@2.5.1))(prettier@3.10.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1))(vitest@4.1.12)
       '@nocobase/drive':
         specifier: 0.1.0-beta.4
         version: 0.1.0-beta.4
       '@nocobase/hub-cli':
         specifier: 1.0.0-beta.1
-        version: 1.0.0-beta.1(@nocobase/app-cli@1.0.0-beta.14(9a5d4df4f084534849d819664433455d))(@oclif/core@4.14.0)
+        version: 1.0.0-beta.1(@nocobase/app-cli@1.0.0-beta.14(5dcb93f93018f9fb7c5335c9f71446ea))(@oclif/core@4.14.0)
       '@nocobase/logging':
         specifier: 0.1.0-beta.6
         version: 0.1.0-beta.6
@@ -345,6 +348,31 @@ importers:
       vitest:
         specifier: ^4.1.10
         version: 4.1.12(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(jsdom@30.1.3(@noble/hashes@2.5.1))(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1))
+
+  packages/app-plugin-knowledge-tools:
+    dependencies:
+      '@nocobase/ai-employee':
+        specifier: 0.2.0-beta.8
+        version: 0.2.0-beta.8(@aws-sdk/client-s3@3.1194.0)(@aws-sdk/credential-provider-node@3.973.2)(@browserbasehq/sdk@2.31.0)(@browserbasehq/stagehand@1.14.0(@playwright/test@1.66.1)(deepmerge@4.3.1)(dotenv@17.4.2)(openai@6.49.0(@aws-sdk/credential-provider-node@3.973.2)(@smithy/signature-v4@5.7.6)(ws@8.23.4)(zod@4.6.7))(zod@4.6.7))(@cfworker/json-schema@4.1.9)(@ibm-cloud/watsonx-ai@1.7.18)(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@nocobase/caching@0.1.0-beta.2)(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/service-provider@0.0.2-beta.1)(@opentelemetry/api@1.9.1)(@smithy/signature-v4@5.7.6)(ibm-cloud-sdk-core@5.9.8)(ignore@7.0.18)(ioredis@5.11.1)(jsdom@30.1.3(@noble/hashes@2.5.1))(jsonwebtoken@9.0.3)(pg@8.23.1)(playwright@1.66.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(ws@8.23.4)(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7)
+      '@nocobase/app-plugin-ai-employee':
+        specifier: 3.0.0-beta.1
+        version: 3.0.0-beta.1(d38988ab8bcc6d22ed3f61a847f1b2f3)
+      '@nocobase/app-plugin-knowledge':
+        specifier: 0.1.0-beta.0
+        version: 0.1.0-beta.0(81308a027fbdd31a83db44d41070902e)
+      '@nocobase/app-server':
+        specifier: 2.0.0-beta.1
+        version: 2.0.0-beta.1(@nocobase/caching@0.1.0-beta.2)(@nocobase/db-postgres@0.1.0-beta.3(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)))(@nocobase/db-sqlite@0.1.0-beta.4(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/i18n@1.0.0-beta.5(hono@4.13.27)(react-i18next@17.1.13(i18next@26.7.2(typescript@5.9.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3))(react@19.3.1)(typescript@5.9.3))(@nocobase/jobs@0.1.0-beta.2(pg@8.23.1))(@nocobase/queue@0.1.0-beta.8(pg@8.23.1))(@nocobase/service-provider@0.0.2-beta.1)(idb-keyval@6.3.0)(zod-to-json-schema@3.25.2(zod@4.6.7))
+      '@nocobase/service-provider':
+        specifier: 0.0.2-beta.1
+        version: 0.0.2-beta.1
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+    devDependencies:
+      typescript:
+        specifier: ^5.0.0
+        version: 5.9.3
 
   packages/app-plugin-organization-foundation:
     devDependencies:
@@ -9655,6 +9683,12 @@ snapshots:
       eslint: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
       eslint-visitor-keys: 3.4.3
 
+  '@eslint-community/eslint-utils@4.10.1(eslint@10.17.0(jiti@2.7.0))':
+    dependencies:
+      eslint: 10.17.0(jiti@2.7.0)
+      eslint-visitor-keys: 3.4.3
+    optional: true
+
   '@eslint-community/regexpp@4.12.4': {}
 
   '@eslint-react/ast@5.30.9(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3)':
@@ -9669,6 +9703,20 @@ snapshots:
       - '@typescript/native'
       - supports-color
       - tsrs
+
+  '@eslint-react/ast@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)':
+    dependencies:
+      '@typescript-eslint/types': 8.76.0
+      '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/visitor-keys': 8.76.0
+      typescript: 5.9.3
+    optionalDependencies:
+      eslint: 10.17.0(jiti@2.7.0)
+    transitivePeerDependencies:
+      - '@typescript/native'
+      - supports-color
+      - tsrs
+    optional: true
 
   '@eslint-react/core@5.30.9(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3)':
     dependencies:
@@ -9687,6 +9735,25 @@ snapshots:
       - '@typescript/native'
       - supports-color
       - tsrs
+
+  '@eslint-react/core@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)':
+    dependencies:
+      '@eslint-react/ast': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/jsx': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/shared': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/var': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/types': 8.76.0
+      '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      ts-pattern: 5.9.2
+      typescript: 5.9.3
+    optionalDependencies:
+      eslint: 10.17.0(jiti@2.7.0)
+    transitivePeerDependencies:
+      - '@typescript/native'
+      - supports-color
+      - tsrs
+    optional: true
 
   '@eslint-react/eslint-plugin@5.30.9(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3)':
     dependencies:
@@ -9710,6 +9777,29 @@ snapshots:
       - supports-color
       - tsrs
 
+  '@eslint-react/eslint-plugin@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)':
+    dependencies:
+      '@eslint-react/ast': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/shared': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/scope-manager': 8.76.0
+      '@typescript-eslint/types': 8.76.0
+      '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      eslint-plugin-react-dom: 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      eslint-plugin-react-jsx: 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      eslint-plugin-react-naming-convention: 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      eslint-plugin-react-rsc: 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      eslint-plugin-react-web-api: 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      eslint-plugin-react-x: 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      typescript: 5.9.3
+    optionalDependencies:
+      eslint: 10.17.0(jiti@2.7.0)
+    transitivePeerDependencies:
+      - '@typescript/native'
+      - supports-color
+      - tsrs
+    optional: true
+
   '@eslint-react/eslint@5.30.9(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3)':
     dependencies:
       '@typescript-eslint/types': 8.76.0
@@ -9721,6 +9811,19 @@ snapshots:
       - '@typescript/native'
       - supports-color
       - tsrs
+
+  '@eslint-react/eslint@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)':
+    dependencies:
+      '@typescript-eslint/types': 8.76.0
+      '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      typescript: 5.9.3
+    optionalDependencies:
+      eslint: 10.17.0(jiti@2.7.0)
+    transitivePeerDependencies:
+      - '@typescript/native'
+      - supports-color
+      - tsrs
+    optional: true
 
   '@eslint-react/jsx@5.30.9(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3)':
     dependencies:
@@ -9736,6 +9839,21 @@ snapshots:
       - supports-color
       - tsrs
 
+  '@eslint-react/jsx@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)':
+    dependencies:
+      '@eslint-react/ast': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/types': 8.76.0
+      '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      typescript: 5.9.3
+    optionalDependencies:
+      eslint: 10.17.0(jiti@2.7.0)
+    transitivePeerDependencies:
+      - '@typescript/native'
+      - supports-color
+      - tsrs
+    optional: true
+
   '@eslint-react/shared@5.30.9(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3)':
     dependencies:
       '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3)
@@ -9749,6 +9867,21 @@ snapshots:
       - '@typescript/native'
       - supports-color
       - tsrs
+
+  '@eslint-react/shared@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)':
+    dependencies:
+      '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      ts-pattern: 5.9.2
+      typescript: 5.9.3
+      zod: 4.6.7
+    optionalDependencies:
+      eslint: 10.17.0(jiti@2.7.0)
+    transitivePeerDependencies:
+      - '@typescript/native'
+      - supports-color
+      - tsrs
+    optional: true
 
   '@eslint-react/var@5.30.9(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3)':
     dependencies:
@@ -9765,6 +9898,23 @@ snapshots:
       - '@typescript/native'
       - supports-color
       - tsrs
+
+  '@eslint-react/var@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)':
+    dependencies:
+      '@eslint-react/ast': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/scope-manager': 8.76.0
+      '@typescript-eslint/types': 8.76.0
+      '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      ts-pattern: 5.9.2
+      typescript: 5.9.3
+    optionalDependencies:
+      eslint: 10.17.0(jiti@2.7.0)
+    transitivePeerDependencies:
+      - '@typescript/native'
+      - supports-color
+      - tsrs
+    optional: true
 
   '@eslint/config-array@0.23.7(supports-color@8.1.1)':
     dependencies:
@@ -9785,6 +9935,11 @@ snapshots:
   '@eslint/js@10.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))':
     optionalDependencies:
       eslint: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
+
+  '@eslint/js@10.0.1(eslint@10.17.0(jiti@2.7.0))':
+    optionalDependencies:
+      eslint: 10.17.0(jiti@2.7.0)
+    optional: true
 
   '@eslint/object-schema@3.0.5': {}
 
@@ -10394,11 +10549,201 @@ snapshots:
       - zod
       - zod-to-json-schema
 
+  '@nocobase/ai-employee@0.2.0-beta.8(@aws-sdk/client-s3@3.1194.0)(@aws-sdk/credential-provider-node@3.973.2)(@browserbasehq/sdk@2.31.0)(@browserbasehq/stagehand@1.14.0(@playwright/test@1.66.1)(deepmerge@4.3.1)(dotenv@17.4.2)(openai@6.49.0(@aws-sdk/credential-provider-node@3.973.2)(@smithy/signature-v4@5.7.6)(ws@8.23.4)(zod@4.6.7))(zod@4.6.7))(@cfworker/json-schema@4.1.9)(@ibm-cloud/watsonx-ai@1.7.18)(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@nocobase/caching@0.1.0-beta.2)(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/service-provider@0.0.2-beta.1)(@opentelemetry/api@1.9.1)(@smithy/signature-v4@5.7.6)(ibm-cloud-sdk-core@5.9.8)(ignore@7.0.18)(ioredis@5.11.1)(jsdom@30.1.3(@noble/hashes@2.5.1))(jsonwebtoken@9.0.3)(pg@8.23.1)(playwright@1.66.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(ws@8.23.4)(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7)':
+    dependencies:
+      '@langchain/anthropic': 1.3.17(@langchain/core@1.1.49(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@opentelemetry/api@1.9.1)(openai@6.49.0(@aws-sdk/credential-provider-node@3.973.2)(@smithy/signature-v4@5.7.6)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))
+      '@langchain/classic': 1.0.34(@aws-sdk/credential-provider-node@3.973.2)(@langchain/core@1.1.49(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@opentelemetry/api@1.9.1)(openai@6.49.0(@aws-sdk/credential-provider-node@3.973.2)(@smithy/signature-v4@5.7.6)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@opentelemetry/api@1.9.1)(@smithy/signature-v4@5.7.6)(openai@6.49.0(@aws-sdk/credential-provider-node@3.973.2)(@smithy/signature-v4@5.7.6)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4)
+      '@langchain/community': 1.1.29(1bf8030e260122908d927c4ea96f576e)
+      '@langchain/core': 1.1.49(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@opentelemetry/api@1.9.1)(openai@6.49.0(@aws-sdk/credential-provider-node@3.973.2)(@smithy/signature-v4@5.7.6)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4)
+      '@langchain/deepseek': 1.0.27(@aws-sdk/credential-provider-node@3.973.2)(@langchain/core@1.1.49(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@opentelemetry/api@1.9.1)(openai@6.49.0(@aws-sdk/credential-provider-node@3.973.2)(@smithy/signature-v4@5.7.6)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))(@smithy/signature-v4@5.7.6)(ws@8.23.4)
+      '@langchain/google-genai': 2.1.18(@langchain/core@1.1.49(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@opentelemetry/api@1.9.1)(openai@6.49.0(@aws-sdk/credential-provider-node@3.973.2)(@smithy/signature-v4@5.7.6)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))
+      '@langchain/langgraph': 1.4.4(@langchain/core@1.1.49(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@opentelemetry/api@1.9.1)(openai@6.49.0(@aws-sdk/credential-provider-node@3.973.2)(@smithy/signature-v4@5.7.6)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7)
+      '@langchain/langgraph-checkpoint': 1.1.2(@langchain/core@1.1.49(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@opentelemetry/api@1.9.1)(openai@6.49.0(@aws-sdk/credential-provider-node@3.973.2)(@smithy/signature-v4@5.7.6)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))
+      '@langchain/mcp-adapters': 1.1.3(@cfworker/json-schema@4.1.9)(@langchain/core@1.1.49(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@opentelemetry/api@1.9.1)(openai@6.49.0(@aws-sdk/credential-provider-node@3.973.2)(@smithy/signature-v4@5.7.6)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))(@langchain/langgraph@1.4.4(@langchain/core@1.1.49(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@opentelemetry/api@1.9.1)(openai@6.49.0(@aws-sdk/credential-provider-node@3.973.2)(@smithy/signature-v4@5.7.6)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7))(supports-color@8.1.1)
+      '@langchain/mistralai': 1.0.0(@langchain/core@1.1.49(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@opentelemetry/api@1.9.1)(openai@6.49.0(@aws-sdk/credential-provider-node@3.973.2)(@smithy/signature-v4@5.7.6)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))
+      '@langchain/ollama': 1.2.7(@langchain/core@1.1.49(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@opentelemetry/api@1.9.1)(openai@6.49.0(@aws-sdk/credential-provider-node@3.973.2)(@smithy/signature-v4@5.7.6)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))
+      '@langchain/openai': 1.4.7(@aws-sdk/credential-provider-node@3.973.2)(@langchain/core@1.1.49(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@opentelemetry/api@1.9.1)(openai@6.49.0(@aws-sdk/credential-provider-node@3.973.2)(@smithy/signature-v4@5.7.6)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))(@smithy/signature-v4@5.7.6)(ws@8.23.4)
+      '@langchain/xai': 1.3.19(@aws-sdk/credential-provider-node@3.973.2)(@langchain/core@1.1.49(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@opentelemetry/api@1.9.1)(openai@6.49.0(@aws-sdk/credential-provider-node@3.973.2)(@smithy/signature-v4@5.7.6)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))(@smithy/signature-v4@5.7.6)(ws@8.23.4)
+      '@nocobase/caching': 0.1.0-beta.2
+      '@nocobase/db': 1.0.0-beta.18(better-sqlite3@13.2.0)(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)
+      '@nocobase/logging': 0.1.0-beta.6
+      '@nocobase/service-provider': 0.0.2-beta.1
+      axios: 1.22.0(debug@4.4.3)
+      d3-dsv: 2.0.0
+      fast-glob: 3.3.3
+      gray-matter: 4.0.3
+      ipaddr.js: 2.5.0
+      jsonrepair: 3.15.0
+      langchain: 1.2.39(@langchain/core@1.1.49(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@opentelemetry/api@1.9.1)(openai@6.49.0(@aws-sdk/credential-provider-node@3.973.2)(@smithy/signature-v4@5.7.6)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@opentelemetry/api@1.9.1)(openai@6.49.0(@aws-sdk/credential-provider-node@3.973.2)(@smithy/signature-v4@5.7.6)(ws@8.23.4)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(ws@8.23.4)(zod-to-json-schema@3.25.2(zod@4.6.7))
+      lodash: 4.18.1
+      mammoth: 1.13.1
+      officeparser: 6.1.1(supports-color@8.1.1)
+      openai: 6.49.0(@aws-sdk/credential-provider-node@3.973.2)(@smithy/signature-v4@5.7.6)(ws@8.23.4)(zod@4.6.7)
+      pdf-parse: 1.1.4
+      word-extractor: 1.0.4
+      xlsx: 0.18.5
+    transitivePeerDependencies:
+      - '@arcjet/redact'
+      - '@aws-crypto/sha256-js'
+      - '@aws-sdk/client-dynamodb'
+      - '@aws-sdk/client-lambda'
+      - '@aws-sdk/client-s3'
+      - '@aws-sdk/client-sagemaker-runtime'
+      - '@aws-sdk/client-sfn'
+      - '@aws-sdk/credential-provider-node'
+      - '@aws-sdk/dsql-signer'
+      - '@azure/search-documents'
+      - '@azure/storage-blob'
+      - '@browserbasehq/sdk'
+      - '@browserbasehq/stagehand'
+      - '@cfworker/json-schema'
+      - '@clickhouse/client'
+      - '@datastax/astra-db-ts'
+      - '@elastic/elasticsearch'
+      - '@getmetal/metal-sdk'
+      - '@getzep/zep-cloud'
+      - '@getzep/zep-js'
+      - '@gomomento/sdk-core'
+      - '@google-cloud/storage'
+      - '@gradientai/nodejs-sdk'
+      - '@huggingface/inference'
+      - '@huggingface/transformers'
+      - '@ibm-cloud/watsonx-ai'
+      - '@lancedb/lancedb'
+      - '@layerup/layerup-security'
+      - '@libsql/client'
+      - '@mendable/firecrawl-js'
+      - '@mlc-ai/web-llm'
+      - '@modelcontextprotocol/sdk'
+      - '@mozilla/readability'
+      - '@neondatabase/serverless'
+      - '@notionhq/client'
+      - '@opensearch-project/opensearch'
+      - '@opentelemetry/api'
+      - '@opentelemetry/exporter-trace-otlp-proto'
+      - '@opentelemetry/sdk-trace-base'
+      - '@pinecone-database/pinecone'
+      - '@planetscale/database'
+      - '@premai/prem-sdk'
+      - '@qdrant/js-client-rest'
+      - '@raycast/api'
+      - '@rockset/client'
+      - '@smithy/eventstream-codec'
+      - '@smithy/hash-node'
+      - '@smithy/protocol-http'
+      - '@smithy/signature-v4'
+      - '@smithy/util-utf8'
+      - '@spider-cloud/spider-client'
+      - '@supabase/supabase-js'
+      - '@tensorflow-models/universal-sentence-encoder'
+      - '@tensorflow/tfjs-core'
+      - '@upstash/ratelimit'
+      - '@upstash/redis'
+      - '@upstash/vector'
+      - '@vercel/kv'
+      - '@vercel/postgres'
+      - '@writerai/writer-sdk'
+      - '@xata.io/client'
+      - '@xenova/transformers'
+      - '@zilliz/milvus2-sdk-node'
+      - apify-client
+      - assemblyai
+      - azion
+      - better-sqlite3
+      - bufferutil
+      - cassandra-driver
+      - cborg
+      - cheerio
+      - chromadb
+      - closevector-common
+      - closevector-node
+      - closevector-web
+      - cohere-ai
+      - convex
+      - couchbase
+      - crypto-js
+      - debug
+      - discord.js
+      - duck-duck-scrape
+      - encoding
+      - epub2
+      - faiss-node
+      - fast-xml-parser
+      - firebase-admin
+      - google-auth-library
+      - googleapis
+      - hnswlib-node
+      - html-to-text
+      - ibm-cloud-sdk-core
+      - ignore
+      - interface-datastore
+      - ioredis
+      - it-all
+      - jsdom
+      - jsonwebtoken
+      - lunary
+      - mariadb
+      - mem0ai
+      - mongodb
+      - mysql2
+      - neo4j-driver
+      - node-llama-cpp
+      - notion-to-md
+      - peggy
+      - pg
+      - pg-copy-streams
+      - pickleparser
+      - playwright
+      - portkey-ai
+      - puppeteer
+      - pyodide
+      - react
+      - react-dom
+      - redis
+      - replicate
+      - sonix-speech-recognition
+      - srt-parser-2
+      - supports-color
+      - svelte
+      - typeorm
+      - typesense
+      - usearch
+      - utf-8-validate
+      - voy-search
+      - vue
+      - weaviate-client
+      - ws
+      - youtubei.js
+      - zod
+      - zod-to-json-schema
+
   '@nocobase/api-client@1.0.0-beta.7(@nocobase/repository-input@0.1.0-beta.2)':
     dependencies:
       '@nocobase/repository-input': 0.1.0-beta.2
 
-  '@nocobase/app-cli@1.0.0-beta.14(9a5d4df4f084534849d819664433455d)':
+  '@nocobase/app-cli@1.0.0-beta.14(5a03a324731292c8ebc56447f22cc233)':
+    dependencies:
+      '@clack/prompts': 1.9.0
+      '@nocobase/app-server': 2.0.0-beta.1(@nocobase/caching@0.1.0-beta.2)(@nocobase/db-postgres@0.1.0-beta.3(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)))(@nocobase/db-sqlite@0.1.0-beta.4(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/i18n@1.0.0-beta.5(hono@4.13.27)(react-i18next@17.1.13(i18next@26.7.2(typescript@5.9.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3))(react@19.3.1)(typescript@5.9.3))(@nocobase/jobs@0.1.0-beta.2(pg@8.23.1))(@nocobase/queue@0.1.0-beta.8(pg@8.23.1))(@nocobase/service-provider@0.0.2-beta.1)(idb-keyval@6.3.0)(zod-to-json-schema@3.25.2(zod@4.6.7))
+      '@nocobase/cli-envelope': 0.1.0-beta.1
+      '@nocobase/db': 1.0.0-beta.18(better-sqlite3@13.2.0)(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)
+      '@nocobase/logging': 0.1.0-beta.6
+      '@nocobase/secrets': 0.1.0-beta.3
+      '@oclif/core': 4.14.0
+      cross-spawn: 7.1.2
+      execa: 10.2.1
+      yaml: 2.9.1
+    optionalDependencies:
+      '@nocobase/dev-config': 0.1.0-beta.19(@tailwindcss/vite@4.3.5(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1)))(@testing-library/jest-dom@7.0.1(@testing-library/dom@10.4.2)(vitest@4.1.12))(@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(@vitejs/plugin-react@4.7.0(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1)))(eslint@10.17.0(jiti@2.7.0))(jsdom@30.1.3(@noble/hashes@2.5.1))(prettier@3.10.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3)(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1))(vitest@4.1.12)
+      '@refinedev/cli': 2.16.52(@types/node@24.19.5)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      prettier: 3.10.3
+      tar: 7.5.24
+      tsc-alias: 1.9.12
+      tsx: 4.23.16
+      typescript: 5.9.3
+      vite: 6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1)
+
+  '@nocobase/app-cli@1.0.0-beta.14(5dcb93f93018f9fb7c5335c9f71446ea)':
     dependencies:
       '@clack/prompts': 1.9.0
       '@nocobase/app-server': 2.0.0-beta.1(@nocobase/caching@0.1.0-beta.2)(@nocobase/db-postgres@0.1.0-beta.3(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)))(@nocobase/db-sqlite@0.1.0-beta.4(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/i18n@1.0.0-beta.5(hono@4.13.27)(react-i18next@17.1.13(i18next@26.7.2(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3))(@nocobase/jobs@0.1.0-beta.2(pg@8.23.1))(@nocobase/queue@0.1.0-beta.8(pg@8.23.1))(@nocobase/service-provider@0.0.2-beta.1)(idb-keyval@6.3.0)(zod-to-json-schema@3.25.2(zod@4.6.7))
@@ -10411,7 +10756,7 @@ snapshots:
       execa: 10.2.1
       yaml: 2.9.1
     optionalDependencies:
-      '@nocobase/dev-config': 0.1.0-beta.19(4dd75e4a7a3e6736a87e99da8cedd2a5)
+      '@nocobase/dev-config': 0.1.0-beta.19(@tailwindcss/vite@4.3.5(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1)))(@testing-library/jest-dom@7.0.1(@testing-library/dom@10.4.2)(vitest@4.1.12))(@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3))(@vitejs/plugin-react@4.7.0(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1)))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(jsdom@30.1.3(@noble/hashes@2.5.1))(prettier@3.10.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1))(vitest@4.1.12)
       '@refinedev/cli': 2.16.52(@types/node@24.19.5)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
       prettier: 3.10.3
       tar: 7.5.24
@@ -10419,6 +10764,21 @@ snapshots:
       tsx: 4.23.16
       typescript: 6.0.3
       vite: 6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1)
+
+  '@nocobase/app-client@2.0.0-beta.2(09692175f1388e1b21d184356c701e2b)':
+    dependencies:
+      '@nocobase/api-client': 1.0.0-beta.7(@nocobase/repository-input@0.1.0-beta.2)
+      '@nocobase/i18n': 1.0.0-beta.5(hono@4.13.27)(react-i18next@17.1.13(i18next@26.7.2(typescript@5.9.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3))(react@19.3.1)(typescript@5.9.3)
+      '@nocobase/realtime': 0.0.2-beta.1
+      '@nocobase/service-provider': 0.0.2-beta.1
+      '@refinedev/core': 5.0.12(@tanstack/react-query@5.108.9(@types/react@19.3.4)(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@refinedev/react-router': 2.0.4(@refinedev/core@5.0.12(@tanstack/react-query@5.108.9(@types/react@19.3.4)(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react-router@7.18.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      react-i18next: 17.1.13(i18next@26.7.2(typescript@5.9.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3)
+      react-router: 7.18.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+    transitivePeerDependencies:
+      - '@nocobase/repository-input'
 
   '@nocobase/app-client@2.0.0-beta.2(18e1b2b0e6890fe865d08c1e38800973)':
     dependencies:
@@ -10435,7 +10795,7 @@ snapshots:
     transitivePeerDependencies:
       - '@nocobase/repository-input'
 
-  '@nocobase/app-plugin-ai-employee@3.0.0-beta.1(c6a2c56d954fdc24cb44b0d66b784f5e)':
+  '@nocobase/app-plugin-ai-employee@3.0.0-beta.1(c487fb81173509f70eb1434b381bcbc8)':
     dependencies:
       '@ai-sdk/react': 2.0.0(react@19.3.1)(zod@4.6.7)
       '@base-ui/react': 1.10.0(@types/react@19.3.4)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -10445,7 +10805,7 @@ snapshots:
       '@langchain/langgraph-checkpoint': 1.1.2(@langchain/core@1.1.49(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@opentelemetry/api@1.9.1)(openai@6.49.0(@aws-sdk/credential-provider-node@3.973.2)(@smithy/signature-v4@5.7.6)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))
       '@nocobase/ai-employee': 0.2.0-beta.8(@aws-sdk/client-s3@3.1194.0)(@aws-sdk/credential-provider-node@3.973.2)(@browserbasehq/sdk@2.31.0)(@browserbasehq/stagehand@1.14.0(@playwright/test@1.66.1)(deepmerge@4.3.1)(dotenv@17.4.2)(openai@6.49.0(@aws-sdk/credential-provider-node@3.973.2)(@smithy/signature-v4@5.7.6)(ws@8.23.4)(zod@4.6.7))(zod@4.6.7))(@cfworker/json-schema@4.1.9)(@ibm-cloud/watsonx-ai@1.7.18)(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@nocobase/caching@0.1.0-beta.2)(@nocobase/db@1.0.0-beta.18(better-sqlite3@13.2.0)(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/service-provider@0.0.2-beta.1)(@opentelemetry/api@1.9.1)(@smithy/signature-v4@5.7.6)(ibm-cloud-sdk-core@5.9.8)(ignore@7.0.18)(ioredis@5.11.1)(jsdom@30.1.3(@noble/hashes@2.5.1))(jsonwebtoken@9.0.3)(pg@8.23.1)(playwright@1.66.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(ws@8.23.4)(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7)
       '@nocobase/ai-employee-avatars': 1.0.2(@dicebear/core@9.4.3)
-      '@nocobase/app-cli': 1.0.0-beta.14(9a5d4df4f084534849d819664433455d)
+      '@nocobase/app-cli': 1.0.0-beta.14(5dcb93f93018f9fb7c5335c9f71446ea)
       '@nocobase/app-client': 2.0.0-beta.2(18e1b2b0e6890fe865d08c1e38800973)
       '@nocobase/app-plugin-authentication': 2.0.0-beta.2(f3c01e9801897fcbb403dbc1d7026b95)
       '@nocobase/app-plugin-authorization': 1.0.0-beta.25(e40ef5ea2000dd9e266a07742a53e502)
@@ -10454,6 +10814,63 @@ snapshots:
       '@nocobase/db': 1.0.0-beta.18(better-sqlite3@13.2.0)(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)
       '@nocobase/drive': 0.1.0-beta.4
       '@nocobase/i18n': 1.0.0-beta.5(hono@4.13.27)(react-i18next@17.1.13(i18next@26.7.2(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3)
+      '@nocobase/jobs': 0.1.0-beta.2(pg@8.23.1)
+      '@nocobase/logging': 0.1.0-beta.6
+      '@nocobase/service-provider': 0.0.2-beta.1
+      '@nocobase/snowflake': 1.0.0-beta.3
+      '@oclif/core': 4.14.0
+      '@sinclair/typebox': 0.34.52
+      ai: 5.0.0(zod@4.6.7)
+      class-variance-authority: 0.7.1
+      cn: 0.4.0
+      cron-parser: 5.10.7
+      echarts: 5.6.0
+      echarts-for-react: 3.0.2(echarts@5.6.0)(react@19.3.1)
+      eventsource-parser: 3.1.0
+      hono: 4.13.27
+      langchain: 1.2.39(@langchain/core@1.1.49(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@opentelemetry/api@1.9.1)(openai@6.49.0(@aws-sdk/credential-provider-node@3.973.2)(@smithy/signature-v4@5.7.6)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@opentelemetry/api@1.9.1)(openai@6.49.0(@aws-sdk/credential-provider-node@3.973.2)(@smithy/signature-v4@5.7.6)(ws@8.23.4)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(ws@8.23.4)(zod-to-json-schema@3.25.2(zod@4.6.7))
+      lodash: 4.18.1
+      lucide-react: 0.487.0(react@19.3.1)
+      next-themes: 0.4.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      react-hook-form: 7.94.0(@types/react@19.3.4)(react@19.3.1)
+      react-markdown: 10.1.0(@types/react@19.3.4)(react@19.3.1)
+      react-router: 7.18.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      remark-gfm: 4.0.1
+      zod: 4.6.7
+    transitivePeerDependencies:
+      - '@google-cloud/storage'
+      - '@modelcontextprotocol/sdk'
+      - '@opentelemetry/api'
+      - '@opentelemetry/exporter-trace-otlp-proto'
+      - '@opentelemetry/sdk-trace-base'
+      - openai
+      - supports-color
+      - svelte
+      - vue
+      - ws
+      - zod-to-json-schema
+
+  '@nocobase/app-plugin-ai-employee@3.0.0-beta.1(d38988ab8bcc6d22ed3f61a847f1b2f3)':
+    dependencies:
+      '@ai-sdk/react': 2.0.0(react@19.3.1)(zod@4.6.7)
+      '@base-ui/react': 1.10.0(@types/react@19.3.4)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@dicebear/core': 9.4.3
+      '@langchain/core': 1.1.49(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@opentelemetry/api@1.9.1)(openai@6.49.0(@aws-sdk/credential-provider-node@3.973.2)(@smithy/signature-v4@5.7.6)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4)
+      '@langchain/langgraph': 1.4.4(@langchain/core@1.1.49(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@opentelemetry/api@1.9.1)(openai@6.49.0(@aws-sdk/credential-provider-node@3.973.2)(@smithy/signature-v4@5.7.6)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7)
+      '@langchain/langgraph-checkpoint': 1.1.2(@langchain/core@1.1.49(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@opentelemetry/api@1.9.1)(openai@6.49.0(@aws-sdk/credential-provider-node@3.973.2)(@smithy/signature-v4@5.7.6)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))
+      '@nocobase/ai-employee': 0.2.0-beta.8(@aws-sdk/client-s3@3.1194.0)(@aws-sdk/credential-provider-node@3.973.2)(@browserbasehq/sdk@2.31.0)(@browserbasehq/stagehand@1.14.0(@playwright/test@1.66.1)(deepmerge@4.3.1)(dotenv@17.4.2)(openai@6.49.0(@aws-sdk/credential-provider-node@3.973.2)(@smithy/signature-v4@5.7.6)(ws@8.23.4)(zod@4.6.7))(zod@4.6.7))(@cfworker/json-schema@4.1.9)(@ibm-cloud/watsonx-ai@1.7.18)(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@nocobase/caching@0.1.0-beta.2)(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/service-provider@0.0.2-beta.1)(@opentelemetry/api@1.9.1)(@smithy/signature-v4@5.7.6)(ibm-cloud-sdk-core@5.9.8)(ignore@7.0.18)(ioredis@5.11.1)(jsdom@30.1.3(@noble/hashes@2.5.1))(jsonwebtoken@9.0.3)(pg@8.23.1)(playwright@1.66.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(ws@8.23.4)(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7)
+      '@nocobase/ai-employee-avatars': 1.0.2(@dicebear/core@9.4.3)
+      '@nocobase/app-cli': 1.0.0-beta.14(5a03a324731292c8ebc56447f22cc233)
+      '@nocobase/app-client': 2.0.0-beta.2(09692175f1388e1b21d184356c701e2b)
+      '@nocobase/app-plugin-authentication': 2.0.0-beta.2(f66240fce5d1ea6791486c4cd04c6946)
+      '@nocobase/app-plugin-authorization': 1.0.0-beta.25(5218567d322260246983c0260c3d5f33)
+      '@nocobase/app-server': 2.0.0-beta.1(@nocobase/caching@0.1.0-beta.2)(@nocobase/db-postgres@0.1.0-beta.3(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)))(@nocobase/db-sqlite@0.1.0-beta.4(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/i18n@1.0.0-beta.5(hono@4.13.27)(react-i18next@17.1.13(i18next@26.7.2(typescript@5.9.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3))(react@19.3.1)(typescript@5.9.3))(@nocobase/jobs@0.1.0-beta.2(pg@8.23.1))(@nocobase/queue@0.1.0-beta.8(pg@8.23.1))(@nocobase/service-provider@0.0.2-beta.1)(idb-keyval@6.3.0)(zod-to-json-schema@3.25.2(zod@4.6.7))
+      '@nocobase/caching': 0.1.0-beta.2
+      '@nocobase/db': 1.0.0-beta.18(better-sqlite3@13.2.0)(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)
+      '@nocobase/drive': 0.1.0-beta.4
+      '@nocobase/i18n': 1.0.0-beta.5(hono@4.13.27)(react-i18next@17.1.13(i18next@26.7.2(typescript@5.9.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3))(react@19.3.1)(typescript@5.9.3)
       '@nocobase/jobs': 0.1.0-beta.2(pg@8.23.1)
       '@nocobase/logging': 0.1.0-beta.6
       '@nocobase/service-provider': 0.0.2-beta.1
@@ -10502,7 +10919,7 @@ snapshots:
       '@nocobase/app-plugin-authentication': 2.0.0-beta.2(f3c01e9801897fcbb403dbc1d7026b95)
       '@nocobase/app-plugin-authorization': 1.0.0-beta.25(e40ef5ea2000dd9e266a07742a53e502)
       '@nocobase/app-server': 2.0.0-beta.1(@nocobase/caching@0.1.0-beta.2)(@nocobase/db-postgres@0.1.0-beta.3(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)))(@nocobase/db-sqlite@0.1.0-beta.4(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/i18n@1.0.0-beta.5(hono@4.13.27)(react-i18next@17.1.13(i18next@26.7.2(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3))(@nocobase/jobs@0.1.0-beta.2(pg@8.23.1))(@nocobase/queue@0.1.0-beta.8(pg@8.23.1))(@nocobase/service-provider@0.0.2-beta.1)(idb-keyval@6.3.0)(zod-to-json-schema@3.25.2(zod@4.6.7))
-      '@nocobase/authorization': 1.0.0-beta.12(@nocobase/db@1.0.0-beta.18(better-sqlite3@13.2.0)(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))
+      '@nocobase/authorization': 1.0.0-beta.12(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))
       '@nocobase/db': 1.0.0-beta.18(better-sqlite3@13.2.0)(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)
       '@nocobase/i18n': 1.0.0-beta.5(hono@4.13.27)(react-i18next@17.1.13(i18next@26.7.2(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3)
       '@nocobase/service-provider': 0.0.2-beta.1
@@ -10581,13 +10998,74 @@ snapshots:
       - vitest
       - vue
 
+  '@nocobase/app-plugin-authentication@2.0.0-beta.2(f66240fce5d1ea6791486c4cd04c6946)':
+    dependencies:
+      '@nocobase/app-client': 2.0.0-beta.2(09692175f1388e1b21d184356c701e2b)
+      '@nocobase/app-server': 2.0.0-beta.1(@nocobase/caching@0.1.0-beta.2)(@nocobase/db-postgres@0.1.0-beta.3(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)))(@nocobase/db-sqlite@0.1.0-beta.4(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/i18n@1.0.0-beta.5(hono@4.13.27)(react-i18next@17.1.13(i18next@26.7.2(typescript@5.9.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3))(react@19.3.1)(typescript@5.9.3))(@nocobase/jobs@0.1.0-beta.2(pg@8.23.1))(@nocobase/queue@0.1.0-beta.8(pg@8.23.1))(@nocobase/service-provider@0.0.2-beta.1)(idb-keyval@6.3.0)(zod-to-json-schema@3.25.2(zod@4.6.7))
+      '@nocobase/caching': 0.1.0-beta.2
+      '@nocobase/db': 1.0.0-beta.18(better-sqlite3@13.2.0)(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)
+      '@nocobase/i18n': 1.0.0-beta.5(hono@4.13.27)(react-i18next@17.1.13(i18next@26.7.2(typescript@5.9.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3))(react@19.3.1)(typescript@5.9.3)
+      '@nocobase/service-provider': 0.0.2-beta.1
+      '@nocobase/snowflake': 1.0.0-beta.3
+      '@sinclair/typebox': 0.34.52
+      better-auth: 1.7.5(@opentelemetry/api@1.9.1)(pg@8.23.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12)
+      hono: 4.13.27
+      knex: 3.3.0(better-sqlite3@13.2.0)(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)
+      react: 19.3.1
+      react-router: 7.18.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+    transitivePeerDependencies:
+      - '@lynx-js/react'
+      - '@opentelemetry/api'
+      - '@prisma/client'
+      - '@sveltejs/kit'
+      - '@tanstack/react-start'
+      - '@tanstack/solid-start'
+      - better-sqlite3
+      - drizzle-kit
+      - drizzle-orm
+      - mariadb
+      - mongodb
+      - mysql
+      - mysql2
+      - next
+      - pg
+      - pg-native
+      - pg-query-stream
+      - prisma
+      - react-dom
+      - solid-js
+      - sqlite3
+      - supports-color
+      - svelte
+      - tedious
+      - vitest
+      - vue
+
+  '@nocobase/app-plugin-authorization@1.0.0-beta.25(5218567d322260246983c0260c3d5f33)':
+    dependencies:
+      '@base-ui/react': 1.10.0(@types/react@19.3.4)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@nocobase/app-client': 2.0.0-beta.2(09692175f1388e1b21d184356c701e2b)
+      '@nocobase/app-plugin-authentication': 2.0.0-beta.2(f66240fce5d1ea6791486c4cd04c6946)
+      '@nocobase/app-server': 2.0.0-beta.1(@nocobase/caching@0.1.0-beta.2)(@nocobase/db-postgres@0.1.0-beta.3(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)))(@nocobase/db-sqlite@0.1.0-beta.4(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/i18n@1.0.0-beta.5(hono@4.13.27)(react-i18next@17.1.13(i18next@26.7.2(typescript@5.9.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3))(react@19.3.1)(typescript@5.9.3))(@nocobase/jobs@0.1.0-beta.2(pg@8.23.1))(@nocobase/queue@0.1.0-beta.8(pg@8.23.1))(@nocobase/service-provider@0.0.2-beta.1)(idb-keyval@6.3.0)(zod-to-json-schema@3.25.2(zod@4.6.7))
+      '@nocobase/authorization': 1.0.0-beta.12(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))
+      '@nocobase/db': 1.0.0-beta.18(better-sqlite3@13.2.0)(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)
+      '@nocobase/i18n': 1.0.0-beta.5(hono@4.13.27)(react-i18next@17.1.13(i18next@26.7.2(typescript@5.9.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3))(react@19.3.1)(typescript@5.9.3)
+      '@nocobase/service-provider': 0.0.2-beta.1
+      class-variance-authority: 0.7.1
+      cn: 0.4.0
+      hono: 4.13.27
+      lucide-react: 0.487.0(react@19.3.1)
+      react: 19.3.1
+      react-router: 7.18.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      zod: 4.6.7
+
   '@nocobase/app-plugin-authorization@1.0.0-beta.25(e40ef5ea2000dd9e266a07742a53e502)':
     dependencies:
       '@base-ui/react': 1.10.0(@types/react@19.3.4)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@nocobase/app-client': 2.0.0-beta.2(18e1b2b0e6890fe865d08c1e38800973)
       '@nocobase/app-plugin-authentication': 2.0.0-beta.2(f3c01e9801897fcbb403dbc1d7026b95)
       '@nocobase/app-server': 2.0.0-beta.1(@nocobase/caching@0.1.0-beta.2)(@nocobase/db-postgres@0.1.0-beta.3(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)))(@nocobase/db-sqlite@0.1.0-beta.4(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/i18n@1.0.0-beta.5(hono@4.13.27)(react-i18next@17.1.13(i18next@26.7.2(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3))(@nocobase/jobs@0.1.0-beta.2(pg@8.23.1))(@nocobase/queue@0.1.0-beta.8(pg@8.23.1))(@nocobase/service-provider@0.0.2-beta.1)(idb-keyval@6.3.0)(zod-to-json-schema@3.25.2(zod@4.6.7))
-      '@nocobase/authorization': 1.0.0-beta.12(@nocobase/db@1.0.0-beta.18(better-sqlite3@13.2.0)(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))
+      '@nocobase/authorization': 1.0.0-beta.12(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))
       '@nocobase/db': 1.0.0-beta.18(better-sqlite3@13.2.0)(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)
       '@nocobase/i18n': 1.0.0-beta.5(hono@4.13.27)(react-i18next@17.1.13(i18next@26.7.2(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3)
       '@nocobase/service-provider': 0.0.2-beta.1
@@ -10606,7 +11084,7 @@ snapshots:
       '@nocobase/app-plugin-authentication': 2.0.0-beta.2(f3c01e9801897fcbb403dbc1d7026b95)
       '@nocobase/app-plugin-authorization': 1.0.0-beta.25(e40ef5ea2000dd9e266a07742a53e502)
       '@nocobase/app-server': 2.0.0-beta.1(@nocobase/caching@0.1.0-beta.2)(@nocobase/db-postgres@0.1.0-beta.3(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)))(@nocobase/db-sqlite@0.1.0-beta.4(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/i18n@1.0.0-beta.5(hono@4.13.27)(react-i18next@17.1.13(i18next@26.7.2(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3))(@nocobase/jobs@0.1.0-beta.2(pg@8.23.1))(@nocobase/queue@0.1.0-beta.8(pg@8.23.1))(@nocobase/service-provider@0.0.2-beta.1)(idb-keyval@6.3.0)(zod-to-json-schema@3.25.2(zod@4.6.7))
-      '@nocobase/authorization': 1.0.0-beta.12(@nocobase/db@1.0.0-beta.18(better-sqlite3@13.2.0)(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))
+      '@nocobase/authorization': 1.0.0-beta.12(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))
       '@nocobase/db': 1.0.0-beta.18(better-sqlite3@13.2.0)(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)
       '@nocobase/i18n': 1.0.0-beta.5(hono@4.13.27)(react-i18next@17.1.13(i18next@26.7.2(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3)
       class-variance-authority: 0.7.1
@@ -10623,7 +11101,7 @@ snapshots:
       '@nocobase/app-plugin-authentication': 2.0.0-beta.2(f3c01e9801897fcbb403dbc1d7026b95)
       '@nocobase/app-plugin-authorization': 1.0.0-beta.25(e40ef5ea2000dd9e266a07742a53e502)
       '@nocobase/app-server': 2.0.0-beta.1(@nocobase/caching@0.1.0-beta.2)(@nocobase/db-postgres@0.1.0-beta.3(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)))(@nocobase/db-sqlite@0.1.0-beta.4(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/i18n@1.0.0-beta.5(hono@4.13.27)(react-i18next@17.1.13(i18next@26.7.2(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3))(@nocobase/jobs@0.1.0-beta.2(pg@8.23.1))(@nocobase/queue@0.1.0-beta.8(pg@8.23.1))(@nocobase/service-provider@0.0.2-beta.1)(idb-keyval@6.3.0)(zod-to-json-schema@3.25.2(zod@4.6.7))
-      '@nocobase/authorization': 1.0.0-beta.12(@nocobase/db@1.0.0-beta.18(better-sqlite3@13.2.0)(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))
+      '@nocobase/authorization': 1.0.0-beta.12(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))
       '@nocobase/db': 1.0.0-beta.18(better-sqlite3@13.2.0)(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)
       '@nocobase/i18n': 1.0.0-beta.5(hono@4.13.27)(react-i18next@17.1.13(i18next@26.7.2(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3)
       class-variance-authority: 0.7.1
@@ -10639,7 +11117,7 @@ snapshots:
       '@nocobase/app-plugin-authentication': 2.0.0-beta.2(f3c01e9801897fcbb403dbc1d7026b95)
       '@nocobase/app-plugin-authorization': 1.0.0-beta.25(e40ef5ea2000dd9e266a07742a53e502)
       '@nocobase/app-server': 2.0.0-beta.1(@nocobase/caching@0.1.0-beta.2)(@nocobase/db-postgres@0.1.0-beta.3(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)))(@nocobase/db-sqlite@0.1.0-beta.4(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/i18n@1.0.0-beta.5(hono@4.13.27)(react-i18next@17.1.13(i18next@26.7.2(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3))(@nocobase/jobs@0.1.0-beta.2(pg@8.23.1))(@nocobase/queue@0.1.0-beta.8(pg@8.23.1))(@nocobase/service-provider@0.0.2-beta.1)(idb-keyval@6.3.0)(zod-to-json-schema@3.25.2(zod@4.6.7))
-      '@nocobase/authorization': 1.0.0-beta.12(@nocobase/db@1.0.0-beta.18(better-sqlite3@13.2.0)(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))
+      '@nocobase/authorization': 1.0.0-beta.12(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))
       '@nocobase/db': 1.0.0-beta.18(better-sqlite3@13.2.0)(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)
       '@nocobase/i18n': 1.0.0-beta.5(hono@4.13.27)(react-i18next@17.1.13(i18next@26.7.2(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3)
       class-variance-authority: 0.7.1
@@ -10672,6 +11150,15 @@ snapshots:
       '@nocobase/service-provider': 0.0.2-beta.1
       hono: 4.13.27
 
+  '@nocobase/app-plugin-file@1.0.0-beta.20(ce81da864efa6f2cfb4fcbd93243fbc3)':
+    dependencies:
+      '@nocobase/app-client': 2.0.0-beta.2(09692175f1388e1b21d184356c701e2b)
+      '@nocobase/app-server': 2.0.0-beta.1(@nocobase/caching@0.1.0-beta.2)(@nocobase/db-postgres@0.1.0-beta.3(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)))(@nocobase/db-sqlite@0.1.0-beta.4(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/i18n@1.0.0-beta.5(hono@4.13.27)(react-i18next@17.1.13(i18next@26.7.2(typescript@5.9.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3))(react@19.3.1)(typescript@5.9.3))(@nocobase/jobs@0.1.0-beta.2(pg@8.23.1))(@nocobase/queue@0.1.0-beta.8(pg@8.23.1))(@nocobase/service-provider@0.0.2-beta.1)(idb-keyval@6.3.0)(zod-to-json-schema@3.25.2(zod@4.6.7))
+      '@nocobase/db': 1.0.0-beta.18(better-sqlite3@13.2.0)(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)
+      '@nocobase/i18n': 1.0.0-beta.5(hono@4.13.27)(react-i18next@17.1.13(i18next@26.7.2(typescript@5.9.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3))(react@19.3.1)(typescript@5.9.3)
+      '@nocobase/service-provider': 0.0.2-beta.1
+      hono: 4.13.27
+
   '@nocobase/app-plugin-i18n@1.0.0-beta.13(ea1a780ff04fee60475d3c0923c82a8e)':
     dependencies:
       '@nocobase/app-client': 2.0.0-beta.2(18e1b2b0e6890fe865d08c1e38800973)
@@ -10689,9 +11176,44 @@ snapshots:
       '@nocobase/app-plugin-authorization': 1.0.0-beta.25(e40ef5ea2000dd9e266a07742a53e502)
       '@nocobase/app-plugin-file': 1.0.0-beta.20(06cb84a1ec49879f743f12a3b9e559b4)
       '@nocobase/app-server': 2.0.0-beta.1(@nocobase/caching@0.1.0-beta.2)(@nocobase/db-postgres@0.1.0-beta.3(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)))(@nocobase/db-sqlite@0.1.0-beta.4(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/i18n@1.0.0-beta.5(hono@4.13.27)(react-i18next@17.1.13(i18next@26.7.2(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3))(@nocobase/jobs@0.1.0-beta.2(pg@8.23.1))(@nocobase/queue@0.1.0-beta.8(pg@8.23.1))(@nocobase/service-provider@0.0.2-beta.1)(idb-keyval@6.3.0)(zod-to-json-schema@3.25.2(zod@4.6.7))
-      '@nocobase/authorization': 1.0.0-beta.12(@nocobase/db@1.0.0-beta.18(better-sqlite3@13.2.0)(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))
+      '@nocobase/authorization': 1.0.0-beta.12(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))
       '@nocobase/db': 1.0.0-beta.18(better-sqlite3@13.2.0)(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)
       '@nocobase/i18n': 1.0.0-beta.5(hono@4.13.27)(react-i18next@17.1.13(i18next@26.7.2(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3)
+      '@nocobase/markdown-mermaid': 0.1.0-beta.3(react@19.3.1)
+      '@nocobase/service-provider': 0.0.2-beta.1
+      '@silurus/ooxml': 0.85.1
+      '@tanstack/react-query': 5.108.9(@types/react@19.3.4)(react@19.3.1)
+      class-variance-authority: 0.7.1
+      cmdk: 1.1.1(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      cn: 0.4.0
+      hono: 4.13.27
+      lucide-react: 0.487.0(react@19.3.1)
+      mammoth: 1.13.1
+      officeparser: 6.1.1(supports-color@8.1.1)
+      pdf-parse: 1.1.4
+      react: 19.3.1
+      react-markdown: 10.1.0(@types/react@19.3.4)(react@19.3.1)
+      react-resizable-panels: 4.27.5(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react-router: 7.18.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      remark-gfm: 4.0.1
+      word-extractor: 1.0.4
+      xlsx: 0.18.5
+      zod: 4.6.7
+    transitivePeerDependencies:
+      - encoding
+      - supports-color
+
+  '@nocobase/app-plugin-knowledge@0.1.0-beta.0(81308a027fbdd31a83db44d41070902e)':
+    dependencies:
+      '@base-ui/react': 1.10.0(@types/react@19.3.4)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@nocobase/app-client': 2.0.0-beta.2(09692175f1388e1b21d184356c701e2b)
+      '@nocobase/app-plugin-authentication': 2.0.0-beta.2(f66240fce5d1ea6791486c4cd04c6946)
+      '@nocobase/app-plugin-authorization': 1.0.0-beta.25(5218567d322260246983c0260c3d5f33)
+      '@nocobase/app-plugin-file': 1.0.0-beta.20(ce81da864efa6f2cfb4fcbd93243fbc3)
+      '@nocobase/app-server': 2.0.0-beta.1(@nocobase/caching@0.1.0-beta.2)(@nocobase/db-postgres@0.1.0-beta.3(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)))(@nocobase/db-sqlite@0.1.0-beta.4(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/i18n@1.0.0-beta.5(hono@4.13.27)(react-i18next@17.1.13(i18next@26.7.2(typescript@5.9.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3))(react@19.3.1)(typescript@5.9.3))(@nocobase/jobs@0.1.0-beta.2(pg@8.23.1))(@nocobase/queue@0.1.0-beta.8(pg@8.23.1))(@nocobase/service-provider@0.0.2-beta.1)(idb-keyval@6.3.0)(zod-to-json-schema@3.25.2(zod@4.6.7))
+      '@nocobase/authorization': 1.0.0-beta.12(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))
+      '@nocobase/db': 1.0.0-beta.18(better-sqlite3@13.2.0)(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)
+      '@nocobase/i18n': 1.0.0-beta.5(hono@4.13.27)(react-i18next@17.1.13(i18next@26.7.2(typescript@5.9.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3))(react@19.3.1)(typescript@5.9.3)
       '@nocobase/markdown-mermaid': 0.1.0-beta.3(react@19.3.1)
       '@nocobase/service-provider': 0.0.2-beta.1
       '@silurus/ooxml': 0.85.1
@@ -10785,10 +11307,10 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
       zod: 4.6.7
 
-  '@nocobase/app-plugin-scheduler@1.0.0-beta.14(cbacdb1b28d8b366215f5bbd853f417b)':
+  '@nocobase/app-plugin-scheduler@1.0.0-beta.14(7fb5b71d3e15150ce798eddac1ff16f8)':
     dependencies:
       '@base-ui/react': 1.10.0(@types/react@19.3.4)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@nocobase/app-cli': 1.0.0-beta.14(9a5d4df4f084534849d819664433455d)
+      '@nocobase/app-cli': 1.0.0-beta.14(5dcb93f93018f9fb7c5335c9f71446ea)
       '@nocobase/app-client': 2.0.0-beta.2(18e1b2b0e6890fe865d08c1e38800973)
       '@nocobase/app-plugin-authentication': 2.0.0-beta.2(f3c01e9801897fcbb403dbc1d7026b95)
       '@nocobase/app-plugin-authorization': 1.0.0-beta.25(e40ef5ea2000dd9e266a07742a53e502)
@@ -10817,7 +11339,7 @@ snapshots:
       '@nocobase/app-plugin-authorization': 1.0.0-beta.25(e40ef5ea2000dd9e266a07742a53e502)
       '@nocobase/app-plugin-notification': 1.0.0-beta.24(b5b9f6454b588e96e20d48b17d39b0df)
       '@nocobase/app-server': 2.0.0-beta.1(@nocobase/caching@0.1.0-beta.2)(@nocobase/db-postgres@0.1.0-beta.3(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)))(@nocobase/db-sqlite@0.1.0-beta.4(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/i18n@1.0.0-beta.5(hono@4.13.27)(react-i18next@17.1.13(i18next@26.7.2(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3))(@nocobase/jobs@0.1.0-beta.2(pg@8.23.1))(@nocobase/queue@0.1.0-beta.8(pg@8.23.1))(@nocobase/service-provider@0.0.2-beta.1)(idb-keyval@6.3.0)(zod-to-json-schema@3.25.2(zod@4.6.7))
-      '@nocobase/authorization': 1.0.0-beta.12(@nocobase/db@1.0.0-beta.18(better-sqlite3@13.2.0)(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))
+      '@nocobase/authorization': 1.0.0-beta.12(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))
       '@nocobase/db': 1.0.0-beta.18(better-sqlite3@13.2.0)(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)
       '@nocobase/i18n': 1.0.0-beta.5(hono@4.13.27)(react-i18next@17.1.13(i18next@26.7.2(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3)
       '@nocobase/service-provider': 0.0.2-beta.1
@@ -10829,10 +11351,10 @@ snapshots:
       react-router: 7.18.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       zod: 4.6.7
 
-  '@nocobase/app-plugin-workflow@2.0.0-beta.1(d014a178deb0633046a96b020e9cd951)':
+  '@nocobase/app-plugin-workflow@2.0.0-beta.1(0d420769b295180d04c44b2edc488009)':
     dependencies:
       '@base-ui/react': 1.10.0(@types/react@19.3.4)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@nocobase/app-cli': 1.0.0-beta.14(9a5d4df4f084534849d819664433455d)
+      '@nocobase/app-cli': 1.0.0-beta.14(5dcb93f93018f9fb7c5335c9f71446ea)
       '@nocobase/app-client': 2.0.0-beta.2(18e1b2b0e6890fe865d08c1e38800973)
       '@nocobase/app-plugin-authentication': 2.0.0-beta.2(f3c01e9801897fcbb403dbc1d7026b95)
       '@nocobase/app-plugin-authorization': 1.0.0-beta.25(e40ef5ea2000dd9e266a07742a53e502)
@@ -10858,7 +11380,7 @@ snapshots:
       vite: 6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1)
       zod: 4.6.7
     optionalDependencies:
-      '@nocobase/app-plugin-scheduler': 1.0.0-beta.14(cbacdb1b28d8b366215f5bbd853f417b)
+      '@nocobase/app-plugin-scheduler': 1.0.0-beta.14(7fb5b71d3e15150ce798eddac1ff16f8)
     transitivePeerDependencies:
       - '@google-cloud/storage'
 
@@ -10983,13 +11505,13 @@ snapshots:
       '@playwright/test': 1.66.1
       prettier: 3.10.3
 
-  '@nocobase/app-testing@0.1.0-beta.1(08a7d4014966a05251e057eca8550895)':
+  '@nocobase/app-testing@0.1.0-beta.1(c91fc7ecee745cbd9ca8f47cad12eb90)':
     dependencies:
       '@nocobase/db': 1.0.0-beta.18(better-sqlite3@13.2.0)(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)
       '@nocobase/db-sqlite': 0.1.0-beta.4(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)
       '@nocobase/db-testing': 0.1.0-beta.4(@nocobase/db-postgres@0.1.0-beta.3(@nocobase/db@1.0.0-beta.18(better-sqlite3@13.2.0)(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(better-sqlite3@13.2.0))(@nocobase/db-sqlite@0.1.0-beta.4(@nocobase/db@1.0.0-beta.18(better-sqlite3@13.2.0)(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/db@1.0.0-beta.18(better-sqlite3@13.2.0)(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(vitest@4.1.12)
     optionalDependencies:
-      '@nocobase/app-cli': 1.0.0-beta.14(9a5d4df4f084534849d819664433455d)
+      '@nocobase/app-cli': 1.0.0-beta.14(5dcb93f93018f9fb7c5335c9f71446ea)
       '@nocobase/app-client': 2.0.0-beta.2(18e1b2b0e6890fe865d08c1e38800973)
       '@nocobase/app-server': 2.0.0-beta.1(@nocobase/caching@0.1.0-beta.2)(@nocobase/db-postgres@0.1.0-beta.3(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)))(@nocobase/db-sqlite@0.1.0-beta.4(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(@nocobase/i18n@1.0.0-beta.5(hono@4.13.27)(react-i18next@17.1.13(i18next@26.7.2(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3))(@nocobase/jobs@0.1.0-beta.2(pg@8.23.1))(@nocobase/queue@0.1.0-beta.8(pg@8.23.1))(@nocobase/service-provider@0.0.2-beta.1)(idb-keyval@6.3.0)(zod-to-json-schema@3.25.2(zod@4.6.7))
       '@nocobase/db-postgres': 0.1.0-beta.3(@nocobase/db@1.0.0-beta.18(better-sqlite3@13.2.0)(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))(better-sqlite3@13.2.0)
@@ -11008,7 +11530,7 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@nocobase/authorization@1.0.0-beta.12(@nocobase/db@1.0.0-beta.18(better-sqlite3@13.2.0)(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))':
+  '@nocobase/authorization@1.0.0-beta.12(@nocobase/db@1.0.0-beta.18(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1))':
     dependencies:
       '@nocobase/db': 1.0.0-beta.18(better-sqlite3@13.2.0)(pg-query-stream@4.17.1(pg@8.23.1))(pg@8.23.1)
       hono: 4.13.27
@@ -11084,11 +11606,11 @@ snapshots:
       - supports-color
       - tedious
 
-  '@nocobase/dev-config@0.1.0-beta.19(4dd75e4a7a3e6736a87e99da8cedd2a5)':
+  '@nocobase/dev-config@0.1.0-beta.19(@tailwindcss/vite@4.3.5(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1)))(@testing-library/jest-dom@7.0.1(@testing-library/dom@10.4.2)(vitest@4.1.12))(@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3))(@vitejs/plugin-react@4.7.0(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1)))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(jsdom@30.1.3(@noble/hashes@2.5.1))(prettier@3.10.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1))(vitest@4.1.12)':
     dependencies:
       '@eslint-react/eslint-plugin': 5.30.9(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3)
       '@eslint/js': 10.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))
-      '@vitest/eslint-plugin': 1.6.28(@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3)(vitest@4.1.12)
+      '@vitest/eslint-plugin': 1.6.28(@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3)(vitest@4.1.12)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
       eslint-config-prettier: 10.2.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))
       eslint-plugin-react-hooks: 7.1.1(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))
@@ -11097,7 +11619,7 @@ snapshots:
       import-meta-resolve: 4.2.0
       prettier: 3.10.3
       typescript: 6.0.3
-      typescript-eslint: 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
+      typescript-eslint: 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3)
     optionalDependencies:
       '@tailwindcss/vite': 4.3.5(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1))
       '@testing-library/jest-dom': 7.0.1(@testing-library/dom@10.4.2)(vitest@4.1.12)
@@ -11114,6 +11636,37 @@ snapshots:
       - supports-color
       - tsrs
 
+  '@nocobase/dev-config@0.1.0-beta.19(@tailwindcss/vite@4.3.5(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1)))(@testing-library/jest-dom@7.0.1(@testing-library/dom@10.4.2)(vitest@4.1.12))(@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(@vitejs/plugin-react@4.7.0(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1)))(eslint@10.17.0(jiti@2.7.0))(jsdom@30.1.3(@noble/hashes@2.5.1))(prettier@3.10.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3)(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1))(vitest@4.1.12)':
+    dependencies:
+      '@eslint-react/eslint-plugin': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint/js': 10.0.1(eslint@10.17.0(jiti@2.7.0))
+      '@vitest/eslint-plugin': 1.6.28(@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)(vitest@4.1.12)
+      eslint: 10.17.0(jiti@2.7.0)
+      eslint-config-prettier: 10.2.0(eslint@10.17.0(jiti@2.7.0))
+      eslint-plugin-react-hooks: 7.1.1(eslint@10.17.0(jiti@2.7.0))
+      eslint-plugin-react-refresh: 0.5.8(eslint@10.17.0(jiti@2.7.0))
+      globals: 17.15.0
+      import-meta-resolve: 4.2.0
+      prettier: 3.10.3
+      typescript: 5.9.3
+      typescript-eslint: 8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+    optionalDependencies:
+      '@tailwindcss/vite': 4.3.5(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1))
+      '@testing-library/jest-dom': 7.0.1(@testing-library/dom@10.4.2)(vitest@4.1.12)
+      '@testing-library/react': 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@vitejs/plugin-react': 4.7.0(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1))
+      jsdom: 30.1.3(@noble/hashes@2.5.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      vite: 6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1)
+      vitest: 4.1.12(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(jsdom@30.1.3(@noble/hashes@2.5.1))(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1))
+    transitivePeerDependencies:
+      - '@typescript-eslint/eslint-plugin'
+      - '@typescript/native'
+      - supports-color
+      - tsrs
+    optional: true
+
   '@nocobase/drive@0.1.0-beta.4':
     dependencies:
       '@aws-sdk/client-s3': 3.1194.0
@@ -11122,9 +11675,9 @@ snapshots:
     transitivePeerDependencies:
       - '@google-cloud/storage'
 
-  '@nocobase/hub-cli@1.0.0-beta.1(@nocobase/app-cli@1.0.0-beta.14(9a5d4df4f084534849d819664433455d))(@oclif/core@4.14.0)':
+  '@nocobase/hub-cli@1.0.0-beta.1(@nocobase/app-cli@1.0.0-beta.14(5dcb93f93018f9fb7c5335c9f71446ea))(@oclif/core@4.14.0)':
     dependencies:
-      '@nocobase/app-cli': 1.0.0-beta.14(9a5d4df4f084534849d819664433455d)
+      '@nocobase/app-cli': 1.0.0-beta.14(5dcb93f93018f9fb7c5335c9f71446ea)
       '@oclif/core': 4.14.0
       tar: 7.5.24
 
@@ -11477,6 +12030,58 @@ snapshots:
       prompts: 2.4.2
       tinyexec: 1.5.1
 
+  '@refinedev/cli@2.16.52(@types/node@24.19.5)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@npmcli/package-json': 5.2.1
+      '@refinedev/devtools-server': 2.0.2(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      boxen: 5.1.2
+      camelcase: 6.3.0
+      cardinal: 2.1.1
+      center-align: 1.0.1
+      chalk: 4.1.2
+      cli-table3: 0.6.5
+      commander: 9.4.1
+      conf: 10.2.0
+      decamelize: 5.0.1
+      dedent: 0.7.0
+      dotenv: 16.6.1
+      envinfo: 7.21.0
+      execa: 5.1.1
+      figlet: 1.13.0
+      fs-extra: 10.1.0
+      globby: 11.1.0
+      gray-matter: 4.0.3
+      handlebars: 4.7.10
+      inquirer: 8.2.7(@types/node@24.19.5)
+      inquirer-autocomplete-prompt: 2.0.1(inquirer@8.2.7(@types/node@24.19.5))
+      jscodeshift: 17.4.1
+      marked: 4.3.0
+      marked-terminal: 6.3.1(marked@4.3.0)
+      node-emoji: 2.2.0
+      node-env-type: 0.0.8
+      node-fetch: 2.7.0
+      ora: 5.4.1
+      pluralize: 8.0.0
+      preferred-pm: 3.1.4
+      prettier: 2.8.8
+      semver: 7.5.2
+      semver-diff: 3.1.1
+      temp: 0.9.4
+      tslib: 2.9.1
+    transitivePeerDependencies:
+      - '@babel/preset-env'
+      - '@types/node'
+      - '@types/react'
+      - '@types/react-dom'
+      - bluebird
+      - bufferutil
+      - encoding
+      - react
+      - react-dom
+      - supports-color
+      - utf-8-validate
+    optional: true
+
   '@refinedev/cli@2.16.52(@types/node@24.19.5)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
     dependencies:
       '@npmcli/package-json': 5.2.1
@@ -11553,6 +12158,41 @@ snapshots:
       error-stack-parser: 2.1.4
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
+
+  '@refinedev/devtools-server@2.0.2(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@refinedev/devtools-shared': 2.0.2(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@types/react': 19.3.4
+      '@types/react-dom': 19.3.0(@types/react@19.3.4)
+      body-parser: 1.20.9
+      boxen: 5.1.2
+      chalk: 4.1.2
+      dedent: 0.7.0
+      dotenv: 16.6.1
+      error-stack-parser: 2.1.4
+      execa: 5.1.1
+      express: 4.22.3
+      fs-extra: 10.1.0
+      globby: 11.1.0
+      gray-matter: 4.0.3
+      http-proxy-middleware: 3.0.11
+      jscodeshift: 17.4.1
+      lodash: 4.18.1
+      lodash-es: 4.18.1
+      marked: 4.3.0
+      node-fetch: 2.7.0
+      package-manager-detector: 0.1.2
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      sanitize-html: 2.19.0
+      ws: 8.23.4
+    transitivePeerDependencies:
+      - '@babel/preset-env'
+      - bufferutil
+      - encoding
+      - supports-color
+      - utf-8-validate
+    optional: true
 
   '@refinedev/devtools-server@2.0.2(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
     dependencies:
@@ -12346,10 +12986,10 @@ snapshots:
 
   '@types/validate-npm-package-name@4.0.2': {}
 
-  '@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3)':
+  '@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3)':
     dependencies:
       '@eslint-community/regexpp': 4.12.4
-      '@typescript-eslint/parser': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
+      '@typescript-eslint/parser': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3)
       '@typescript-eslint/scope-manager': 8.76.0
       '@typescript-eslint/type-utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3)
       '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3)
@@ -12364,7 +13004,26 @@ snapshots:
       - supports-color
       - tsrs
 
-  '@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)':
+  '@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)':
+    dependencies:
+      '@eslint-community/regexpp': 4.12.4
+      '@typescript-eslint/parser': 8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/scope-manager': 8.76.0
+      '@typescript-eslint/type-utils': 8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/visitor-keys': 8.76.0
+      eslint: 10.17.0(jiti@2.7.0)
+      ignore: 7.0.18
+      natural-compare: 1.4.0
+      ts-api-utils: 2.5.0(typescript@5.9.3)
+      typescript: 5.9.3
+    transitivePeerDependencies:
+      - '@typescript/native'
+      - supports-color
+      - tsrs
+    optional: true
+
+  '@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3)':
     dependencies:
       '@typescript-eslint/scope-manager': 8.76.0
       '@typescript-eslint/types': 8.76.0
@@ -12377,6 +13036,31 @@ snapshots:
       - '@typescript/native'
       - supports-color
       - tsrs
+
+  '@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)':
+    dependencies:
+      '@typescript-eslint/scope-manager': 8.76.0
+      '@typescript-eslint/types': 8.76.0
+      '@typescript-eslint/typescript-estree': 8.76.0(typescript@5.9.3)
+      '@typescript-eslint/visitor-keys': 8.76.0
+      debug: 4.4.3(supports-color@8.1.1)
+      eslint: 10.17.0(jiti@2.7.0)
+      typescript: 5.9.3
+    transitivePeerDependencies:
+      - '@typescript/native'
+      - supports-color
+      - tsrs
+    optional: true
+
+  '@typescript-eslint/project-service@8.76.0(typescript@5.9.3)':
+    dependencies:
+      '@typescript-eslint/tsconfig-utils': 8.76.0(typescript@5.9.3)
+      '@typescript-eslint/types': 8.76.0
+      debug: 4.4.3(supports-color@8.1.1)
+      typescript: 5.9.3
+    transitivePeerDependencies:
+      - supports-color
+    optional: true
 
   '@typescript-eslint/project-service@8.76.0(typescript@6.0.3)':
     dependencies:
@@ -12391,6 +13075,11 @@ snapshots:
     dependencies:
       '@typescript-eslint/types': 8.76.0
       '@typescript-eslint/visitor-keys': 8.76.0
+
+  '@typescript-eslint/tsconfig-utils@8.76.0(typescript@5.9.3)':
+    dependencies:
+      typescript: 5.9.3
+    optional: true
 
   '@typescript-eslint/tsconfig-utils@8.76.0(typescript@6.0.3)':
     dependencies:
@@ -12410,7 +13099,38 @@ snapshots:
       - supports-color
       - tsrs
 
+  '@typescript-eslint/type-utils@8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)':
+    dependencies:
+      '@typescript-eslint/types': 8.76.0
+      '@typescript-eslint/typescript-estree': 8.76.0(typescript@5.9.3)
+      '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      debug: 4.4.3(supports-color@8.1.1)
+      eslint: 10.17.0(jiti@2.7.0)
+      ts-api-utils: 2.5.0(typescript@5.9.3)
+      typescript: 5.9.3
+    transitivePeerDependencies:
+      - '@typescript/native'
+      - supports-color
+      - tsrs
+    optional: true
+
   '@typescript-eslint/types@8.76.0': {}
+
+  '@typescript-eslint/typescript-estree@8.76.0(typescript@5.9.3)':
+    dependencies:
+      '@typescript-eslint/project-service': 8.76.0(typescript@5.9.3)
+      '@typescript-eslint/tsconfig-utils': 8.76.0(typescript@5.9.3)
+      '@typescript-eslint/types': 8.76.0
+      '@typescript-eslint/visitor-keys': 8.76.0
+      debug: 4.4.3(supports-color@8.1.1)
+      minimatch: 11.0.19
+      semver: 7.8.6
+      tinyglobby: 0.2.17
+      ts-api-utils: 2.5.0(typescript@5.9.3)
+      typescript: 5.9.3
+    transitivePeerDependencies:
+      - supports-color
+    optional: true
 
   '@typescript-eslint/typescript-estree@8.76.0(typescript@6.0.3)':
     dependencies:
@@ -12439,6 +13159,20 @@ snapshots:
       - '@typescript/native'
       - supports-color
       - tsrs
+
+  '@typescript-eslint/utils@8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)':
+    dependencies:
+      '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0))
+      '@typescript-eslint/scope-manager': 8.76.0
+      '@typescript-eslint/types': 8.76.0
+      '@typescript-eslint/typescript-estree': 8.76.0(typescript@5.9.3)
+      eslint: 10.17.0(jiti@2.7.0)
+      typescript: 5.9.3
+    transitivePeerDependencies:
+      - '@typescript/native'
+      - supports-color
+      - tsrs
+    optional: true
 
   '@typescript-eslint/visitor-keys@8.76.0':
     dependencies:
@@ -12478,19 +13212,34 @@ snapshots:
       tinyrainbow: 3.2.1
       vitest: 4.1.12(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(jsdom@30.1.3(@noble/hashes@2.5.1))(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1))
 
-  '@vitest/eslint-plugin@1.6.28(@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3)(vitest@4.1.12)':
+  '@vitest/eslint-plugin@1.6.28(@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3)(vitest@4.1.12)':
     dependencies:
       '@typescript-eslint/scope-manager': 8.76.0
       '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
     optionalDependencies:
-      '@typescript-eslint/eslint-plugin': 8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3)
+      '@typescript-eslint/eslint-plugin': 8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3)
       typescript: 6.0.3
       vitest: 4.1.12(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(jsdom@30.1.3(@noble/hashes@2.5.1))(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1))
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
       - tsrs
+
+  '@vitest/eslint-plugin@1.6.28(@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)(vitest@4.1.12)':
+    dependencies:
+      '@typescript-eslint/scope-manager': 8.76.0
+      '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      eslint: 10.17.0(jiti@2.7.0)
+    optionalDependencies:
+      '@typescript-eslint/eslint-plugin': 8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      typescript: 5.9.3
+      vitest: 4.1.12(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(jsdom@30.1.3(@noble/hashes@2.5.1))(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1))
+    transitivePeerDependencies:
+      - '@typescript/native'
+      - supports-color
+      - tsrs
+    optional: true
 
   '@vitest/expect@4.1.12':
     dependencies:
@@ -13684,6 +14433,11 @@ snapshots:
     dependencies:
       eslint: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
 
+  eslint-config-prettier@10.2.0(eslint@10.17.0(jiti@2.7.0)):
+    dependencies:
+      eslint: 10.17.0(jiti@2.7.0)
+    optional: true
+
   eslint-plugin-react-dom@5.30.9(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3):
     dependencies:
       '@eslint-react/ast': 5.30.9(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3)
@@ -13703,6 +14457,26 @@ snapshots:
       - supports-color
       - tsrs
 
+  eslint-plugin-react-dom@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3):
+    dependencies:
+      '@eslint-react/ast': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/jsx': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/shared': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/var': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/types': 8.76.0
+      '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      compare-versions: 6.1.1
+      ts-pattern: 5.9.2
+      typescript: 5.9.3
+    optionalDependencies:
+      eslint: 10.17.0(jiti@2.7.0)
+    transitivePeerDependencies:
+      - '@typescript/native'
+      - supports-color
+      - tsrs
+    optional: true
+
   eslint-plugin-react-hooks@7.1.1(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1)):
     dependencies:
       '@babel/core': 7.29.21
@@ -13713,6 +14487,18 @@ snapshots:
       zod-validation-error: 4.0.2(zod@4.6.7)
     transitivePeerDependencies:
       - supports-color
+
+  eslint-plugin-react-hooks@7.1.1(eslint@10.17.0(jiti@2.7.0)):
+    dependencies:
+      '@babel/core': 7.29.21
+      '@babel/parser': 7.29.21
+      eslint: 10.17.0(jiti@2.7.0)
+      hermes-parser: 0.25.1
+      zod: 4.6.7
+      zod-validation-error: 4.0.2(zod@4.6.7)
+    transitivePeerDependencies:
+      - supports-color
+    optional: true
 
   eslint-plugin-react-jsx@5.30.9(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3):
     dependencies:
@@ -13730,6 +14516,24 @@ snapshots:
       - '@typescript/native'
       - supports-color
       - tsrs
+
+  eslint-plugin-react-jsx@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3):
+    dependencies:
+      '@eslint-react/ast': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/core': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/jsx': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/shared': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/types': 8.76.0
+      '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      typescript: 5.9.3
+    optionalDependencies:
+      eslint: 10.17.0(jiti@2.7.0)
+    transitivePeerDependencies:
+      - '@typescript/native'
+      - supports-color
+      - tsrs
+    optional: true
 
   eslint-plugin-react-naming-convention@5.30.9(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3):
     dependencies:
@@ -13749,9 +14553,33 @@ snapshots:
       - supports-color
       - tsrs
 
+  eslint-plugin-react-naming-convention@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3):
+    dependencies:
+      '@eslint-react/ast': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/core': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/shared': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/var': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/types': 8.76.0
+      '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      ts-pattern: 5.9.2
+      typescript: 5.9.3
+    optionalDependencies:
+      eslint: 10.17.0(jiti@2.7.0)
+    transitivePeerDependencies:
+      - '@typescript/native'
+      - supports-color
+      - tsrs
+    optional: true
+
   eslint-plugin-react-refresh@0.5.8(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1)):
     dependencies:
       eslint: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
+
+  eslint-plugin-react-refresh@0.5.8(eslint@10.17.0(jiti@2.7.0)):
+    dependencies:
+      eslint: 10.17.0(jiti@2.7.0)
+    optional: true
 
   eslint-plugin-react-rsc@5.30.9(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3):
     dependencies:
@@ -13770,6 +14598,24 @@ snapshots:
       - supports-color
       - tsrs
 
+  eslint-plugin-react-rsc@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3):
+    dependencies:
+      '@eslint-react/ast': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/core': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/shared': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/var': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/types': 8.76.0
+      '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      typescript: 5.9.3
+    optionalDependencies:
+      eslint: 10.17.0(jiti@2.7.0)
+    transitivePeerDependencies:
+      - '@typescript/native'
+      - supports-color
+      - tsrs
+    optional: true
+
   eslint-plugin-react-web-api@5.30.9(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3):
     dependencies:
       '@eslint-react/ast': 5.30.9(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3)
@@ -13787,6 +14633,25 @@ snapshots:
       - '@typescript/native'
       - supports-color
       - tsrs
+
+  eslint-plugin-react-web-api@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3):
+    dependencies:
+      '@eslint-react/ast': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/core': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/shared': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/var': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/types': 8.76.0
+      '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      ts-pattern: 5.9.2
+      typescript: 5.9.3
+    optionalDependencies:
+      eslint: 10.17.0(jiti@2.7.0)
+    transitivePeerDependencies:
+      - '@typescript/native'
+      - supports-color
+      - tsrs
+    optional: true
 
   eslint-plugin-react-x@5.30.9(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3):
     dependencies:
@@ -13811,6 +14676,30 @@ snapshots:
       - supports-color
       - tsrs
 
+  eslint-plugin-react-x@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3):
+    dependencies:
+      '@eslint-react/ast': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/core': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/jsx': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/shared': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/var': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/scope-manager': 8.76.0
+      '@typescript-eslint/types': 8.76.0
+      '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      compare-versions: 6.1.1
+      string-ts: 3.0.0
+      ts-api-utils: 2.5.0(typescript@5.9.3)
+      ts-pattern: 5.9.2
+      typescript: 5.9.3
+    optionalDependencies:
+      eslint: 10.17.0(jiti@2.7.0)
+    transitivePeerDependencies:
+      - '@typescript/native'
+      - supports-color
+      - tsrs
+    optional: true
+
   eslint-scope@9.1.3:
     dependencies:
       '@types/estree': 1.0.11
@@ -13819,6 +14708,44 @@ snapshots:
   eslint-visitor-keys@3.4.3: {}
 
   eslint-visitor-keys@5.0.1: {}
+
+  eslint@10.17.0(jiti@2.7.0):
+    dependencies:
+      '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0))
+      '@eslint-community/regexpp': 4.12.4
+      '@eslint/config-array': 0.23.7(supports-color@8.1.1)
+      '@eslint/config-helpers': 0.7.0
+      '@eslint/core': 1.2.1
+      '@eslint/plugin-kit': 0.7.3
+      '@humanfs/node': 0.16.8
+      '@humanwhocodes/module-importer': 1.0.1
+      '@humanwhocodes/retry': 0.4.3
+      '@types/estree': 1.0.11
+      ajv: 6.15.0
+      cross-spawn: 7.1.2
+      debug: 4.4.3(supports-color@8.1.1)
+      escape-string-regexp: 4.0.0
+      eslint-scope: 9.1.3
+      eslint-visitor-keys: 5.0.1
+      espree: 11.2.0
+      esquery: 1.7.0
+      esutils: 2.0.3
+      fast-deep-equal: 3.1.3
+      file-entry-cache: 11.1.7
+      find-up: 5.0.0
+      glob-parent: 6.0.2
+      ignore: 5.3.2
+      imurmurhash: 0.1.4
+      is-glob: 4.0.3
+      json-stable-stringify-without-jsonify: 1.0.1
+      minimatch: 11.0.19
+      natural-compare: 1.4.0
+      optionator: 0.9.4
+    optionalDependencies:
+      jiti: 2.7.0
+    transitivePeerDependencies:
+      - supports-color
+    optional: true
 
   eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1):
     dependencies:
@@ -14469,6 +15396,18 @@ snapshots:
       statuses: 2.0.2
       toidentifier: 1.0.1
 
+  http-proxy-middleware@3.0.11:
+    dependencies:
+      '@types/http-proxy': 1.17.17
+      debug: 4.4.3(supports-color@8.1.1)
+      http-proxy: 1.18.1(debug@4.4.3)
+      is-glob: 4.0.3
+      is-plain-object: 5.1.0
+      micromatch: 4.0.8
+    transitivePeerDependencies:
+      - supports-color
+    optional: true
+
   http-proxy-middleware@3.0.11(supports-color@8.1.1):
     dependencies:
       '@types/http-proxy': 1.17.17
@@ -14487,6 +15426,15 @@ snapshots:
       requires-port: 1.0.0
     transitivePeerDependencies:
       - debug
+
+  http-proxy@1.18.1(debug@4.4.3):
+    dependencies:
+      eventemitter3: 4.0.7
+      follow-redirects: 1.16.3(debug@4.4.3)
+      requires-port: 1.0.0
+    transitivePeerDependencies:
+      - debug
+    optional: true
 
   https-proxy-agent@5.0.1(supports-color@8.1.1):
     dependencies:
@@ -16325,7 +17273,6 @@ snapshots:
     optionalDependencies:
       react-dom: 19.3.1(react@19.3.1)
       typescript: 5.9.3
-    optional: true
 
   react-i18next@17.1.13(i18next@26.7.2(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3):
     dependencies:
@@ -17090,6 +18037,11 @@ snapshots:
 
   ts-algebra@2.0.0: {}
 
+  ts-api-utils@2.5.0(typescript@5.9.3):
+    dependencies:
+      typescript: 5.9.3
+    optional: true
+
   ts-api-utils@2.5.0(typescript@6.0.3):
     dependencies:
       typescript: 6.0.3
@@ -17154,10 +18106,10 @@ snapshots:
       media-typer: 1.1.1
       mime-types: 3.0.2
 
-  typescript-eslint@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3):
+  typescript-eslint@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3):
     dependencies:
-      '@typescript-eslint/eslint-plugin': 8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3)
-      '@typescript-eslint/parser': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
+      '@typescript-eslint/eslint-plugin': 8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3)
+      '@typescript-eslint/parser': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3)
       '@typescript-eslint/typescript-estree': 8.76.0(typescript@6.0.3)
       '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
@@ -17166,6 +18118,20 @@ snapshots:
       - '@typescript/native'
       - supports-color
       - tsrs
+
+  typescript-eslint@8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3):
+    dependencies:
+      '@typescript-eslint/eslint-plugin': 8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/parser': 8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/typescript-estree': 8.76.0(typescript@5.9.3)
+      '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      eslint: 10.17.0(jiti@2.7.0)
+      typescript: 5.9.3
+    transitivePeerDependencies:
+      - '@typescript/native'
+      - supports-color
+      - tsrs
+    optional: true
 
   typescript@5.9.3: {}
 

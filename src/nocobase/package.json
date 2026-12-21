@@ -170,7 +170,8 @@
     "@nocobase/repository-input": "0.1.0-beta.2",
     "@nocobase/app-cli": "1.0.0-beta.14",
     "@business-assistant/app-plugin-smoke": "workspace:*",
-    "@business-assistant/app-plugin-organization-foundation": "workspace:*"
+    "@business-assistant/app-plugin-organization-foundation": "workspace:*",
+    "@business-assistant/app-plugin-knowledge-tools": "workspace:*"
   },
   "imports": {
     "#components/*": "./client/components/*.js",
