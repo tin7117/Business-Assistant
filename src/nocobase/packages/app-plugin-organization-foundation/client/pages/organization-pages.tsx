@@ -537,7 +537,7 @@ function usePage(kind: 'organizations' | 'brands' | 'campuses') {
       .catch((e) => setError(e.message));
   useEffect(() => {
     void load();
-    void fetch('/main/api/authorization/permissions')
+    void fetch('/main/api/organizationPermissions')
       .then((r) => r.json())
       .then((v) => setPermissions(v?.data ?? v ?? {}))
       .catch(() => undefined);

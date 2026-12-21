@@ -43,6 +43,18 @@ const securedOrganizationRoutes = defineApiRoutes<AppPluginApplication>(async (a
   const authentication = app.container.resolve(authenticationToken);
   const authorization = app.container.resolve(authorizationToken);
   router.use('*', authentication.required(), authorization.middleware());
+  router.get('/organizationPermissions', async (context) => {
+    const authzContext = (context as any).var?.authz;
+    if (!authzContext?.identity) return context.json({ error: { message: 'Authorization context is unavailable.' } }, 403);
+    const sets = await (authorization as any).permissionSets.getEffective(authzContext.identity);
+    const unrestricted = Boolean(authzContext.identity?.principal?.isRoot || authzContext.identity?.principal?.isSuperAdmin);
+    return context.json({
+      data: {
+        unrestricted,
+        permissions: sets.flatMap((set: any) => set.grants ?? []),
+      },
+    });
+  });
   router.use('*', async (context, next) => {
     const parts = context.req.path.split('/');
     const repository = parts.at(-2) ?? '';
