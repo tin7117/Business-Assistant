@@ -1,0 +1,40 @@
+# R3-B Chatwoot Integration Evidence
+
+Ngày kiểm tra: 2026-12-22. Branch: `feature/v3-runtime-bootstrap`. Baseline: `92756f7`.
+
+## Verified baseline
+
+- Runtime composition dùng `@nocobase/app-plugin-ai-employee`, không dùng `@nocobase/plugin-ai` hoặc `@nocobase/app-plugin-agents`.
+- Custom tool `search_native_knowledge` và employee `ai_assistant_service` đang được đăng ký trong `src/nocobase/packages/app-plugin-knowledge-tools/server/plugin.ts` bằng `defineTools`, `AIResourceRegistrar` và `registerAIEmployees()`.
+- Native invocation contract đã xác minh trong `@nocobase/app-plugin-ai-employee`: `AgentServiceFactory.createAIEmployee({ username, state, actor, runtime })` trả về `AgentService`; `AgentService.invoke()` nhận `AgentInvokeRequest` và chạy dưới `Actor` được truyền vào.
+- `Actor` native gồm `id`, `roles`, `isRoot`, `locale` và `scope`. Không có contract cho phép lấy actor từ Chatwoot payload; integration phải bind actor ở server-side.
+- Không tìm thấy Chatwoot adapter, webhook route, integration mapping hoặc outbound Message API adapter trong source hiện tại.
+- `docs/operations/R3_A_AGENT_AUTH_GROUNDING_GATE_EVIDENCE.vi.md` đang kết luận `R3_A_AGENT_AUTH_GROUNDING_GATE = BLOCKED`.
+
+## Security blockers before R3-B
+
+1. Native Knowledge scope hiện chưa đạt fail-closed: báo cáo R3-A ghi nhận `default` Space vẫn có thể được đọc khi actor có Permission Set assignment.
+2. Space policy còn phụ thuộc `smallWonderRefs` hard-coded; chưa có policy động chỉ dựa trên Space Binding.
+3. Retrieval chạy trong tool call nhưng chưa có evidence trace bắt buộc gắn với `requestId`/`turnId` để outbound guard kiểm chứng.
+4. Khi không có evidence, tool trả về danh sách rỗng và system prompt chỉ yêu cầu model từ chối; chưa có backend decision gate chặn business answer không có evidence.
+5. Chưa có runtime matrix chứng minh non-root actor: allowed Space, parent Space, sibling Space, default Space, folder inheritance và article revoke.
+
+## R3-B status
+
+`BLOCKED_NATIVE_AGENT_INVOCATION`: invocation API tồn tại và đã xác minh ở source, nhưng chưa có một server-side Chatwoot binding hợp lệ để cung cấp actor thực, integration chưa tồn tại, và grounding/authorization gates chưa PASS. Không bật outbound, không tạo webhook route giả, không dùng actor giả hoặc Root/Admin để thay thế kiểm thử.
+
+## Required next steps
+
+1. Hoàn tất R3-A: loại default khỏi grounding scope, bỏ policy hard-coded, thêm evidence decision gate và chạy non-root runtime matrix.
+2. Chốt một native server-side binding cho actor được phép xử lý từng integration; actor không được lấy từ webhook payload.
+3. Sau đó mới triển khai Chatwoot adapter tối thiểu: authenticated inbound, dynamic account/inbox mapping, idempotency, human takeover check và outbound adapter disabled-by-default.
+4. Chỉ bật outbound sau khi test inbox đạt đầy đủ acceptance matrix và owner phê duyệt.
+
+## Validation performed
+
+- Branch/HEAD/working tree: verified.
+- Installed AI Employee declarations and implementation: verified.
+- Existing tool registration source: verified.
+- Existing Chatwoot integration source: not present.
+- Runtime Chatwoot E2E: NOT RUN because the security gates and adapter contract are blocked.
+- Production deployment/outbound: NOT RUN.
