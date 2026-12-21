@@ -7,7 +7,8 @@ Milestones are **sequential gates**, not calendar promises. All statuses start P
 | V3.0 Discovery | Validate NocoBase 3 Core | Pinned version/license/source audit, capability matrix, gaps | Source-verifiable APIs, Community license, architecture decision |
 | V3.1 Foundation | Bootstrap independent project | Official app scaffold, isolated compose/env, CI/unit tests, backup/rollback plan | Build PASS; infrastructure isolation; runtime NOT_RUN until approval |
 | V3.2 Organization | Multi-tenant structure | Organizations, brands, campuses, schedules, native admin | `PASS_OWNER_ACCEPTED` |
-| V3.3-A Knowledge assessment | Xác minh capability và kiến trúc | Official native Knowledge audit, V2 source audit, Vietnamese retrieval assessment | `V3.3_A_RESEARCH_CORRECTED` — package not installed, compatibility pending |
+| V3.3-A Knowledge assessment | Xác minh capability và kiến trúc | Official native Knowledge audit, V2 source audit, Vietnamese retrieval assessment | `V3.3_A_RESEARCH_CORRECTED` |
+| V3.3-B Knowledge runtime validation | Xác minh runtime Knowledge disposable | Official plugin, migrations, UI, CRUD, search, scope/access and AI path evidence | `V3.3_B_BLOCKED` — CRUD blocked by Knowledge permission provisioning |
 | V3.4 Chatwoot | AI customer-service integration | Dynamic account/inbox mapping, authenticated inbound, agent reply, dedupe, takeover | Test inbox E2E, retry/race/handoff PASS |
 | V3.5 Internal Agents | Staff assistants | Role-scoped agent configurations and tool access | Real execution-principal and negative privilege tests |
 | V3.6 Business actions | Parent tour workflow | Validated multi-turn requests, persistence, status, optional sync | No false booking confirmation, idempotent create/update |

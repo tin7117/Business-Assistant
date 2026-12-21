@@ -38,3 +38,7 @@ Basic Knowledge storage/UI không đồng nghĩa với AI retrieval. Tài liệu
 - Official plugin index: [NocoBase plugins](https://docs.nocobase.com/core/reference/plugins/).
 - Package exports và peer dependencies được kiểm tra từ package `0.1.0-beta.0` trong disposable worktree; typecheck server/client đã PASS.
 
+## Runtime gate update — 2026-12-21
+
+Disposable runtime xác nhận native plugin khởi động, chạy migration và render UI sau login; tuy nhiên thao tác tạo Knowledge article bị permission-denied dưới user bootstrap/root. Vì vậy route HTTP 200 không được coi là bằng chứng CRUD hoặc ACL PASS. Cần provision permission bằng cơ chế chính thức của NocoBase trong disposable fixture trước khi đánh giá folder, article, version, search và scope isolation.
+
