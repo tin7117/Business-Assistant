@@ -4,6 +4,7 @@ import { KnowledgePage } from '@nocobase/app-plugin-knowledge/client/pages';
 import { Button } from '#components/ui/button';
 import { Input } from '#components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '#components/ui/select';
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '#components/ui/dialog';
 
 type Space = { scope: string; scopeId: string; title?: string; inherited?: boolean };
 type TreeEntry = { space: Space; docs?: unknown[] };
@@ -24,6 +25,8 @@ export function KnowledgeSpacesPage() {
   const [topic, setTopic] = useState('');
   const [sourceIds, setSourceIds] = useState('');
   const [topics, setTopics] = useState<{ id: number; name: string }[]>([]);
+  const [topicManagerOpen, setTopicManagerOpen] = useState(false);
+  const [newTopic, setNewTopic] = useState('');
   const [searchParams] = useSearchParams();
   const propertiesOpen = searchParams.get('mode') === 'edit' && Boolean(searchParams.get('doc'));
 
@@ -79,7 +82,8 @@ export function KnowledgeSpacesPage() {
     const values = { documentId: docId, topic, sourceIds: sourceIds.split(',').map((v) => v.trim()).filter(Boolean) };
     await fetch(`/main/api/knowledgeDocumentMetadata/${existing.data?.[0] ? 'updateOne' : 'createOne'}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(existing.data?.[0] ? { filter: { id: existing.data[0].id }, values } : { values }) });
   };
-  const createTopic = async () => { if (!topic.trim()) return; await fetch('/main/api/knowledgeTopics/createOne', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ values: { name: topic.trim() } }) }); setTopics([...topics, { id: Date.now(), name: topic.trim() }]); };
+  const createTopic = async () => { if (!newTopic.trim()) return; const response = await fetch('/main/api/knowledgeTopics/createOne', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ values: { name: newTopic.trim() } }) }); const body = await response.json(); if (!response.ok) throw new Error(body?.error?.message ?? 'Unable to create topic'); setTopics([...topics, body.data]); setNewTopic(''); };
+  const deleteTopic = async (id: number) => { const response = await fetch('/main/api/knowledgeTopics/deleteOne', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ filter: { id } }) }); if (!response.ok) throw new Error('Unable to delete topic'); setTopics(topics.filter((item) => item.id !== id)); if (topics.find((item) => item.id === id)?.name === topic) setTopic(''); };
   if (error) return <main className='p-6 text-destructive'>{error}</main>;
   if (!selected) return <main className='p-6'>Loading Knowledge Spaces…</main>;
 
@@ -100,12 +104,13 @@ export function KnowledgeSpacesPage() {
           <h2 className='font-semibold'>Article Properties</h2>
           <p className='text-xs text-muted-foreground'>Editing article: {docId}</p>
           <label className='text-sm font-medium'>Topic</label><Select value={topic} onValueChange={(value) => setTopic(value ?? '')}><SelectTrigger><SelectValue placeholder='Select topic' /></SelectTrigger><SelectContent>{topics.map((item) => <SelectItem key={item.id} value={item.name}>{item.name}</SelectItem>)}</SelectContent></Select>
-          <Button variant='outline' onClick={() => void createTopic()}>Add topic</Button>
+          <Button variant='outline' onClick={() => setTopicManagerOpen(true)}>Manage topics</Button>
           <label className='text-sm font-medium'>Source IDs</label><Input placeholder='N007, N008' value={sourceIds} onChange={(e) => setSourceIds(e.target.value)} />
           <Button onClick={() => void saveMetadata()} disabled={!docId}>Save Properties</Button>
         </aside>}
         </div>
       </div>
+      <Dialog open={topicManagerOpen} onOpenChange={setTopicManagerOpen}><DialogContent><DialogHeader><DialogTitle>Manage topics</DialogTitle></DialogHeader><div className='flex gap-2'><Input placeholder='New topic' value={newTopic} onChange={(e) => setNewTopic(e.target.value)} /><Button onClick={() => void createTopic()}>Add</Button></div><div className='flex flex-col gap-2'>{topics.map((item) => <div className='flex items-center justify-between rounded-md border px-3 py-2' key={item.id}><span>{item.name}</span><Button variant='destructive' size='sm' onClick={() => void deleteTopic(item.id)}>Delete</Button></div>)}</div><DialogFooter><Button variant='outline' onClick={() => setTopicManagerOpen(false)}>Close</Button></DialogFooter></DialogContent></Dialog>
     </main>
   );
 }
