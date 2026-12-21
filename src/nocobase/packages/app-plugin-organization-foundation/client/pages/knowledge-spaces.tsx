@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router';
 import { KnowledgePage } from '@nocobase/app-plugin-knowledge/client/pages';
 import { Button } from '#components/ui/button';
 import { Input } from '#components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '#components/ui/select';
 
 type Space = { scope: string; scopeId: string; title?: string; inherited?: boolean };
 type TreeEntry = { space: Space; docs?: unknown[] };
@@ -98,7 +99,7 @@ export function KnowledgeSpacesPage() {
         {propertiesOpen && <aside className='flex flex-col gap-3 rounded-lg border bg-card p-4'>
           <h2 className='font-semibold'>Article Properties</h2>
           <p className='text-xs text-muted-foreground'>Editing article: {docId}</p>
-          <label className='text-sm font-medium'>Topic</label><Input list='knowledge-topics' value={topic} onChange={(e) => setTopic(e.target.value)} /><datalist id='knowledge-topics'>{topics.map((item) => <option key={item.id} value={item.name} />)}</datalist>
+          <label className='text-sm font-medium'>Topic</label><Select value={topic} onValueChange={(value) => setTopic(value ?? '')}><SelectTrigger><SelectValue placeholder='Select topic' /></SelectTrigger><SelectContent>{topics.map((item) => <SelectItem key={item.id} value={item.name}>{item.name}</SelectItem>)}</SelectContent></Select>
           <Button variant='outline' onClick={() => void createTopic()}>Add topic</Button>
           <label className='text-sm font-medium'>Source IDs</label><Input placeholder='N007, N008' value={sourceIds} onChange={(e) => setSourceIds(e.target.value)} />
           <Button onClick={() => void saveMetadata()} disabled={!docId}>Save Properties</Button>
