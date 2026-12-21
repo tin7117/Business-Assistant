@@ -60,6 +60,6 @@
   "dialect": "postgres",
   "formatVersion": 1,
   "generated": true,
-  "migrationHead": "202610030010_kb_create_tables",
+  "migrationHead": "202612200002_add_campus_details",
   "schemaManagement": "managed"
 }
