@@ -23,6 +23,7 @@ export function KnowledgeSpacesPage() {
   const [topic, setTopic] = useState('');
   const [sourceIds, setSourceIds] = useState('');
   const [topics, setTopics] = useState<{ id: number; name: string }[]>([]);
+  const [propertiesOpen, setPropertiesOpen] = useState(false);
 
   useEffect(() => {
     const load = async () => {
@@ -89,16 +90,19 @@ export function KnowledgeSpacesPage() {
           </Button>
         ))}
       </div>
-      <div className='grid min-h-0 flex-1 gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]'>
+      <div className='flex min-h-0 flex-1 flex-col gap-3'>
+        <div className='flex justify-end'><Button variant='outline' onClick={() => setPropertiesOpen(!propertiesOpen)}>{propertiesOpen ? 'Hide Properties' : 'Edit Article Properties'}</Button></div>
+        <div className={propertiesOpen ? 'grid min-h-0 flex-1 gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]' : 'min-h-0 flex-1'}>
         <div className='min-h-0'><KnowledgePage space={selected} title={label} /></div>
-        <aside className='flex flex-col gap-3 rounded-lg border bg-card p-4'>
+        {propertiesOpen && <aside className='flex flex-col gap-3 rounded-lg border bg-card p-4'>
           <h2 className='font-semibold'>Article Properties</h2>
           <select className='rounded-md border bg-background p-2 text-sm' value={docId} onChange={(e) => void loadMetadata(e.target.value)}><option value=''>Select article</option>{docs.map((doc) => <option key={doc.id} value={doc.id}>{doc.title}</option>)}</select>
           <label className='text-sm font-medium'>Topic</label><Input list='knowledge-topics' value={topic} onChange={(e) => setTopic(e.target.value)} /><datalist id='knowledge-topics'>{topics.map((item) => <option key={item.id} value={item.name} />)}</datalist>
           <Button variant='outline' onClick={() => void createTopic()}>Add topic</Button>
           <label className='text-sm font-medium'>Source IDs</label><Input placeholder='N007, N008' value={sourceIds} onChange={(e) => setSourceIds(e.target.value)} />
           <Button onClick={() => void saveMetadata()} disabled={!docId}>Save Properties</Button>
-        </aside>
+        </aside>}
+        </div>
       </div>
     </main>
   );
