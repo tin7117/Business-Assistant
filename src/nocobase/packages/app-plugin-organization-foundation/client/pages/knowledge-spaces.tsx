@@ -28,7 +28,8 @@ export function KnowledgeSpacesPage() {
   const [topicManagerOpen, setTopicManagerOpen] = useState(false);
   const [newTopic, setNewTopic] = useState('');
   const [searchParams] = useSearchParams();
-  const propertiesOpen = searchParams.get('mode') === 'edit' && Boolean(searchParams.get('doc'));
+  const isEditing = searchParams.get('mode') === 'edit';
+  const propertiesOpen = Boolean(searchParams.get('doc'));
 
   useEffect(() => {
     const load = async () => {
@@ -105,9 +106,9 @@ export function KnowledgeSpacesPage() {
         {propertiesOpen && <aside className='flex flex-col gap-3 rounded-lg border bg-card p-4'>
           <h2 className='font-semibold'>Article Properties</h2>
           <p className='text-xs text-muted-foreground'>Editing article: {docId}</p>
-          <label className='text-sm font-medium'>Topic</label><Select value={topic} onValueChange={(value) => setTopic(value ?? '')}><SelectTrigger className='w-full'><SelectValue placeholder='Select topic' /></SelectTrigger><SelectContent>{topics.map((item) => <SelectItem key={item.id} value={item.name}>{item.name}</SelectItem>)}</SelectContent></Select>
-          <label className='text-sm font-medium'>Source IDs</label><Input placeholder='N007, N008' value={sourceIds} onChange={(e) => setSourceIds(e.target.value)} />
-          <Button onClick={() => void saveMetadata()} disabled={!docId}>Save Properties</Button>
+          <label className='text-sm font-medium'>Topic</label><Select value={topic} onValueChange={(value) => setTopic(value ?? '')} disabled={!isEditing}><SelectTrigger className='w-full'><SelectValue placeholder='No topic' /></SelectTrigger><SelectContent>{topics.map((item) => <SelectItem key={item.id} value={item.name}>{item.name}</SelectItem>)}</SelectContent></Select>
+          <label className='text-sm font-medium'>Source IDs</label><Input placeholder='N007, N008' value={sourceIds} readOnly={!isEditing} onChange={(e) => setSourceIds(e.target.value)} />
+          {isEditing && <Button onClick={() => void saveMetadata()} disabled={!docId}>Save Properties</Button>}
         </aside>}
         </div>
       </div>
