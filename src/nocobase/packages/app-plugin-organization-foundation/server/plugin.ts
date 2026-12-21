@@ -26,6 +26,7 @@ const organizationRoutes = defineRepositoryApiRoutes({
     { name: 'brands', actions: crudActions, policy: crudPolicy },
     { name: 'campuses', actions: crudActions, policy: crudPolicy },
     { name: 'knowledgeDocumentMetadata', actions: crudActions, policy: crudPolicy },
+    { name: 'knowledgeTopics', actions: crudActions, policy: crudPolicy },
   ],
 });
 
