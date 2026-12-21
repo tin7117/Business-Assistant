@@ -1,13 +1,12 @@
 import path from 'node:path';
 
 import { defineServerPlugin, type AppPluginApplication, type AppServerPlugin } from '@nocobase/app-server/plugins';
-import { defineApiRoutes, defineRepositoryApiRoutes } from '@nocobase/app-server/router';
+import { addRepositoryRequestConstraint, defineApiRoutes, defineRepositoryApiRoutes } from '@nocobase/app-server/router';
 import { Hono } from 'hono';
 import { databaseManagerToken } from '@nocobase/db';
 import { authorizationToken } from '@nocobase/app-plugin-authorization/server';
 import { authenticationToken } from '@nocobase/app-plugin-authentication';
 import { KnowledgeAccessProvider } from './knowledge-access.js';
-import { organizationResources } from './business-resources.js';
 
 const crudActions = {
   findMany: { maxLimit: 100 },
@@ -54,16 +53,9 @@ const securedOrganizationRoutes = defineApiRoutes<AppPluginApplication>(async (a
     const collection = repository === 'campusSchedules' ? 'campus_schedules' : repository;
     const operation = action === 'findMany' || action === 'findOne' || action === 'count' ? 'read' : action === 'createOne' ? 'create' : action === 'updateOne' ? 'update' : action === 'deleteOne' ? 'delete' : '';
     if (!operation) return context.json({ error: { message: 'Permission denied.' } }, 403);
-    const resource = (organizationResources as any)[collection];
-    const reference = resource?.reference?.();
-    if (!reference) return context.json({ error: { message: 'Permission denied.' } }, 403);
-    const actionMap: Record<string, string> = { findMany: 'view', findOne: 'view', count: 'view', createOne: 'create', updateOne: 'edit', deleteOne: 'delete' };
-    const middleware = authorization.database.authorizeRepository({
-      repository,
-      resource: reference,
-      actions: { [action]: actionMap[action] } as any,
-    });
-    await middleware(context as any, async () => undefined);
+    const policy = await authorization.database.policyFor(collection, authzContext);
+    if (!policy[operation]) return context.json({ error: { message: 'Permission denied.' } }, 403);
+    addRepositoryRequestConstraint(context, { repository, action: action as any, collection, policy });
     return next();
   });
   router.route('/', await organizationRepositoryRoutes.createRouter(app));
