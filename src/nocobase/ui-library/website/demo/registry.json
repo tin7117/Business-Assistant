@@ -1,0 +1,887 @@
+{
+  "items": [
+    {
+      "name": "drawer-demo",
+      "type": "registry:example",
+      "title": "Drawer Demo",
+      "description": "A bottom drawer with a drag handle.",
+      "registryDependencies": ["@nocobase/drawer", "button"],
+      "files": [
+        {
+          "path": "components/drawer.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-drawer-demo/drawer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-queue-demo",
+      "type": "registry:example",
+      "title": "Agent Queue Demo",
+      "description": "Usage example of @nocobase/agent-queue. A static agent board with sample lanes: two busy agents, one waiting on people, one idle and offline, filtered to the viewer or everyone.",
+      "categories": ["agents"],
+      "registryDependencies": ["@nocobase/agent-queue"],
+      "files": [
+        {
+          "path": "agents/agent-queue.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-agent-queue-demo/agent-queue.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-run-history-demo",
+      "type": "registry:example",
+      "title": "Run History Demo",
+      "description": "Usage example of @nocobase/agent-run-history. Sample runs on one issue in the side-column log, with the all-runs dialog, a live run's timer, and stop and retry callbacks.",
+      "categories": ["agents"],
+      "registryDependencies": ["@nocobase/agent-run-history"],
+      "files": [
+        {
+          "path": "agents/agent-run-history.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-agent-run-history-demo/agent-run-history.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-composer-demo",
+      "type": "registry:example",
+      "title": "Agent Composer Demo",
+      "description": "Usage example of @nocobase/agent-composer. The side-panel box carrying page context as removable chips that open a preview of what they carry, the full-page box sending after a short wait, files added from the paperclip, a paste or a drop and uploaded before sending, and a switch that turns the empty box's send button into Stop while the agent works.",
+      "categories": ["agents"],
+      "dependencies": ["@nocobase/app-plugin-agents@^0.1.0-beta.0"],
+      "registryDependencies": ["label", "switch", "@nocobase/agent-composer"],
+      "files": [
+        {
+          "path": "agents/agent-composer.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-agent-composer-demo/agent-composer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-picker-demo",
+      "type": "registry:example",
+      "title": "Agent Picker Demo",
+      "description": "Usage example of @nocobase/agent-picker. Choosing who a new conversation goes to from the enabled agents, an existing conversation whose agent stays, and the availability dot, a tag and an agent's row on their own.",
+      "categories": ["agents"],
+      "dependencies": ["@nocobase/app-plugin-agents@^0.1.0-beta.0"],
+      "registryDependencies": ["@nocobase/agent-picker"],
+      "files": [
+        {
+          "path": "agents/agent-picker.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-agent-picker-demo/agent-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-chat-demo",
+      "type": "registry:example",
+      "title": "Agent Chat Demo",
+      "description": "Usage example of @nocobase/agent-chat. An application shell wired the way the block expects: ChatProvider around the routes (with memoryScope, so a new conversation starts with the agent used last), the header button, a panel that switches between the online agent and runner agents, the panel beside <main> in a relative flex row, the floating button, a page that registers its issue as context with an Ask agent button, and a full-page conversation route.",
+      "categories": ["agents"],
+      "dependencies": [
+        "@nocobase/app-plugin-agents@^0.1.0-beta.0",
+        "react-router@^7.0.2"
+      ],
+      "registryDependencies": ["@nocobase/agent-chat"],
+      "files": [
+        {
+          "path": "agents/agent-chat.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-agent-chat-demo/agent-chat.tsx"
+        }
+      ]
+    },
+    {
+      "name": "auth-forms-demo",
+      "type": "registry:example",
+      "title": "Auth Forms Demo",
+      "description": "Usage example of @nocobase/auth-forms. The four password forms switching between each other through their links, each wired to a fake submission that waits and then fails or succeeds.",
+      "categories": ["authentication"],
+      "registryDependencies": ["@nocobase/auth-forms"],
+      "files": [
+        {
+          "path": "auth/auth-forms.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-auth-forms-demo/auth-forms.tsx"
+        }
+      ]
+    },
+    {
+      "name": "auth-methods-demo",
+      "type": "registry:example",
+      "title": "Auth Methods Demo",
+      "description": "Usage example of @nocobase/auth-methods. Password and LDAP sign-in in tabs with single sign-on providers below them, as text buttons for two providers and icon buttons for four.",
+      "categories": ["authentication"],
+      "dependencies": ["lucide-react@^0.487.0", "simple-icons@^16.30.0"],
+      "registryDependencies": [
+        "@nocobase/auth-methods",
+        "@nocobase/auth-forms"
+      ],
+      "files": [
+        {
+          "path": "auth/auth-methods.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-auth-methods-demo/auth-methods.tsx"
+        },
+        {
+          "path": "auth/auth-forms.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-auth-methods-demo/auth-forms.tsx"
+        },
+        {
+          "path": "auth/sso-providers.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-auth-methods-demo/sso-providers.tsx"
+        },
+        {
+          "path": "auth/simple-icon.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-auth-methods-demo/simple-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "auth-centered-layout-demo",
+      "type": "registry:example",
+      "title": "Auth Centered Layout Demo",
+      "description": "Usage example of @nocobase/auth-centered-layout. A sign-in page in the centered layout: brand, title and description per view, the methods and forms, and a footer.",
+      "categories": ["authentication"],
+      "dependencies": ["lucide-react@^0.487.0", "simple-icons@^16.30.0"],
+      "registryDependencies": [
+        "@nocobase/auth-centered-layout",
+        "@nocobase/auth-forms",
+        "@nocobase/auth-methods"
+      ],
+      "files": [
+        {
+          "path": "auth/auth-centered-layout.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-auth-centered-layout-demo/auth-centered-layout.tsx"
+        },
+        {
+          "path": "auth/auth-page.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-auth-centered-layout-demo/auth-page.tsx"
+        },
+        {
+          "path": "auth/auth-forms.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-auth-centered-layout-demo/auth-forms.tsx"
+        },
+        {
+          "path": "auth/sso-providers.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-auth-centered-layout-demo/sso-providers.tsx"
+        },
+        {
+          "path": "auth/simple-icon.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-auth-centered-layout-demo/simple-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "auth-split-layout-demo",
+      "type": "registry:example",
+      "title": "Auth Split Layout Demo",
+      "description": "Usage example of @nocobase/auth-split-layout. A sign-in page in the split layout, with the application's own content as the aside.",
+      "categories": ["authentication"],
+      "dependencies": ["lucide-react@^0.487.0", "simple-icons@^16.30.0"],
+      "registryDependencies": [
+        "@nocobase/auth-split-layout",
+        "@nocobase/auth-forms",
+        "@nocobase/auth-methods"
+      ],
+      "files": [
+        {
+          "path": "auth/auth-split-layout.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-auth-split-layout-demo/auth-split-layout.tsx"
+        },
+        {
+          "path": "auth/auth-page.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-auth-split-layout-demo/auth-page.tsx"
+        },
+        {
+          "path": "auth/auth-forms.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-auth-split-layout-demo/auth-forms.tsx"
+        },
+        {
+          "path": "auth/sso-providers.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-auth-split-layout-demo/sso-providers.tsx"
+        },
+        {
+          "path": "auth/simple-icon.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-auth-split-layout-demo/simple-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "device-approval-demo",
+      "type": "registry:example",
+      "title": "Device Approval Demo",
+      "description": "Usage example of @nocobase/device-approval. The /device page inside auth-centered-layout, keeping the user code in state. It calls the authentication plugin's client for real, so it needs the server wiring device-approval's docs list.",
+      "categories": ["authentication"],
+      "dependencies": ["lucide-react@^0.487.0"],
+      "registryDependencies": [
+        "@nocobase/device-approval",
+        "@nocobase/auth-centered-layout"
+      ],
+      "files": [
+        {
+          "path": "auth/device-approval.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-device-approval-demo/device-approval.tsx"
+        }
+      ]
+    },
+    {
+      "name": "permission-editor-demo",
+      "type": "registry:example",
+      "title": "Permission Editor Demo",
+      "description": "Usage example of @nocobase/permission-editor: a CRM Sales Manager whose Menus tab flags a checked page it cannot view and whose Business objects tab sets customers, deals and multi-scope contract approval once for every menu, an IT Administrator and an unrestricted Administrator, with a role switch, unsaved-change prompt and explicit Save.",
+      "categories": ["authorization"],
+      "dependencies": ["lucide-react@^0.487.0"],
+      "registryDependencies": [
+        "button",
+        "select",
+        "@nocobase/permission-editor"
+      ],
+      "files": [
+        {
+          "path": "authorization/permission-editor.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-permission-editor-demo/permission-editor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-container-demo",
+      "type": "registry:example",
+      "title": "Page Container Demo",
+      "description": "Usage example of @nocobase/page-container. A page framed by PageContainer, with a PageHeader and cards as its sections.",
+      "categories": ["page-layout"],
+      "dependencies": ["lucide-react@^0.487.0"],
+      "registryDependencies": [
+        "button",
+        "card",
+        "@nocobase/page-container",
+        "@nocobase/page-header"
+      ],
+      "files": [
+        {
+          "path": "components/page-container.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-page-container-demo/page-container.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-header-demo",
+      "type": "registry:example",
+      "title": "Page Header Demo",
+      "description": "Usage example of @nocobase/page-header. PageHeader with a title alone, with a description, and with page-level actions.",
+      "categories": ["page-layout"],
+      "dependencies": ["lucide-react@^0.487.0"],
+      "registryDependencies": ["button", "@nocobase/page-header"],
+      "files": [
+        {
+          "path": "components/page-header.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-page-header-demo/page-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "settings-dialog-demo",
+      "type": "registry:example",
+      "title": "Settings Dialog Demo",
+      "description": "Usage example of @nocobase/settings-dialog. An account settings dialog with grouped categories, switching the open one through activeId and onSelect.",
+      "categories": ["page-layout"],
+      "dependencies": ["lucide-react@^0.487.0"],
+      "registryDependencies": ["button", "@nocobase/settings-dialog"],
+      "files": [
+        {
+          "path": "components/settings-dialog.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-settings-dialog-demo/settings-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "route-dialog-demo",
+      "type": "registry:example",
+      "title": "Route Dialog Demo",
+      "description": "Usage example of @nocobase/route-dialog. An orders page whose child routes open a RouteDialog (new, edit), a RouteDrawer (an order) and a RouteChildPage (report).",
+      "categories": ["route-overlays"],
+      "dependencies": ["lucide-react@^0.487.0", "react-router@^7.0.2"],
+      "registryDependencies": [
+        "button",
+        "input",
+        "label",
+        "@nocobase/route-dialog",
+        "@nocobase/page-container",
+        "@nocobase/page-header",
+        "@nocobase/route-child-page",
+        "@nocobase/route-drawer"
+      ],
+      "files": [
+        {
+          "path": "components/route-overlays.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-route-dialog-demo/route-overlays.tsx"
+        }
+      ]
+    },
+    {
+      "name": "route-drawer-demo",
+      "type": "registry:example",
+      "title": "Route Drawer Demo",
+      "description": "Usage example of @nocobase/route-drawer. An orders page whose child routes open a RouteDialog (new, edit), a RouteDrawer (an order) and a RouteChildPage (report).",
+      "categories": ["route-overlays"],
+      "dependencies": ["lucide-react@^0.487.0", "react-router@^7.0.2"],
+      "registryDependencies": [
+        "button",
+        "input",
+        "label",
+        "@nocobase/route-drawer",
+        "@nocobase/page-container",
+        "@nocobase/page-header",
+        "@nocobase/route-child-page",
+        "@nocobase/route-dialog"
+      ],
+      "files": [
+        {
+          "path": "components/route-overlays.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-route-drawer-demo/route-overlays.tsx"
+        }
+      ]
+    },
+    {
+      "name": "route-child-page-demo",
+      "type": "registry:example",
+      "title": "Route Child Page Demo",
+      "description": "Usage example of @nocobase/route-child-page. An orders page whose child routes open a RouteDialog (new, edit), a RouteDrawer (an order) and a RouteChildPage (report).",
+      "categories": ["route-overlays"],
+      "dependencies": ["lucide-react@^0.487.0", "react-router@^7.0.2"],
+      "registryDependencies": [
+        "button",
+        "input",
+        "label",
+        "@nocobase/route-child-page",
+        "@nocobase/page-container",
+        "@nocobase/page-header",
+        "@nocobase/route-dialog",
+        "@nocobase/route-drawer"
+      ],
+      "files": [
+        {
+          "path": "components/route-overlays.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-route-child-page-demo/route-overlays.tsx"
+        }
+      ]
+    },
+    {
+      "name": "kanban-demo",
+      "type": "registry:example",
+      "title": "Kanban Demo",
+      "description": "Usage example of @nocobase/kanban. A task board in local state, applying each onMove to the items and announcing the last move.",
+      "categories": ["data-display"],
+      "registryDependencies": ["@nocobase/kanban"],
+      "files": [
+        {
+          "path": "components/kanban.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-kanban-demo/kanban.tsx"
+        }
+      ]
+    },
+    {
+      "name": "property-fields-demo",
+      "type": "registry:example",
+      "title": "Property Fields Demo",
+      "description": "Usage example of @nocobase/property-fields. The same record's property card in both variants, form and inline, over shared local state: every field kind, a copyable email and website, and a long introduction.",
+      "categories": ["data-entry"],
+      "registryDependencies": ["@nocobase/property-fields"],
+      "files": [
+        {
+          "path": "components/property-fields.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-property-fields-demo/property-fields.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rich-text-editor-demo",
+      "type": "registry:example",
+      "title": "Rich Text Editor Demo",
+      "description": "Usage example of @nocobase/rich-text-editor. The editor with sample Markdown, @mention search, fake uploads, an extension of its own and a live Markdown preview.",
+      "categories": ["data-entry"],
+      "dependencies": ["@tiptap/core@^3.30.2", "lucide-react@^0.487.0"],
+      "registryDependencies": [
+        "@nocobase/rich-text-editor",
+        "@nocobase/markdown-view"
+      ],
+      "files": [
+        {
+          "path": "components/rich-text-editor.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-rich-text-editor-demo/rich-text-editor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "markdown-view-demo",
+      "type": "registry:example",
+      "title": "Markdown View Demo",
+      "description": "Usage example of @nocobase/markdown-view. Sample Markdown with mentions, a table and fenced code rendered as compact prose.",
+      "categories": ["data-display"],
+      "registryDependencies": ["@nocobase/markdown-view"],
+      "files": [
+        {
+          "path": "components/markdown-view.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-markdown-view-demo/markdown-view.tsx"
+        }
+      ]
+    },
+    {
+      "name": "long-text-demo",
+      "type": "registry:example",
+      "title": "Long Text Demo",
+      "description": "Usage example of @nocobase/long-text. A record's description and a comment that unfold in place, and its introduction and address in a narrow column opening in a pop-up.",
+      "categories": ["data-display"],
+      "registryDependencies": ["@nocobase/long-text"],
+      "files": [
+        {
+          "path": "components/long-text.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-long-text-demo/long-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "comment-thread-demo",
+      "type": "registry:example",
+      "title": "Comment Thread Demo",
+      "description": "Usage example of @nocobase/comment-thread. An activity line of sample threads and custom entries with every action answered in local state, the text drawn by markdown-view.",
+      "categories": ["data-display"],
+      "registryDependencies": [
+        "@nocobase/comment-thread",
+        "@nocobase/markdown-view"
+      ],
+      "files": [
+        {
+          "path": "components/comment-thread.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-comment-thread-demo/comment-thread.tsx"
+        }
+      ]
+    },
+    {
+      "name": "attachment-list-demo",
+      "type": "registry:example",
+      "title": "Attachment List Demo",
+      "description": "Usage example of @nocobase/attachment-list. Sample images and files as a list and as a panel taking fake uploads and confirming removals.",
+      "categories": ["data-display"],
+      "registryDependencies": ["@nocobase/attachment-list"],
+      "files": [
+        {
+          "path": "components/attachment-list.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-attachment-list-demo/attachment-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inbox-demo",
+      "type": "registry:example",
+      "title": "Inbox Demo",
+      "description": "Usage example of @nocobase/inbox. The /inbox page with an InboxSource over sample data that marks deployment requests as decisions, and a renderer that approves or rejects them with DecisionActionsBar. The items come from the in-app notification plugin.",
+      "categories": ["inbox"],
+      "dependencies": [
+        "@nocobase/app-plugin-notification-in-app@^1.0.0-beta.22",
+        "@tanstack/react-query@^5.81.5",
+        "cn@^0.4.0",
+        "lucide-react@^0.487.0"
+      ],
+      "registryDependencies": ["button", "@nocobase/inbox"],
+      "files": [
+        {
+          "path": "inbox/inbox.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-inbox-demo/inbox.tsx"
+        },
+        {
+          "path": "inbox/inbox-data.ts",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-inbox-demo/inbox-data.ts"
+        }
+      ]
+    },
+    {
+      "name": "inbox-button-demo",
+      "type": "registry:example",
+      "title": "Inbox Button Demo",
+      "description": "Usage example of @nocobase/inbox-button. The button in a full-width application header beside a search button and an avatar, with labelled state presets that set both counts: decisions waiting in amber, 99+, only unread items, and nothing, the tab title prefixed by the badge.",
+      "categories": ["inbox"],
+      "dependencies": ["lucide-react@^0.487.0"],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "toggle-group",
+        "tooltip",
+        "@nocobase/inbox-button"
+      ],
+      "files": [
+        {
+          "path": "inbox/inbox-button.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-inbox-button-demo/inbox-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "approval-ui-demo",
+      "type": "registry:example",
+      "title": "Approval UI Demo",
+      "description": "Usage example of @nocobase/approval-ui. One expense claim mapped for display: its progress through the manager, finance and the CFO with the count of answers, its history with bookkeeping folded, the route a new claim would take, a purchase's parallel branches, a notice's receipts, and the action bar with a comment form.",
+      "categories": ["approval"],
+      "registryDependencies": ["card", "textarea", "@nocobase/approval-ui"],
+      "files": [
+        {
+          "path": "approval/index.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-approval-ui-demo/index.tsx"
+        },
+        {
+          "path": "approval/fixtures.ts",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-approval-ui-demo/fixtures.ts"
+        }
+      ]
+    },
+    {
+      "name": "task-center-ui-demo",
+      "type": "registry:example",
+      "title": "Task Center UI Demo",
+      "description": "Usage example of @nocobase/task-center-ui. A person's tasks from four sources — approvals waiting for them, their own requests, copies and work items — with subjects under each source, To do / Done / All, summaries contributed per subject, one-type batch approval, reminders and mark-as-read, and a detail drawer whose approve and reject form the approval type contributes.",
+      "categories": ["task-center"],
+      "registryDependencies": [
+        "button",
+        "spinner",
+        "textarea",
+        "@nocobase/task-center-ui"
+      ],
+      "dependencies": ["lucide-react@^0.487.0"],
+      "files": [
+        {
+          "path": "task-center/index.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-task-center-ui-demo/index.tsx"
+        },
+        {
+          "path": "task-center/contributions.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-task-center-ui-demo/contributions.tsx"
+        },
+        {
+          "path": "task-center/bulk-actions.ts",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-task-center-ui-demo/bulk-actions.ts"
+        },
+        {
+          "path": "task-center/fixtures.ts",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-task-center-ui-demo/fixtures.ts"
+        }
+      ]
+    },
+    {
+      "name": "flow-diagram-demo",
+      "type": "registry:example",
+      "title": "Flow Diagram Demo",
+      "description": "Usage example of @nocobase/flow-diagram with branches, a cycle, self-transition, parallel edges and inspection callbacks.",
+      "categories": ["diagrams"],
+      "registryDependencies": ["@nocobase/flow-diagram"],
+      "dependencies": ["lucide-react@^0.487.0"],
+      "files": [
+        {
+          "path": "components/flow-diagram.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-flow-diagram-demo/flow-diagram.tsx"
+        }
+      ]
+    },
+    {
+      "name": "lifecycle-diagram-demo",
+      "type": "registry:example",
+      "title": "Lifecycle Diagram Demo",
+      "description": "Usage example of @nocobase/lifecycle-diagram with branches, a cycle, self-transition, parallel edges and inspection callbacks.",
+      "categories": ["diagrams"],
+      "registryDependencies": ["@nocobase/lifecycle-diagram"],
+      "dependencies": ["@nocobase/lifecycle@^0.1.0-beta.0"],
+      "files": [
+        {
+          "path": "lifecycle/lifecycle-diagram.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-lifecycle-diagram-demo/lifecycle-diagram.tsx"
+        }
+      ]
+    },
+    {
+      "name": "workflow-management-demo",
+      "type": "registry:example",
+      "title": "Workflow Management Demo",
+      "description": "Compose a single workflow management page with in-page tabs, definition and execution lists, definition diagram and parameter layout, and historical execution inspection. An in-memory adapter demonstrates category filtering and adding, editing and deleting categories, alongside application-supplied data, labels and callbacks.",
+      "categories": ["workflows"],
+      "dependencies": [
+        "@nocobase/lifecycle@^0.1.0-beta.0",
+        "lucide-react@^0.487.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "@nocobase/lifecycle-diagram",
+        "@nocobase/workflow-management",
+        "@nocobase/page-header",
+        "dialog",
+        "dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "lifecycle/workflow-management/index.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-workflow-management-demo/index.tsx"
+        },
+        {
+          "path": "lifecycle/workflow-management/fixtures.ts",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-workflow-management-demo/fixtures.ts"
+        },
+        {
+          "path": "lifecycle/workflow-management/categories.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-workflow-management-demo/categories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-table-demo",
+      "type": "registry:example",
+      "title": "Data Table Demo",
+      "description": "Standard TanStack DataTable with stable row identities, sortable columns and pagination, plus an explicitly driven request lifecycle showing first load, same-page refresh, page change, consecutive searches while a request is pending, and failure recovery.",
+      "dependencies": ["@nocobase/app-client@^4.0.0-beta.9"],
+      "registryDependencies": ["@nocobase/data-table", "button", "input"],
+      "files": [
+        {
+          "path": "components/data-table.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-data-table-demo/data-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "role-list-demo",
+      "type": "registry:example",
+      "title": "Role List Demo",
+      "description": "A compact role list with protected/custom roles, a long name and many rows.",
+      "categories": ["authorization"],
+      "dependencies": ["react-router@^7.0.2"],
+      "registryDependencies": ["@nocobase/role-list"],
+      "files": [
+        {
+          "path": "authorization/role-list.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-role-list-demo/role-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "default-access-editor-demo",
+      "type": "registry:example",
+      "title": "Default Access Editor Demo",
+      "description": "Controlled default-access rule fields, independent scopes and no implicit all-records selection.",
+      "categories": ["authorization"],
+      "registryDependencies": ["@nocobase/default-access-editor"],
+      "files": [
+        {
+          "path": "authorization/default-access-editor.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-default-access-editor-demo/default-access-editor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "setup-readiness-demo",
+      "type": "registry:example",
+      "title": "Setup Readiness Demo",
+      "description": "Usage example of @nocobase/setup-readiness with local fixture configuration and missing-to-ready inspection. Connect real authorized reads in applications.",
+      "registryDependencies": ["button", "@nocobase/setup-readiness"],
+      "files": [
+        {
+          "path": "components/setup-readiness.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-setup-readiness-demo/setup-readiness.tsx"
+        }
+      ]
+    },
+    {
+      "name": "record-link-demo",
+      "type": "registry:example",
+      "title": "Record Link Demo",
+      "description": "Usage example of @nocobase/record-link with native navigation, preserved query context, hover and keyboard focus.",
+      "categories": ["data-display"],
+      "dependencies": ["react-router@^7.0.2"],
+      "registryDependencies": ["@nocobase/record-link"],
+      "files": [
+        {
+          "path": "components/record-link.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-record-link-demo/record-link.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-component-ui-demo",
+      "type": "registry:example",
+      "title": "File Component Ui Demo",
+      "description": "Usage example of @nocobase/file-component-ui with sample data. Uploads stay in flight until Finish uploads or Fail uploads is pressed, so slow, cancelled, failed and retried uploads can be tried without a timer.",
+      "categories": ["file"],
+      "registryDependencies": ["@nocobase/file-component-ui", "button"],
+      "dependencies": ["@nocobase/app-plugin-file@>=1.0.0-beta.0 <2.0.0"],
+      "files": [
+        {
+          "path": "file/file-component-ui.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-file-component-ui-demo/file-component-ui.tsx"
+        },
+        {
+          "path": "file/release-notes.txt",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-file-component-ui-demo/release-notes.txt"
+        }
+      ]
+    },
+    {
+      "name": "notification-logs-ui-demo",
+      "type": "registry:example",
+      "title": "Notification Logs Ui Demo",
+      "description": "Usage example of @nocobase/notification-logs-ui with sample data.",
+      "categories": ["notification"],
+      "registryDependencies": ["@nocobase/notification-logs-ui"],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "notification/notification-logs-ui.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-notification-logs-ui-demo/notification-logs-ui.tsx"
+        }
+      ]
+    },
+    {
+      "name": "feedback-form-demo",
+      "type": "registry:example",
+      "title": "Form Feedback Demo",
+      "description": "Locate required fields and keep input after a simulated connection failure, then retry successfully.",
+      "categories": ["form"],
+      "registryDependencies": ["@nocobase/feedback-form", "button", "input"],
+      "files": [
+        {
+          "path": "components/feedback-form.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-feedback-form-demo/feedback-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "list-feedback-demo",
+      "type": "registry:example",
+      "title": "List Feedback Demo",
+      "description": "List feedback states with static demonstration data.",
+      "registryDependencies": ["@nocobase/list-feedback"],
+      "files": [
+        {
+          "path": "components/list-feedback.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-list-feedback-demo/list-feedback.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-chat-details-demo",
+      "type": "registry:example",
+      "title": "Agent Chat with Details Demo",
+      "description": "The agent chat panel with conversation details (linked tasks, usage, context, runner), list-first opening and an application slot for tasks.",
+      "categories": ["agents"],
+      "dependencies": [
+        "@nocobase/app-client@^4.0.0-beta.23",
+        "@nocobase/app-plugin-agents@^1.0.0-beta.21",
+        "cn@^0.4.0",
+        "lucide-react@^0.487.0",
+        "react-router@^7.0.2"
+      ],
+      "registryDependencies": ["@nocobase/agent-chat-details"],
+      "files": [
+        {
+          "path": "agents/agent-chat-details.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-agent-chat-details-demo/agent-chat-details.tsx"
+        }
+      ]
+    },
+    {
+      "name": "loading-demo",
+      "type": "registry:example",
+      "title": "Loading Demo",
+      "description": "Start a panel wait or a background refresh and finish or cancel it explicitly. No simulated completion timer.",
+      "registryDependencies": ["@nocobase/loading", "button"],
+      "files": [
+        {
+          "path": "components/loading.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-loading-demo/loading.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pending-button-demo",
+      "type": "registry:example",
+      "title": "Pending-Button Demo",
+      "description": "Submit by click or Enter, then explicitly complete or fail the operation and retry with the same draft.",
+      "registryDependencies": ["@nocobase/pending-button", "button", "input"],
+      "files": [
+        {
+          "path": "components/pending-button.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-pending-button-demo/pending-button.tsx"
+        }
+      ],
+      "dependencies": ["@nocobase/app-client@^4.0.0-beta.9"]
+    },
+    {
+      "name": "task-progress-demo",
+      "type": "registry:example",
+      "title": "Task Progress Demo",
+      "description": "An import from upload to result and a percentage-only export, each advanced only by explicit server-event buttons: unknown totals stay indeterminate, failures explain recovery, and results say where to find them.",
+      "registryDependencies": ["@nocobase/task-progress", "button"],
+      "files": [
+        {
+          "path": "components/task-progress.tsx",
+          "type": "registry:example",
+          "target": "client/extensions/nocobase-task-progress-demo/task-progress.tsx"
+        }
+      ]
+    }
+  ]
+}
