@@ -22,7 +22,7 @@ Không sử dụng `@nocobase/ai` của NocoBase 2 và không bật `EEFeatures.
 
 `packages/app-plugin-knowledge-tools/server/plugin.ts` đăng ký:
 
-- username: `knowledge_assistant_poc`
+- username: `ai_assistant_service`
 - tool: `search_native_knowledge`, `autoCall: true`
 - system prompt: chỉ trả lời từ evidence được tool trả về, từ chối khi không có evidence và không tự tạo document/version.
 - tool vẫn tạo `KnowledgeReader` từ `ctx.actor` và `ctx.state.sessionId`; không hardcode user hoặc nâng quyền.

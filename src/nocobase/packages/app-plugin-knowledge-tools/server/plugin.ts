@@ -28,7 +28,7 @@ const searchTool = defineTools({
 });
 
 const knowledgeAssistant: AIEmployeeOptions = {
-  username: 'knowledge_assistant_poc',
+  username: 'ai_assistant_service',
   category: 'business',
   nickname: 'Knowledge Assistant',
   position: 'Knowledge advisor',
