@@ -355,6 +355,8 @@ function Grid({
   onView,
   onEdit,
   onDelete,
+  canEdit,
+  canDelete,
 }: {
   rows: R[];
   columns: string[];
@@ -362,6 +364,8 @@ function Grid({
   onView: (r: R) => void;
   onEdit: (r: R) => void;
   onDelete: (r: R) => void;
+  canEdit: boolean;
+  canDelete: boolean;
 }) {
   return (
     <div className='overflow-auto rounded-xl border bg-card shadow-sm'>
@@ -399,16 +403,8 @@ function Grid({
                   <Button size='sm' variant='outline' onClick={() => onView(r)}>
                     View
                   </Button>
-                  <Button size='sm' variant='outline' onClick={() => onEdit(r)}>
-                    Edit
-                  </Button>
-                  <Button
-                    size='sm'
-                    variant='destructive'
-                    onClick={() => onDelete(r)}
-                  >
-                    Delete
-                  </Button>
+                  {canEdit && <Button size='sm' variant='outline' onClick={() => onEdit(r)}>Edit</Button>}
+                  {canDelete && <Button size='sm' variant='destructive' onClick={() => onDelete(r)}>Delete</Button>}
                 </div>
               </TableCell>
             </TableRow>
@@ -433,7 +429,7 @@ function Shell({
   title: string;
   query: string;
   setQuery: (v: string) => void;
-  onCreate: () => void;
+  onCreate?: () => void;
   children: ReactNode;
 }) {
   return (
@@ -452,7 +448,7 @@ function Shell({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
-          <Button onClick={onCreate}>Create</Button>
+          {onCreate && <Button onClick={onCreate}>Create</Button>}
         </div>
       </div>
       {children}
@@ -526,12 +522,25 @@ function usePage(kind: 'organizations' | 'brands' | 'campuses') {
   const [pending, setPending] = useState<R | null>(null);
   const [query, setQuery] = useState('');
   const [error, setError] = useState('');
+  const [permissions, setPermissions] = useState<{ unrestricted?: boolean; permissions?: R[] }>({});
+  const allowed = (action: string) => {
+    if (permissions.unrestricted) return true;
+    return (permissions.permissions ?? []).some((p) =>
+      (p.resource as R)?.type === 'database.collection' &&
+      (p.resource as R)?.id === kind &&
+      (p.actions as unknown[] | undefined)?.includes(action),
+    );
+  };
   const load = () =>
     api(kind, 'findMany')
       .then(setRows)
       .catch((e) => setError(e.message));
   useEffect(() => {
     void load();
+    void fetch('/main/api/authorization/permissions')
+      .then((r) => r.json())
+      .then((v) => setPermissions(v?.data ?? v ?? {}))
+      .catch(() => undefined);
     if (child)
       void api(parentCollection, 'findMany')
         .then(setParents)
@@ -659,6 +668,9 @@ function usePage(kind: 'organizations' | 'brands' | 'campuses') {
     remove,
     parents,
     parent,
+    canCreate: allowed('create'),
+    canEdit: allowed('update'),
+    canDelete: allowed('delete'),
   };
 }
 function Page({ kind }: { kind: 'organizations' | 'brands' | 'campuses' }) {
@@ -676,7 +688,7 @@ function Page({ kind }: { kind: 'organizations' | 'brands' | 'campuses' }) {
         title={title}
         query={p.query}
         setQuery={p.setQuery}
-        onCreate={p.create}
+        onCreate={p.canCreate ? p.create : undefined}
       >
         {p.error && (
           <p role='alert' className='text-sm text-destructive'>
@@ -690,6 +702,8 @@ function Page({ kind }: { kind: 'organizations' | 'brands' | 'campuses' }) {
           onView={p.setDetail}
           onEdit={p.edit}
           onDelete={p.setPending}
+          canEdit={p.canEdit}
+          canDelete={p.canDelete}
         />
       </Shell>
       <Editor

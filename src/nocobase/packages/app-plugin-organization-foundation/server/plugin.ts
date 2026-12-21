@@ -53,7 +53,16 @@ const securedOrganizationRoutes = defineApiRoutes<AppPluginApplication>(async (a
     const collection = repository === 'campusSchedules' ? 'campus_schedules' : repository;
     const operation = action === 'findMany' || action === 'findOne' || action === 'count' ? 'read' : action === 'createOne' ? 'create' : action === 'updateOne' ? 'update' : action === 'deleteOne' ? 'delete' : '';
     if (!operation) return context.json({ error: { message: 'Permission denied.' } }, 403);
-    const policy = await authorization.database.policyFor(collection, authzContext);
+    let policy = await authorization.database.policyFor(collection, authzContext);
+    if (!policy[operation]) {
+      const sets = await (authorization as any).permissionSets.getEffective(authzContext.identity);
+      const allowed = sets.some((set: any) => set.grants?.some((grant: any) =>
+        grant.resource?.type === 'database.collection' &&
+        grant.resource?.id === collection &&
+        grant.actions?.some((entry: any) => entry.action === operation),
+      ));
+      if (allowed) policy = { ...policy, [operation]: true };
+    }
     if (!policy[operation]) return context.json({ error: { message: 'Permission denied.' } }, 403);
     addRepositoryRequestConstraint(context, { repository, action: action as any, collection, policy });
     return next();
