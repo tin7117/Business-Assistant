@@ -96,6 +96,7 @@ export function KnowledgeSpacesPage() {
             {space.title || `${space.scope}/${space.scopeId}`}
           </Button>
         ))}
+        <Button className='ml-auto' variant='outline' onClick={() => setTopicManagerOpen(true)}>Manage topics</Button>
       </div>
       <div className='flex min-h-0 flex-1 flex-col gap-3'>
         <div className={propertiesOpen ? 'grid min-h-0 flex-1 gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]' : 'min-h-0 flex-1'}>
@@ -104,7 +105,6 @@ export function KnowledgeSpacesPage() {
           <h2 className='font-semibold'>Article Properties</h2>
           <p className='text-xs text-muted-foreground'>Editing article: {docId}</p>
           <label className='text-sm font-medium'>Topic</label><Select value={topic} onValueChange={(value) => setTopic(value ?? '')}><SelectTrigger><SelectValue placeholder='Select topic' /></SelectTrigger><SelectContent>{topics.map((item) => <SelectItem key={item.id} value={item.name}>{item.name}</SelectItem>)}</SelectContent></Select>
-          <Button variant='outline' onClick={() => setTopicManagerOpen(true)}>Manage topics</Button>
           <label className='text-sm font-medium'>Source IDs</label><Input placeholder='N007, N008' value={sourceIds} onChange={(e) => setSourceIds(e.target.value)} />
           <Button onClick={() => void saveMetadata()} disabled={!docId}>Save Properties</Button>
         </aside>}
