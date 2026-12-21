@@ -30,6 +30,10 @@ export class KnowledgeAccessProvider extends ServiceProvider<any> {
           // the authorization behavior intact.
           if (assignments.length === 0) return accessOf('none');
           if (space?.scope === 'default') return accessOf('read');
+          const binding = await db.repository('knowledgeSpaceBindings').findOne({
+            filter: { entityType: String(space?.scope), entityId: String(space?.scopeId), enabled: true, status: 'valid' },
+          });
+          if (!binding) return accessOf('none');
           const key = `${space?.scope}:${space?.scopeId}`;
           return smallWonderRefs.has(key) ? accessOf('read') : accessOf('none');
         },
@@ -87,6 +91,7 @@ export class KnowledgeAccessProvider extends ServiceProvider<any> {
       },
     });
     const spaces = db.repository('kbSpaces');
+    const bindings = db.repository('knowledgeSpaceBindings');
     const timestamps = { createdAt: new Date(), updatedAt: new Date() };
     const entities = [
       ['organizations', 'organization'],
@@ -105,6 +110,10 @@ export class KnowledgeAccessProvider extends ServiceProvider<any> {
         const existing = await spaces.findOne({ filter: { scope, scopeId } });
         if (!existing) {
           await spaces.createOne({ values: { id: `${scope}-${scopeId}`, scope, scopeId, settings: {}, ...timestamps } });
+        }
+        const binding = await bindings.findOne({ filter: { entityType: scope, entityId: scopeId } });
+        if (!binding) {
+          await bindings.createOne({ values: { spaceId: `${scope}-${scopeId}`, entityType: scope, entityId: scopeId, enabled: true, status: 'valid', displayName: String(row.name ?? '') } });
         }
         if (scope === 'brand' && row.organizationId) parents.set(`${scope}:${scopeId}`, [{ scope: 'organization', scopeId: String(row.organizationId) }]);
         if (scope === 'campus' && row.brandId) {

@@ -62,3 +62,6 @@ Triển khai Space Mapping trên Development phải backup `nocobase_v3` trướ
 ## Rollback
 
 Tắt plugin khỏi composition roots và rollback migration theo runbook của release. Không xóa `kb_*` tables khi chưa có backup và phê duyệt.
+# Space Binding update
+
+Knowledge Space bindings are managed in `/main/knowledge-space-bindings`. The binding collection is application-level and does not modify native Knowledge tables. Validate bindings before enabling them; Native Folder/Article ACL remains the content authorization layer.
