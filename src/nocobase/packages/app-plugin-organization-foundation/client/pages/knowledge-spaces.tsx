@@ -23,7 +23,6 @@ export function KnowledgeSpacesPage() {
   const [error, setError] = useState('');
   const [docId, setDocId] = useState('');
   const [topic, setTopic] = useState('');
-  const [sourceIds, setSourceIds] = useState('');
   const [topics, setTopics] = useState<{ id: number; name: string }[]>([]);
   const [topicManagerOpen, setTopicManagerOpen] = useState(false);
   const [newTopic, setNewTopic] = useState('');
@@ -74,13 +73,12 @@ export function KnowledgeSpacesPage() {
     const body = await response.json();
     const row = body.data?.[0];
     setTopic(row?.topic ?? '');
-    setSourceIds((row?.sourceIds ?? []).join(', '));
   };
   useEffect(() => { if (docId) void loadMetadata(docId); }, [docId]);
   const saveMetadata = async () => {
     if (!docId) return;
     const existing = await fetch('/main/api/knowledgeDocumentMetadata/findMany', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ filter: { documentId: docId } }) }).then((r) => r.json());
-    const values = { documentId: docId, topic, sourceIds: sourceIds.split(',').map((v) => v.trim()).filter(Boolean) };
+    const values = { documentId: docId, topic };
     await fetch(`/main/api/knowledgeDocumentMetadata/${existing.data?.[0] ? 'updateOne' : 'createOne'}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(existing.data?.[0] ? { filter: { id: existing.data[0].id }, values } : { values }) });
   };
   const reloadTopics = async () => { const response = await fetch('/main/api/knowledgeTopics/findMany', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' }); const body = await response.json(); if (!response.ok) throw new Error(body?.error?.message ?? 'Unable to load topics'); setTopics(body.data ?? []); };
@@ -107,7 +105,6 @@ export function KnowledgeSpacesPage() {
           <h2 className='font-semibold'>Article Properties</h2>
           <p className='text-xs text-muted-foreground'>Editing article: {docId}</p>
           <label className='text-sm font-medium'>Topic</label><Select value={topic} onValueChange={(value) => setTopic(value ?? '')} disabled={!isEditing}><SelectTrigger className='w-full'><SelectValue placeholder='No topic' /></SelectTrigger><SelectContent>{topics.map((item) => <SelectItem key={item.id} value={item.name}>{item.name}</SelectItem>)}</SelectContent></Select>
-          <label className='text-sm font-medium'>Source IDs</label><Input placeholder='N007, N008' value={sourceIds} readOnly={!isEditing} onChange={(e) => setSourceIds(e.target.value)} />
           {isEditing && <Button onClick={() => void saveMetadata()} disabled={!docId}>Save Properties</Button>}
         </aside>}
         </div>
