@@ -112,5 +112,8 @@ volumes:
   nocobase_v3_db:
   nocobase_v3_storage:
   chatwoot_v3_db:
+    name: business-system_chatwoot_db
   chatwoot_v3_storage:
+    name: business-system_chatwoot_storage
   redis_v3_data:
+    name: business-system_redis_data
