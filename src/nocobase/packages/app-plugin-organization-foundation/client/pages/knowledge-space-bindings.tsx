@@ -96,10 +96,11 @@ export function KnowledgeSpaceBindingsPage() {
     try {
       if (!form.spaceId || !form.entityId)
         throw new Error('Space and entity are required.');
+      const { id: _id, ...values } = form;
       await api(
         'knowledgeSpaceBindings',
         form.id ? 'updateOne' : 'createOne',
-        form.id ? { filter: { id: form.id }, values: form } : { values: form },
+        form.id ? { filter: { id: form.id }, values } : { values },
       );
       setOpen(false);
       await reload();
