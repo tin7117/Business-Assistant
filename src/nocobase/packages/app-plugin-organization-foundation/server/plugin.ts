@@ -81,7 +81,8 @@ const provisionRoutes = defineApiRoutes<AppPluginApplication>((app) => {
     const collection = scope === 'organization' ? 'organizations' : scope === 'brand' ? 'brands' : scope === 'campus' ? 'campuses' : '';
     if (!collection || !entityId) return context.json({ error: { message: 'Invalid Space scope or entity ID.' } }, 400);
     const db = app.container.resolve(databaseManagerToken).connection();
-    const entity = await db.repository(collection).findOne({ filter: { id: entityId } });
+    const normalizedEntityId = /^\d+$/.test(entityId) ? Number(entityId) : entityId;
+    const entity = await db.repository(collection).findOne({ filter: { id: normalizedEntityId } });
     if (!entity) return context.json({ error: { message: 'Entity not found.' } }, 404);
     const spaceId = `${scope}-${entityId}`;
     const spaces = db.repository('kbSpaces');
