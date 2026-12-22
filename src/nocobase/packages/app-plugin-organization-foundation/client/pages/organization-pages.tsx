@@ -515,6 +515,7 @@ function usePage(kind: 'organizations' | 'brands' | 'campuses') {
         : 'campus';
   const [rows, setRows] = useState<R[]>([]);
   const [parents, setParents] = useState<R[]>([]);
+  const [parentNames, setParentNames] = useState<Record<string, string>>({});
   const [form, setForm] = useState<R>({ status: 'draft' });
   const [detail, setDetail] = useState<R | null>(null);
   const [editing, setEditing] = useState(false);
@@ -544,9 +545,24 @@ function usePage(kind: 'organizations' | 'brands' | 'campuses') {
       .then((v) => setPermissions(v?.data ?? v ?? {}))
       .catch(() => undefined);
     if (child)
-      void api(parentCollection, 'findMany')
-        .then(setParents)
-        .catch((e) => setError(e.message));
+      void (async () => {
+        try {
+          const primary = await api(parentCollection, 'findMany');
+          if (kind === 'campuses') {
+            const organizations = await api('organizations', 'findMany');
+            setParents([...(primary ?? []), ...(organizations ?? [])]);
+            setParentNames({
+              ...Object.fromEntries((primary ?? []).map((p: R) => [`brandId:${String(p.id)}`, `${p.code} — ${p.name}`])),
+              ...Object.fromEntries((organizations ?? []).map((p: R) => [`organizationId:${String(p.id)}`, `${p.code} — ${p.name}`])),
+            });
+          } else {
+            setParents(primary ?? []);
+            setParentNames(Object.fromEntries((primary ?? []).map((p: R) => [`${parent}:${String(p.id)}`, `${p.code} — ${p.name}`])));
+          }
+        } catch (e) {
+          setError((e as Error).message);
+        }
+      })();
   }, []);
   const filtered = useMemo(
     () =>
@@ -555,9 +571,7 @@ function usePage(kind: 'organizations' | 'brands' | 'campuses') {
       ),
     [rows, query],
   );
-  const names = Object.fromEntries(
-    parents.map((p) => [`${parent}:${String(p.id)}`, `${p.code} — ${p.name}`]),
-  );
+  const names = parentNames;
   const create = () => {
     setForm({ status: 'draft' });
     setEditing(false);
@@ -683,7 +697,7 @@ function Page({ kind }: { kind: 'organizations' | 'brands' | 'campuses' }) {
       ? ['code', 'name', 'status']
       : kind === 'brands'
         ? ['code', 'name', 'organizationId', 'status']
-        : ['code', 'name', 'brandId', 'address', 'status'];
+        : ['code', 'name', 'brandId', 'organizationId', 'status'];
   return (
     <>
       <Shell
