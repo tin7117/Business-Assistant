@@ -48,7 +48,8 @@ const routes = defineRootRoutes<AppPluginApplication>(async (app) => {
       const priorRows: any[] = await (db.repository('socialEvents') as any).findMany({ filter: { conversationId }, limit: 10 });
       const sessionId = priorRows.sort((a, b) => Number(b?.id || 0) - Number(a?.id || 0)).find((candidate) => candidate?.sessionId)?.sessionId || sessionIdFor(accountId, inboxId, conversationId);
       await (db.repository('socialEvents') as any).updateOne({ filter: { id: eventId }, values: { sessionId } });
-      const receipt: any = await workflow.trigger(integration.workflowKey || 'chatwoot-ai-response', { eventId: String(eventId), content: text(payload.content), sessionId, employee: integration.aiEmployeeUsername, actorId: String(principal.id) }, { eventKey: externalEventId });
+      if (!integration.workflowKey || !integration.aiEmployeeUsername) throw new Error('Integration AI workflow is not configured');
+      const receipt: any = await workflow.trigger(integration.workflowKey, { eventId: String(eventId), content: text(payload.content), sessionId, employee: integration.aiEmployeeUsername, actorId: String(principal.id) }, { eventKey: externalEventId });
       if (receipt.status === 'accepted') await (db.repository('socialEvents') as any).updateOne({ filter: { id: eventId }, values: { workflowRunId: receipt.runId, executionId: receipt.runId } });
       return ctx.json({ data: { accepted: true, duplicate: false, eventId, workflow: receipt } });
     } catch (e) { if (unique(e)) return ctx.json({ data: { accepted: true, duplicate: true } }); throw e; }
