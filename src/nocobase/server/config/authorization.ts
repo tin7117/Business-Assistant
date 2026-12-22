@@ -40,6 +40,7 @@ const organizationBusinessOperations = (): AuthorizationPlugin => ({
       'chatwootIntegrations',
       'socialEvents',
     ]) {
+      if (['organizations', 'brands', 'campuses', 'campus_schedules'].includes(name)) continue;
       collections.add({
         name,
         title: { key: name, ns: '@business-assistant/plugin-organization-foundation' },
