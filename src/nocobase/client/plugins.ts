@@ -19,6 +19,7 @@ import scheduler from '@nocobase/app-plugin-scheduler/client';
 import file from '@nocobase/app-plugin-file/client';
 import organizationFoundation from '@business-assistant/app-plugin-organization-foundation/client';
 import knowledge from '@nocobase/app-plugin-knowledge/client';
+import chatwootBridge from '@business-assistant/app-plugin-chatwoot-bridge/client';
 
 // Array order is contribution order. A plugin is enabled by appearing in this
 // list; removing its entry and its import disables it.
@@ -42,6 +43,7 @@ const clientPlugins: AppClientPlugins = defineClientPlugins([
   // Organization Foundation owns the single /knowledge route and composes the
   // native KnowledgePage with the entity Space selector.
   knowledge({ routes: false }),
+  chatwootBridge(),
 ]);
 
 export default clientPlugins;

@@ -1,1 +1,2 @@
-export default function chatwootBridgeClient() { return {}; }
+import { defineClientPlugin, defineAppRoutes } from '@nocobase/app-client/plugins';
+export default defineClientPlugin({ packageName: '@business-assistant/app-plugin-chatwoot-bridge', routes: defineAppRoutes([{ name: 'chatwootIntegrations', path: '/chatwoot-integrations', auth: 'required', navigation: { title: 'Chatwoot Integrations', order: 30 }, componentLoader: () => import('./integration-page.js') }]) });
