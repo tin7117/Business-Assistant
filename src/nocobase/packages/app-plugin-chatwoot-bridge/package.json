@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "type": "module",
   "private": true,
+  "imports": { "#components/*": { "development": "../../client/components/*.js", "default": "../../client/components/*.js" } },
   "exports": { "./server": "./server/index.ts", "./client": "./client/index.ts" },
   "publishConfig": { "exports": { "./server": { "types": "./dist/server/index.d.ts", "import": "./dist/server/index.js" }, "./client": { "types": "./dist/client/index.d.ts", "import": "./dist/client/index.js" } } },
   "peerDependencies": { "@nocobase/app-server": "2.0.0-beta.1" },

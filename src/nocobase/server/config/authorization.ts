@@ -36,6 +36,8 @@ const organizationBusinessOperations = (): AuthorizationPlugin => ({
       'brands',
       'campuses',
       'campus_schedules',
+      'chatwootIntegrations',
+      'socialEvents',
     ]) {
       collections.add({
         name,
