@@ -37,16 +37,22 @@ export class KnowledgeAccessProvider extends ServiceProvider<any> {
             filter: { entityType: String(space?.scope), entityId: String(space?.scopeId), enabled: true, status: 'valid' },
           });
           if (!binding) return accessOf('none');
-          // A binding must explicitly name the Permission Set allowed to read
-          // it. Without that native mapping, deny rather than infer access from
-          // any unrelated assignment.
-          const permissionSetKey = String(binding.permissionSetKey ?? '');
-          if (!permissionSetKey) return accessOf('none');
-          const granted = effectiveSets.some((set: any) => String(set.key) === permissionSetKey &&
-            (set.grants ?? []).some((grant: any) => grant.resource?.type === 'kb' &&
-              grant.resource?.id === 'kb.knowledge' &&
-              (grant.actions ?? []).some((action: any) => action.action === 'read.related')));
-          return granted ? accessOf('read') : accessOf('none');
+          const canReadKnowledge = effectiveSets.some((set: any) => (set.grants ?? []).some((grant: any) => grant.resource?.type === 'kb' && grant.resource?.id === 'kb.knowledge' && (grant.actions ?? []).some((a: any) => a.action === 'read.related')));
+          if (!canReadKnowledge) return accessOf('none');
+          const candidates = [
+            { scope: String(space.scope), scopeId: String(space.scopeId) },
+            ...(parents.get(`${space.scope}:${space.scopeId}`) ?? []),
+          ];
+          for (const candidate of candidates) {
+            const candidateBinding = candidate.scope === space.scope && candidate.scopeId === String(space.scopeId)
+              ? binding
+              : await db.repository('knowledgeSpaceBindings').findOne({ filter: { entityType: candidate.scope, entityId: candidate.scopeId, enabled: true, status: 'valid' } });
+            if (!candidateBinding) continue;
+            const sets = Array.isArray(candidateBinding.grantedPermissionSets) ? candidateBinding.grantedPermissionSets.map(String) : [];
+            const users = Array.isArray(candidateBinding.grantedUserIds) ? candidateBinding.grantedUserIds.map(String) : [];
+            if (users.includes(userId) || effectiveSets.some((set: any) => sets.includes(String(set.key)))) return accessOf('read');
+          }
+          return accessOf('none');
         },
       }),
       title: async (space: any) => names.get(`${space.scope}:${space.scopeId}`) ?? `${space.scope}: ${space.scopeId}`,

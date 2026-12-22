@@ -32,6 +32,8 @@ type Binding = {
   entityId: string;
   enabled: boolean;
   status: string;
+  grantedPermissionSets?: string[];
+  grantedUserIds?: string[];
 };
 type Row = Record<string, unknown>;
 const api = async (collection: string, action: string, body: Row = {}) => {
@@ -49,6 +51,7 @@ export function KnowledgeSpaceBindingsPage() {
   const [rows, setRows] = useState<Binding[]>([]);
   const [spaces, setSpaces] = useState<Row[]>([]);
   const [entities, setEntities] = useState<Record<string, Row[]>>({});
+  const [permissionSets, setPermissionSets] = useState<Row[]>([]);
   const [open, setOpen] = useState(false);
   const [error, setError] = useState('');
   const [form, setForm] = useState<Binding>({
@@ -67,10 +70,12 @@ export function KnowledgeSpaceBindingsPage() {
       api('organizations', 'findMany'),
       api('brands', 'findMany'),
       api('campuses', 'findMany'),
+      fetch('/main/api/authorization/permissionSets').then((r) => r.json()).then((d) => d.data ?? []),
     ])
-      .then(([, s, o, b, c]) => {
+      .then(([, s, o, b, c, ps]) => {
         setSpaces(s);
         setEntities({ organization: o, brand: b, campus: c });
+        setPermissionSets(ps);
       })
       .catch((e) => setError(e.message));
   }, []);
@@ -142,6 +147,8 @@ export function KnowledgeSpaceBindingsPage() {
                 entityId: '',
                 enabled: true,
                 status: 'valid',
+                grantedPermissionSets: [],
+                grantedUserIds: [],
               });
               setOpen(true);
             }}
@@ -245,6 +252,19 @@ export function KnowledgeSpaceBindingsPage() {
                   ))}
                 </SelectContent>
               </Select>
+            </div>
+            <div>
+              <Label>Permission Sets allowed to read</Label>
+              <div className='grid gap-2 rounded-md border p-3'>
+                {permissionSets.map((ps) => {
+                  const key = String(ps.key);
+                  const checked = (form.grantedPermissionSets ?? []).includes(key);
+                  return <label key={key} className='flex items-center gap-2 text-sm'>
+                    <input type='checkbox' checked={checked} onChange={(e) => setForm({ ...form, grantedPermissionSets: e.target.checked ? [...(form.grantedPermissionSets ?? []), key] : (form.grantedPermissionSets ?? []).filter((v) => v !== key) })} />
+                    {String(ps.title ?? key)} ({key})
+                  </label>;
+                })}
+              </div>
             </div>
             <div>
               <Label>Entity type</Label>
