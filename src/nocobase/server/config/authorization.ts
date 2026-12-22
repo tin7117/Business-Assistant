@@ -48,7 +48,7 @@ const organizationBusinessOperations = (): AuthorizationPlugin => ({
     }
     for (const [, resource] of organizationResources) {
       const reference = (authz as any).compositeResources.define(resource);
-      (authz as any).ui.place(reference, { section: 'business' });
+      (authz as any).ui.place(reference, { section: (authz as any).ui.sections.other('business') });
     }
   },
 });

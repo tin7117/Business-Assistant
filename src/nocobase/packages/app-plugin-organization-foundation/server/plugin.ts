@@ -1,7 +1,7 @@
 import path from 'node:path';
 
 import { defineServerPlugin, type AppPluginApplication, type AppServerPlugin } from '@nocobase/app-server/plugins';
-import { addRepositoryRequestConstraint, defineApiRoutes, defineRepositoryApiRoutes } from '@nocobase/app-server/router';
+import { defineApiRoutes, defineRepositoryApiRoutes } from '@nocobase/app-server/router';
 import { Hono } from 'hono';
 import { databaseManagerToken } from '@nocobase/db';
 import { authorizationToken } from '@nocobase/app-plugin-authorization/server';
@@ -38,14 +38,13 @@ const organizationRepositoryRoutes = defineRepositoryApiRoutes({
   ],
 });
 
-const securedRepositories = new Set(['organizations', 'brands', 'campuses', 'campusSchedules']);
 const securedOrganizationRoutes = defineApiRoutes<AppPluginApplication>(async (app) => {
   const router = new Hono();
   const authentication = app.container.resolve(authenticationToken);
   const authorization = app.container.resolve(authorizationToken);
   router.use('*', authentication.required(), authorization.middleware());
   for (const [repository, resource] of organizationResources) {
-    const reference = (authorization as any).compositeResources.get(resource.name)?.reference?.() ?? resource.reference();
+    const reference = resource.reference();
     router.use('*', authorization.database.authorizeRepository({
       repository,
       resource: reference,
@@ -63,21 +62,6 @@ const securedOrganizationRoutes = defineApiRoutes<AppPluginApplication>(async (a
         permissions: sets.flatMap((set: any) => set.grants ?? []),
       },
     });
-  });
-  router.use('*', async (context, next) => {
-    const parts = context.req.path.split('/');
-    const repository = parts.at(-2) ?? '';
-    const action = parts.at(-1) ?? '';
-    if (!securedRepositories.has(repository)) return next();
-    const authzContext = (context as any).var?.authz;
-    if (!authzContext) return context.json({ error: { message: 'Authorization context is unavailable.' } }, 403);
-    const collection = repository === 'campusSchedules' ? 'campus_schedules' : repository;
-    const operation = action === 'findMany' || action === 'findOne' || action === 'count' ? 'read' : action === 'createOne' ? 'create' : action === 'updateOne' ? 'update' : action === 'deleteOne' ? 'delete' : '';
-    if (!operation) return context.json({ error: { message: 'Permission denied.' } }, 403);
-    const policy = await authorization.database.policyFor(collection, authzContext);
-    if (!policy[operation]) return context.json({ error: { message: 'Permission denied.' } }, 403);
-    addRepositoryRequestConstraint(context, { repository, action: action as any, collection, policy });
-    return next();
   });
   router.route('/', await organizationRepositoryRoutes.createRouter(app));
   return router;
