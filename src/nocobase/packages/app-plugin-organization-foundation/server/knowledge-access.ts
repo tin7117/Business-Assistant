@@ -7,7 +7,6 @@ import { authorizationToken } from '@nocobase/app-plugin-authorization/server';
 const allowedScopes = new Set(['default', 'organization', 'brand', 'campus']);
 const names = new Map<string, string>();
 const parents = new Map<string, readonly { scope: string; scopeId: string }[]>();
-const smallWonderRefs = new Set<string>();
 
 export class KnowledgeAccessProvider extends ServiceProvider<any> {
   readonly name = '@business-assistant/organization-knowledge-access';
@@ -30,22 +29,24 @@ export class KnowledgeAccessProvider extends ServiceProvider<any> {
         access: async (space: any) => {
           const userId = String(reader?.userId ?? '');
           if (!userId) return accessOf('none');
-          const assignments = await db.repository('authorizationPermissionSetAssignments').findMany({
-            filter: { subjectType: 'user', subjectId: userId },
-          });
-          if (assignments.some((assignment: any) => String(assignment.permissionSetKey) === 'root')) return accessOf('manage');
-          // Any explicit non-root Permission Set assignment is the native policy
-          // boundary. The resolver deliberately does not depend on a key/title
-          // chosen by an administrator; changing the Permission Set name keeps
-          // the authorization behavior intact.
-          if (assignments.length === 0) return accessOf('none');
-          if (space?.scope === 'default') return accessOf('read');
+          const principal = { type: 'user', id: userId };
+          const effectiveSets = await authorization.permissionSets.getEffective({ principal });
+          if (effectiveSets.some((set: any) => String(set.key) === 'root')) return accessOf('manage');
+          if (space?.scope === 'default') return accessOf('none');
           const binding = await db.repository('knowledgeSpaceBindings').findOne({
             filter: { entityType: String(space?.scope), entityId: String(space?.scopeId), enabled: true, status: 'valid' },
           });
           if (!binding) return accessOf('none');
-          const key = `${space?.scope}:${space?.scopeId}`;
-          return smallWonderRefs.has(key) ? accessOf('read') : accessOf('none');
+          // A binding must explicitly name the Permission Set allowed to read
+          // it. Without that native mapping, deny rather than infer access from
+          // any unrelated assignment.
+          const permissionSetKey = String(binding.permissionSetKey ?? '');
+          if (!permissionSetKey) return accessOf('none');
+          const granted = effectiveSets.some((set: any) => String(set.key) === permissionSetKey &&
+            (set.grants ?? []).some((grant: any) => grant.resource?.type === 'kb' &&
+              grant.resource?.id === 'kb.knowledge' &&
+              (grant.actions ?? []).some((action: any) => action.action === 'read.related')));
+          return granted ? accessOf('read') : accessOf('none');
         },
       }),
       title: async (space: any) => names.get(`${space.scope}:${space.scopeId}`) ?? `${space.scope}: ${space.scopeId}`,
@@ -113,10 +114,6 @@ export class KnowledgeAccessProvider extends ServiceProvider<any> {
       for (const row of rows) {
         const scopeId = String(row.id);
         names.set(`${scope}:${scopeId}`, String(row.name ?? `${scope} ${scopeId}`));
-        if (scope === 'brand' && String(row.name ?? '').toLowerCase().includes('small wonder')) {
-          smallWonderRefs.add(`${scope}:${scopeId}`);
-          if (row.organizationId) smallWonderRefs.add(`organization:${String(row.organizationId)}`);
-        }
         const existing = await spaces.findOne({ filter: { scope, scopeId } });
         if (!existing) {
           await spaces.createOne({ values: { id: `${scope}-${scopeId}`, scope, scopeId, settings: {}, ...timestamps } });
@@ -132,7 +129,6 @@ export class KnowledgeAccessProvider extends ServiceProvider<any> {
             { scope: 'brand', scopeId: String(row.brandId) },
             ...(brand?.organizationId ? [{ scope: 'organization', scopeId: String(brand.organizationId) }] : []),
           ]);
-          if (smallWonderRefs.has(`brand:${String(row.brandId)}`)) smallWonderRefs.add(`${scope}:${scopeId}`);
         }
       }
     }
