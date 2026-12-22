@@ -22,7 +22,9 @@ const searchTool = defineTools({
       if (space.scope === 'default') continue;
       const collection = entityCollections[String(space.scope)];
       if (!collection || !space.scopeId) continue;
-      const entity = await (database.repository(collection) as any).findOne({ filter: { id: String(space.scopeId) }, fields: ['id', 'status'] });
+      const rawScopeId = String(space.scopeId);
+      const entityId = /^\d+$/.test(rawScopeId) ? Number(rawScopeId) : rawScopeId;
+      const entity = await (database.repository(collection) as any).findOne({ filter: { id: entityId }, fields: ['id', 'status'] });
       if (!entity || String(entity.status ?? '').toLowerCase() !== 'active') continue;
       eligibleSpaces.push(space);
     }
