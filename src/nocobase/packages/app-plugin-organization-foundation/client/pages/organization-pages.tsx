@@ -59,6 +59,12 @@ const statusLabel = (v: unknown) =>
   String(v ?? '—');
 const display = (v: unknown) =>
   v === null || v === undefined || v === '' ? '—' : String(v);
+const integerId = (value: unknown) => {
+  const raw = value && typeof value === 'object' ? (value as R).id : value;
+  const parsed = Number(raw);
+  if (!Number.isInteger(parsed)) throw new Error('The record ID is invalid. Please reload the page and try again.');
+  return parsed;
+};
 const weekdays = [
   ['monday', 'Monday'],
   ['tuesday', 'Tuesday'],
@@ -614,7 +620,7 @@ function usePage(kind: 'organizations' | 'brands' | 'campuses') {
       const result = await api(
         kind,
         editing ? 'updateOne' : 'createOne',
-            editing ? { filter: { id: Number(form.id) }, values } : { values },
+        editing ? { filter: { id: integerId(form.id) }, values } : { values },
       );
       const payload = Array.isArray(result)
         ? result
@@ -653,7 +659,7 @@ function usePage(kind: 'organizations' | 'brands' | 'campuses') {
     if (!pending) return;
     const id = pending.id;
     try {
-      await api(kind, 'deleteOne', { filter: { id: Number(id) } });
+      await api(kind, 'deleteOne', { filter: { id: integerId(id) } });
       setRows((current) =>
         current.filter((row) => String(row.id) !== String(id)),
       );
