@@ -10,7 +10,7 @@ import {
   type AuthorizationConfig,
 } from '@nocobase/app-plugin-authorization/server';
 import type { AuthorizationPlugin } from '@nocobase/authorization/core';
-import { organizationResources } from './organization-resources.js';
+import { organizationResources } from '../../packages/app-plugin-organization-foundation/server/organization-resources.js';
 
 /**
  * Opt the organization foundation repositories into the native V3 database

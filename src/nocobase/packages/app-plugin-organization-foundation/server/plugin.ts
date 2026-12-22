@@ -7,7 +7,7 @@ import { databaseManagerToken } from '@nocobase/db';
 import { authorizationToken } from '@nocobase/app-plugin-authorization/server';
 import { authenticationToken } from '@nocobase/app-plugin-authentication';
 import { KnowledgeAccessProvider } from './knowledge-access.js';
-import { organizationResources } from '../../../../server/config/organization-resources.js';
+import { organizationResources } from './organization-resources.js';
 
 const crudActions = {
   findMany: { maxLimit: 100 },

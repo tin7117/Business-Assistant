@@ -1,10 +1,7 @@
 import { defineCompositeResource } from '@nocobase/authorization/core';
 import { defineDatabasePermission } from '@nocobase/app-plugin-authorization/server';
 
-const crud = (name: string) => defineDatabasePermission((p: any) =>
-  p.collection(name).title(name).read('*').create('*').update('*').delete(),
-);
-
+const crud = (name: string) => defineDatabasePermission((p: any) => p.collection(name).title(name).read('*').create('*').update('*').delete());
 export const organizationResources = [
   ['organizations', defineCompositeResource('organization.organizations', (r: any) => r.title('Organizations').action('read', (a: any) => a.title('Read').grant('organizations', crud('organizations'))).action('create', (a: any) => a.title('Create').grant('organizations', crud('organizations'))).action('update', (a: any) => a.title('Update').grant('organizations', crud('organizations'))).action('delete', (a: any) => a.title('Delete').grant('organizations', crud('organizations'))))],
   ['brands', defineCompositeResource('organization.brands', (r: any) => r.title('Brands').action('read', (a: any) => a.title('Read').grant('brands', crud('brands'))).action('create', (a: any) => a.title('Create').grant('brands', crud('brands'))).action('update', (a: any) => a.title('Update').grant('brands', crud('brands'))).action('delete', (a: any) => a.title('Delete').grant('brands', crud('brands'))))],
