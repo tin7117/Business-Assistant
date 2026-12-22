@@ -20,7 +20,14 @@ export async function run({ input }: { input: { eventId: string; content: string
   const conversations: any = options.services.resolve(aiEmployee.aiConversationsManagerToken);
   const database = await runtimeImport('/app/dist/node_modules/@nocobase/db/dist/src/index.js').catch(() => import('@nocobase/db'));
   const db: any = options.services.resolve(database.databaseManagerToken).connection();
-  const principal: any = await db.repository('user').findOne({ filter: { id: input.actorId }, fields: ['id', 'username', 'roles', 'isRoot', 'locale'] });
+  // AI Employee's native HTTP path passes the complete authenticated user as
+  // `currentUser`. Do not replace it with a reduced `{ id, roles, isRoot }`
+  // object: authorization resolves the user's native permission-set subject
+  // from the user identity, while data tools also depend on the user shape.
+  const principal: any = await db.repository('user').findOne({
+    filter: { id: input.actorId },
+    fields: ['id', 'username', 'name', 'email', 'kind', 'description', 'locale', 'isRoot'],
+  });
   if (!principal) throw new Error('Execution principal was not found');
   const eventId = Number(input.eventId);
   const persist = async (values: Record<string, unknown>) => {
@@ -63,7 +70,7 @@ export async function run({ input }: { input: { eventId: string; content: string
     const agent = await factory.createAIEmployee({
         username: input.employee,
         from: 'main-agent',
-        actor: { id: principal.id, roles: principal.roles ?? [], isRoot: Boolean(principal.isRoot), locale: principal.locale },
+        actor: { ...principal, type: 'user' },
         state: { sessionId },
         skillSettings,
         runtime: { logger: options.logger },
