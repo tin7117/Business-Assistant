@@ -29,6 +29,7 @@ const searchTool = defineTools({
 
 class KnowledgeResources extends AIResourceRegistrar {
   protected async registerTools(manager: any) { await manager.registerTools(searchTool); }
+  protected async registerAIEmployees(_manager: any) { /* AI Employees are configured natively and resolved dynamically. */ }
 }
 class KnowledgeToolsProvider extends ServiceProvider {
   readonly name = '@business-assistant/app-plugin-knowledge-tools';
