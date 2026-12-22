@@ -143,6 +143,53 @@ R3_C_STRUCTURED_DATA_GROUNDING: BLOCKED
 
 Chưa có bằng chứng cho `COLLECTION_NOT_DISCOVERABLE` hoặc `RESOURCE_NOT_AUTHORIZED`, vì structured tools chưa được gọi.
 
+## Version-10 deployment and runtime result
+
+Đã build đúng commit `c559e69`, recreate duy nhất service `nocobase --no-deps`, giữ nguyên `nocobase_v3` và volume storage. Artifact mới được native Workflow API kích hoạt:
+
+```text
+workflow: chatwoot-ai-response
+version: version-10
+workflowId: 10
+artifactDigest: 383d2c492d5fcedfdba037816d4fff7fc9c7e9b02695055518e2ba298c640efe
+enabled: true
+current: true
+pendingArtifact: null
+```
+
+CLI trigger nội bộ đã chạy đúng một execution synthetic, outbound disabled:
+
+```text
+executionId: 404597713666048
+actorId: 404381474226176
+employee: ai_assistant_service
+sessionId: dcdbb15c-a811-4f41-a529-ce29db40ec1c
+artifactDigest: 383d2c492d5fcedfdba037816d4fff7fc9c7e9b02695055518e2ba298c640efe
+```
+
+Kết quả tool trace:
+
+```text
+getSkill                -> not called
+dataSourceCounting      -> not called
+dataSourceQuery         -> not called
+getCollectionNames      -> not called
+getCollectionMetadata   -> not called
+search_native_knowledge -> called, success, content=[]
+```
+
+AI response thực tế là fallback vì không có structured evidence; không trả ra số `5`. Vì vậy prompt/tool-selection change chưa đủ để model tự progressive-load `data-query`.
+
+```text
+R3_C_DEPLOY_VERSION_10: PASS
+R3_C_ARTIFACT_EXECUTION: PASS
+R3_C_GET_SKILL_CALLED: FAIL
+R3_C_DATA_SOURCE_COUNTING_CALLED: FAIL
+R3_C_DATA_SOURCE_QUERY_CALLED: FAIL
+R3_C_STRUCTURED_DATA_GROUNDING: FAIL
+R3_C_OVERALL: BLOCKED
+```
+
 ## R3-C prompt/tool-selection attempt
 
 Đã cập nhật source theo hướng tối thiểu:
