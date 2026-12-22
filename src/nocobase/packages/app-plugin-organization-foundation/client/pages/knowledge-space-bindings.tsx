@@ -36,6 +36,15 @@ type Binding = {
   grantedUserIds?: string[];
 };
 type Row = Record<string, unknown>;
+const displayTitle = (value: unknown, fallback: string) => {
+  if (typeof value === 'string' && value.trim()) return value;
+  if (value && typeof value === 'object') {
+    const title = value as Record<string, unknown>;
+    if (typeof title.defaultValue === 'string' && title.defaultValue.trim()) return title.defaultValue;
+    if (typeof title.key === 'string' && title.key.trim()) return title.key;
+  }
+  return fallback;
+};
 const api = async (collection: string, action: string, body: Row = {}) => {
   const r = await fetch(`/main/api/${collection}/${action}`, {
     method: 'POST',
@@ -261,7 +270,7 @@ export function KnowledgeSpaceBindingsPage() {
                   const checked = (form.grantedPermissionSets ?? []).includes(key);
                   return <label key={key} className='flex items-center gap-2 text-sm'>
                     <input type='checkbox' checked={checked} onChange={(e) => setForm({ ...form, grantedPermissionSets: e.target.checked ? [...(form.grantedPermissionSets ?? []), key] : (form.grantedPermissionSets ?? []).filter((v) => v !== key) })} />
-                    {String(ps.title ?? key)} ({key})
+                    {displayTitle(ps.title, key)} ({key})
                   </label>;
                 })}
               </div>
