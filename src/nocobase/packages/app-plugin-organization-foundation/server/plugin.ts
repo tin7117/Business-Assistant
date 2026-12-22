@@ -54,9 +54,13 @@ const securedOrganizationRoutes = defineApiRoutes<AppPluginApplication>(async (a
   router.get('/organizationPermissions', async (context) => {
     const authzContext = (context as any).var?.authz;
     if (!authzContext?.identity) return context.json({ error: { message: 'Authorization context is unavailable.' } }, 403);
-    const principal = authzContext.identity?.principal ?? authzContext.identity;
+    const identity = authzContext.identity;
+    const rawPrincipal = identity?.principal ?? identity?.user ?? identity;
+    const principal = rawPrincipal?.id || rawPrincipal?.userId
+      ? { ...rawPrincipal, type: rawPrincipal.type ?? 'user', id: String(rawPrincipal.id ?? rawPrincipal.userId) }
+      : rawPrincipal;
     const sets = await (authorization as any).permissionSets.getEffective({ principal });
-    const unrestricted = Boolean(principal?.isRoot || principal?.isSuperAdmin);
+    const unrestricted = Boolean(principal?.isRoot || principal?.isSuperAdmin || (sets ?? []).some((set: any) => String(set.key) === 'root'));
     return context.json({
       data: {
         unrestricted,
