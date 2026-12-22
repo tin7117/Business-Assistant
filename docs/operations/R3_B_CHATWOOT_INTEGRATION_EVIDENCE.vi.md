@@ -48,3 +48,11 @@ R3-B1 investigation added the V2 inventory and V3 comparison in `docs/architectu
 Evidence Development: backup `nocobase_v3` PASS tại `/mnt/nvme/backups/business-assistant/postgres-20261221T175459Z`; image `business-assistant:nocobase3-r3b` đã build và chạy; physical tables `chatwoot_integrations` và `social_events` tồn tại; NocoBase healthy. Request inbound không có authentication trả HTTP 401. Không gửi message Chatwoot nào.
 
 Route inbound hiện vẫn bị application authentication boundary chặn trước khi đến HMAC handler. Vì vậy Chatwoot chưa thể gửi webhook trực tiếp qua route này cho đến khi xác minh public-route authentication contract của NocoBase V3. Đây là blocker route contract cụ thể; implementation hiện trạng là `INBOUND_FOUNDATION_PARTIAL`, chưa phải R3-B PASS.
+
+## R3-B webhook boundary fix
+
+Source V3 `@nocobase/app-server/router/routes.d.ts` phân biệt `defineApiRoutes()` và `defineRootRoutes()`. API routes đi qua application authentication boundary; `authentication.required()` chỉ có `skip(context)` cho route-owned middleware và không cung cấp cờ public để vô hiệu hóa global API authentication. Webhook ingress đã được chuyển sang root route `POST /main/chatwootBridge:inbound`, còn integration/social event repository routes vẫn ở `/main/api/*` và bắt buộc login.
+
+HMAC verification vẫn là cổng bắt buộc sau khi root route được match: integration phải enabled, account/inbox phải match, timestamp/signature phải hợp lệ; payload thiếu identity trả HTTP 401; outgoing/bot/private filtering chạy sau authentication. Không có secret hoặc không có integration không tạo `social_events`.
+
+Runtime matrix sau deploy: root webhook không auth `401 Unauthorized webhook` PASS; API repository không auth `401 AUTHENTICATION_REQUIRED` PASS; runtime healthy PASS; `chatwoot_integrations` và `social_events` physical tables PASS. Valid HMAC/incoming, duplicate, outgoing/bot/private, disabled integration chưa chạy vì Development chưa có approved test integration secret; không đánh dấu PASS. Outbound vẫn disabled.
