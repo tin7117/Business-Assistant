@@ -99,3 +99,46 @@ Vì vậy chưa thể tạo execution synthetic từ runtime hiện tại mà kh
 Đồng bộ/rebuild artifact của revision `version-8` để runtime sử dụng artifact chứa source mới, sau đó chạy lại đúng một execution synthetic và thu log `r3c_ai_tool_boundary`. Chưa thay đổi outbound, collection, permission hoặc NocoBase Core.
 
 Không cần tạo conversation mới để sửa lỗi này; lỗi nằm ở artifact digest của Workflow.
+
+## Runtime CLI execution — version-9
+
+Đã chạy CLI nội bộ `chatwoot-bridge r3c-trigger` trong container. CLI gọi cùng `workflow.trigger()` nội bộ của Bridge, không đi qua HTTP webhook và không đọc secret.
+
+```text
+executionId: 404596331642880
+workflowId: 9
+artifactDigest: ea329a4f1961852daa3bf2aacd3a0bbd6e5efe97c3991ac6044dfdd8417e3a68
+actorId: 404381474226176
+employee: ai_assistant_service
+sessionId: 606f2b25-26fd-4c56-a961-12333c286152
+outbound: disabled
+```
+
+Registry thực tế có `getSkill`, `dataSourceCounting`, `dataSourceQuery`, `getCollectionNames`, `getCollectionMetadata` và `search_native_knowledge`.
+
+Database trace của session:
+
+```text
+search_native_knowledge -> success
+dataSourceCounting -> not called
+dataSourceQuery -> not called
+getCollectionNames -> not called
+getCollectionMetadata -> not called
+getSkill -> not called
+```
+
+## Root cause
+
+Artifact sync đã PASS và native tools đã có trong registry. Theo source `AIEmployeeAgentContextProvider.getAgentTools()` của `@nocobase/app-plugin-ai-employee`, các tool thuộc skill chỉ được kích hoạt sau khi Skill được load; `getSkill` là system tool dùng để load skill. Runtime trace chứng minh model không gọi `getSkill(data-query)`, nên `dataSourceCounting`/`dataSourceQuery` chưa được kích hoạt. Model chỉ chọn `search_native_knowledge`.
+
+```text
+R3_C_WORKFLOW_ARTIFACT_SYNC: PASS
+R3_C_SYNTHETIC_EXECUTION: PASS
+R3_C_REGISTERED_TOOLS: PASS
+R3_C_GET_SKILL_CALLED: FAIL
+R3_C_DATA_SOURCE_COUNTING_CALLED: FAIL
+R3_C_DATA_SOURCE_QUERY_CALLED: FAIL
+R3_C_STRUCTURED_DATA_GROUNDING: BLOCKED
+```
+
+Chưa có bằng chứng cho `COLLECTION_NOT_DISCOVERABLE` hoặc `RESOURCE_NOT_AUTHORIZED`, vì structured tools chưa được gọi.
