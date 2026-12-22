@@ -5,7 +5,7 @@
   "private": true,
   "imports": { "#components/*": { "development": "../../client/components/*.js", "default": "../../client/components/*.js" } },
   "exports": { "./server": "./server/index.ts", "./client": "./client/index.ts" },
-  "publishConfig": { "exports": { "./server": { "types": "./dist/server/index.d.ts", "import": "./dist/server/index.js" }, "./client": { "types": "./dist/client/index.d.ts", "import": "./dist/client/index.js" } } },
+  "publishConfig": { "exports": { "./server": { "types": "./dist/packages/app-plugin-chatwoot-bridge/server/index.d.ts", "import": "./dist/packages/app-plugin-chatwoot-bridge/server/index.js" }, "./client": { "types": "./dist/packages/app-plugin-chatwoot-bridge/client/index.d.ts", "import": "./dist/packages/app-plugin-chatwoot-bridge/client/index.js" } } },
   "peerDependencies": { "@nocobase/app-server": "2.0.0-beta.1" },
   "devDependencies": { "@nocobase/app-server": "2.0.0-beta.1", "typescript": "^5.0.0" },
   "scripts": { "typecheck": "tsc -p tsconfig.json --noEmit", "build": "tsc -p tsconfig.json" },

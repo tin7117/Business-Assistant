@@ -1,14 +1,20 @@
 import path from 'node:path';
-import { createHmac, timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { defineApiRoutes, defineRootRoutes, defineRepositoryApiRoutes } from '@nocobase/app-server/router';
 import { defineServerPlugin, type AppPluginApplication, type AppServerPlugin } from '@nocobase/app-server/plugins';
 import { databaseManagerToken } from '@nocobase/db';
 import { authenticationToken } from '@nocobase/app-plugin-authentication';
+import { workflowServiceToken } from '@nocobase/app-plugin-workflow/server';
 import { Hono } from 'hono';
+import { decryptSecret, encryptSecret } from './secret-crypto.js';
 
 const text = (v: unknown) => v == null ? '' : String(v);
 const validId = (v: unknown) => Number.isSafeInteger(Number(v)) && Number(v) > 0 ? Number(v) : null;
 const unique = (e: any) => e?.name === 'SequelizeUniqueConstraintError' || e?.original?.code === '23505' || e?.parent?.code === '23505';
+const sessionIdFor = (accountId: number, inboxId: number, conversationId: number) => {
+  const hex = createHash('sha256').update(`chatwoot:${accountId}:${inboxId}:${conversationId}`).digest('hex').slice(0, 32);
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-8${hex.slice(17, 20)}-${hex.slice(20)}`;
+};
 function signature(raw: string, ts: string, sig: string, secret: string) {
   if (!/^\d+$/.test(ts) || !sig.startsWith('sha256=') || Math.abs(Date.now() / 1000 - Number(ts)) > 300) return false;
   const a = Buffer.from(`sha256=${createHmac('sha256', secret).update(`${ts}.${raw}`).digest('hex')}`);
@@ -23,18 +29,43 @@ const routes = defineRootRoutes<AppPluginApplication>(async (app) => {
     const accountId = validId(payload.account?.id ?? payload.account_id); const inboxId = validId(payload.inbox?.id ?? payload.inbox_id); const conversationId = validId(payload.conversation?.id ?? payload.conversation_id); const messageId = validId(payload.id ?? payload.message_id);
     if (!accountId || !inboxId || !conversationId || !messageId) return ctx.json({ error: { message: 'Unauthorized webhook' } }, 401);
     const db = app.container.resolve(databaseManagerToken).connection();
-    const repository: any = db.repository('chatwootIntegrations'); const integrations = await repository.find({ filter: { chatwootAccountId: accountId, chatwootInboxId: inboxId, enabled: true }, limit: 2 });
+    const repository: any = db.repository('chatwootIntegrations'); const integrations = await repository.findMany({ filter: { chatwootAccountId: accountId, chatwootInboxId: inboxId, enabled: true }, limit: 2 });
     if (integrations.length !== 1) return ctx.json({ error: { message: 'Integration not configured' } }, 403);
-    const integration: any = integrations[0]; const vars = (app as any).environment.getVariablesAndSecrets(); const secret = text(vars[text(integration.webhookSecretRef)]); const ts = text(ctx.req.header('x-chatwoot-timestamp')); const sig = text(ctx.req.header('x-chatwoot-signature'));
+    const integration: any = integrations[0]; const secret = integration.webhookSecretEncrypted ? decryptSecret(integration.webhookSecretEncrypted) : ''; const ts = text(ctx.req.header('x-chatwoot-timestamp')); const sig = text(ctx.req.header('x-chatwoot-signature'));
     if (!secret || !signature(raw, ts, sig, secret)) return ctx.json({ error: { message: 'Unauthorized webhook' } }, 401);
     if (payload.event !== 'message_created' || payload.message_type !== 'incoming' || payload.private === true || ['agent_bot', 'agentbot', 'user'].includes(text(payload.sender_type).toLowerCase())) return ctx.json({ data: { accepted: false, reason: 'not_relevant' } });
     const externalEventId = `${accountId}:${inboxId}:${messageId}:message_created`;
-    try { const row = await (db.repository('socialEvents') as any).create({ values: { externalEventId, integrationId: integration.id, accountId, inboxId, conversationId, messageId, eventType: 'message_created', messageType: 'incoming', senderType: text(payload.sender_type), content: text(payload.content), status: 'received', outboundStatus: 'disabled', receivedAt: new Date(), requestId: text(ctx.req.header('x-request-id')) || undefined } }); return ctx.json({ data: { accepted: true, duplicate: false, eventId: row.id } }); } catch (e) { if (unique(e)) return ctx.json({ data: { accepted: true, duplicate: true } }); throw e; }
+    try {
+      const row = await (db.repository('socialEvents') as any).createOne({ values: { externalEventId, integrationId: integration.id, accountId, inboxId, conversationId, messageId, eventType: 'message_created', messageType: 'incoming', senderType: text(payload.sender_type), content: text(payload.content), status: 'processing', outboundStatus: 'disabled', receivedAt: new Date(), requestId: text(ctx.req.header('x-request-id')) || undefined } });
+      const createdId = row?.id ?? row?.dataValues?.id ?? row?.get?.('id');
+      const persisted: any = createdId ? row : await (db.repository('socialEvents') as any).findOne({ filter: { externalEventId } });
+      const eventId = createdId ?? persisted?.id ?? persisted?.dataValues?.id ?? persisted?.get?.('id');
+      if (!eventId) throw new Error('social_events create did not return an id');
+      const principals = await (db.repository('user') as any).findMany({ filter: { username: integration.executionPrincipalRef }, limit: 2 });
+      const principal: any = principals[0];
+      if (!principal) throw new Error('Configured execution principal was not found');
+      const workflow = app.container.resolve(workflowServiceToken);
+      const priorRows: any[] = await (db.repository('socialEvents') as any).findMany({ filter: { conversationId }, limit: 10 });
+      const sessionId = priorRows.sort((a, b) => Number(b?.id || 0) - Number(a?.id || 0)).find((candidate) => candidate?.sessionId)?.sessionId || sessionIdFor(accountId, inboxId, conversationId);
+      await (db.repository('socialEvents') as any).updateOne({ filter: { id: eventId }, values: { sessionId } });
+      const receipt: any = await workflow.trigger(integration.workflowKey || 'chatwoot-ai-response', { eventId: String(eventId), content: text(payload.content), sessionId, employee: integration.aiEmployeeUsername, actorId: String(principal.id) }, { eventKey: externalEventId });
+      if (receipt.status === 'accepted') await (db.repository('socialEvents') as any).updateOne({ filter: { id: eventId }, values: { workflowRunId: receipt.runId, executionId: receipt.runId } });
+      return ctx.json({ data: { accepted: true, duplicate: false, eventId, workflow: receipt } });
+    } catch (e) { if (unique(e)) return ctx.json({ data: { accepted: true, duplicate: true } }); throw e; }
   });
   return router;
 });
 
 const repositories = defineApiRoutes<AppPluginApplication>(async (app) => { const router = new Hono(); const auth = app.container.resolve(authenticationToken); router.use('*', auth.required()); router.route('/', await defineRepositoryApiRoutes({ repositories: [{ name: 'chatwootIntegrations', actions: { findMany: {}, findOne: {}, count: {}, createOne: {}, updateOne: {}, deleteOne: {} }, policy: { read: true, create: true, update: true, delete: true } }, { name: 'socialEvents', actions: { findMany: {}, findOne: {}, count: {} }, policy: { read: true, create: false, update: false, delete: false } }] }).createRouter(app)); return router; });
 
-const plugin: AppServerPlugin = defineServerPlugin({ baseDir: path.resolve(import.meta.dirname, '..'), packageName: '@business-assistant/app-plugin-chatwoot-bridge', routes: [routes, repositories], database: { migrations: './database/migrations' } });
+const integrationManagement = defineApiRoutes<AppPluginApplication>(async (app) => {
+  const router = new Hono(); const auth = app.container.resolve(authenticationToken); router.use('*', auth.required());
+  const safe = (row: any) => { const { chatwootApiTokenEncrypted, webhookSecretEncrypted, accessTokenRef, webhookSecretRef, ...publicRow } = row ?? {}; return { ...publicRow, hasApiToken: Boolean(chatwootApiTokenEncrypted), hasWebhookSecret: Boolean(webhookSecretEncrypted) }; };
+  router.post('/chatwootBridge:integrationList', async (ctx) => { const db = app.container.resolve(databaseManagerToken).connection(); const rows = await (db.repository('chatwootIntegrations') as any).findMany({}); return ctx.json({ data: rows.map(safe) }); });
+  router.post('/chatwootBridge:integrationCreate', async (ctx) => { const body: any = await ctx.req.json(); const db = app.container.resolve(databaseManagerToken).connection(); const values = { ...body, chatwootApiTokenEncrypted: body.chatwootApiToken ? encryptSecret(String(body.chatwootApiToken)) : undefined, webhookSecretEncrypted: body.webhookSecret ? encryptSecret(String(body.webhookSecret)) : undefined }; delete values.chatwootApiToken; delete values.webhookSecret; const row = await (db.repository('chatwootIntegrations') as any).create({ values }); return ctx.json({ data: safe(row) }); });
+  router.post('/chatwootBridge:integrationUpdate', async (ctx) => { const body: any = await ctx.req.json(); const db = app.container.resolve(databaseManagerToken).connection(); const values = { ...body.values }; if (values.chatwootApiToken) values.chatwootApiTokenEncrypted = encryptSecret(String(values.chatwootApiToken)); if (values.webhookSecret) values.webhookSecretEncrypted = encryptSecret(String(values.webhookSecret)); delete values.chatwootApiToken; delete values.webhookSecret; const row = await (db.repository('chatwootIntegrations') as any).updateOne({ filter: { id: body.id }, values }); return ctx.json({ data: safe(row) }); });
+  return router;
+});
+
+const plugin: AppServerPlugin = defineServerPlugin({ baseDir: path.resolve(import.meta.dirname, '..'), packageName: '@business-assistant/app-plugin-chatwoot-bridge', routes: [routes, repositories, integrationManagement], database: { migrations: './database/migrations' } });
 export default plugin;

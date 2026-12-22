@@ -51,7 +51,7 @@ Route inbound hiện vẫn bị application authentication boundary chặn trư�
 
 ## R3-B webhook boundary fix
 
-Source V3 `@nocobase/app-server/router/routes.d.ts` phân biệt `defineApiRoutes()` và `defineRootRoutes()`. API routes đi qua application authentication boundary; `authentication.required()` chỉ có `skip(context)` cho route-owned middleware và không cung cấp cờ public để vô hiệu hóa global API authentication. Webhook ingress đã được chuyển sang root route `POST /main/chatwootBridge:inbound`, còn integration/social event repository routes vẫn ở `/main/api/*` và bắt buộc login.
+Source V3 `@nocobase/app-server/router/routes.d.ts` phân biệt `defineApiRoutes()` và `defineRootRoutes()`. API routes đi qua application authentication boundary; `authentication.required()` chỉ có `skip(context)` cho route-owned middleware và không cung cấp cờ public để vô hiệu hóa global API authentication. Webhook ingress đã được chuyển sang root route `POST /main/chatwootBridge:inbound`. Khi Chatwoot chạy cùng Compose network, URL phải là `http://nocobase:13000/main/chatwootBridge:inbound` (không có `/api`); integration/social event repository routes vẫn ở `/main/api/*` và bắt buộc login.
 
 HMAC verification vẫn là cổng bắt buộc sau khi root route được match: integration phải enabled, account/inbox phải match, timestamp/signature phải hợp lệ; payload thiếu identity trả HTTP 401; outgoing/bot/private filtering chạy sau authentication. Không có secret hoặc không có integration không tạo `social_events`.
 
