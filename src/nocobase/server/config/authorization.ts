@@ -33,14 +33,14 @@ const organizationBusinessOperations = (): AuthorizationPlugin => ({
       'business',
     );
     for (const name of [
-      'organizations',
-      'brands',
-      'campuses',
-      'campus_schedules',
+      'main.organizations',
+      'main.brands',
+      'main.campuses',
+      'main.campus_schedules',
       'chatwootIntegrations',
       'socialEvents',
     ]) {
-      if (['organizations', 'brands', 'campuses', 'campus_schedules'].includes(name)) continue;
+      if (['main.organizations', 'main.brands', 'main.campuses', 'main.campus_schedules'].includes(name)) continue;
       collections.add({
         name,
         title: { key: name, ns: '@business-assistant/plugin-organization-foundation' },
