@@ -15,6 +15,7 @@ export async function run({ input }: { input: { eventId: string; content: string
   // export explicitly, with a source/dev fallback for local execution.
   const runtimeImport = (specifier: string) => import(specifier);
   const aiEmployee = await runtimeImport('/app/dist/node_modules/@nocobase/app-plugin-ai-employee/dist/server/index.js').catch(() => import('@nocobase/app-plugin-ai-employee/server'));
+  const aiEmployeeServer = await runtimeImport('/app/dist/node_modules/@nocobase/app-plugin-ai-employee/dist/server/index.js').catch(() => import('@nocobase/app-plugin-ai-employee/server'));
   const factory: any = options.services.resolve(aiEmployee.agentServiceFactoryToken);
   const conversations: any = options.services.resolve(aiEmployee.aiConversationsManagerToken);
   const database = await runtimeImport('/app/dist/node_modules/@nocobase/db/dist/src/index.js').catch(() => import('@nocobase/db'));
@@ -29,17 +30,59 @@ export async function run({ input }: { input: { eventId: string; content: string
   };
   try {
     let sessionId = input.sessionId;
-    if (!(await conversations.getConversation({ sessionId, userId: principal.id }))) {
-      const created = await conversations.create({ userId: principal.id, aiEmployee: { username: input.employee }, title: 'Chatwoot conversation' });
+    let conversation: any = await conversations.getConversation({ sessionId, userId: principal.id });
+    const defaultSkillSettings = {
+      skills: ['data-metadata', 'data-query'],
+      tools: ['search_native_knowledge', 'dataSourceCounting', 'dataSourceQuery', 'getCollectionNames', 'getCollectionMetadata'],
+      enabledSkills: ['data-metadata', 'data-query'],
+      enabledTools: ['search_native_knowledge', 'dataSourceCounting', 'dataSourceQuery', 'getCollectionNames', 'getCollectionMetadata'],
+    };
+    const storedSkillSettings = conversation?.options?.skillSettings ?? {};
+    const skillSettings = {
+      ...storedSkillSettings,
+      skills: [...new Set([...(storedSkillSettings.skills ?? []), ...defaultSkillSettings.skills])],
+      tools: [...new Set([...(storedSkillSettings.tools ?? []), ...defaultSkillSettings.tools])],
+      enabledSkills: [...new Set([...(storedSkillSettings.enabledSkills ?? []), ...defaultSkillSettings.enabledSkills])],
+      enabledTools: [...new Set([...(storedSkillSettings.enabledTools ?? []), ...defaultSkillSettings.enabledTools])],
+    };
+    if (!conversation) {
+      const created = await conversations.create({
+        userId: principal.id,
+        aiEmployee: { username: input.employee },
+        title: 'Chatwoot conversation',
+        options: {
+          skillSettings,
+        },
+      });
       sessionId = created.sessionId;
+      conversation = created;
       await persist({ sessionId });
+    } else {
+      await conversations.update({ userId: principal.id, sessionId, options: { skillSettings } });
     }
     const agent = await factory.createAIEmployee({
         username: input.employee,
+        from: 'main-agent',
         actor: { id: principal.id, roles: principal.roles ?? [], isRoot: Boolean(principal.isRoot), locale: principal.locale },
         state: { sessionId },
+        skillSettings,
         runtime: { logger: options.logger },
     });
+    // Development runtime is packaged with NODE_ENV=production. Keep this
+    // metadata-only diagnostic enabled for the explicitly instrumented R3-C
+    // deployment; it never records prompts, secrets, or tool arguments.
+    if (process.env.R3C_AI_TOOL_DIAGNOSTIC !== '0') {
+      const aiManager = options.services.resolve(aiEmployeeServer.aiManagerToken);
+      const registered = await aiManager.toolsManager.listTools({});
+      options.logger?.info?.({
+        event: 'r3c_ai_tool_boundary',
+        actorId: String(principal.id),
+        employee: input.employee,
+        sessionId,
+        registeredTools: registered.map((tool: any) => tool.definition?.name).filter(Boolean),
+        skillKeys: Object.keys(skillSettings ?? {}),
+      });
+    }
     const result = await agent.invoke({ userMessages: [{ role: 'user', content: { type: 'text', content: input.content } }] });
     const message: any = result?.message;
     const rawContent: any = message?.content ?? result?.content ?? message;
