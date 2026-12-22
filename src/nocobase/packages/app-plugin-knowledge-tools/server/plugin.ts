@@ -36,11 +36,11 @@ const searchTool = defineTools({
       }
     }));
     const hits = results.flat().slice(0, 5) as any[];
-    const verified = await (database.repository('kbDocs') as any).findMany({
-      filter: { verifiedAt: { $not: null }, archivedAt: null, id: { $in: hits.map((hit) => String(hit.docId ?? hit.id ?? '')) } },
-      fields: ['id'],
-    });
-    const verifiedIds = new Set((verified as any[]).map((doc) => String(doc.id)));
+    const hitIds = hits.map((hit) => String(hit.docId ?? hit.id ?? '')).filter(Boolean);
+    const candidateDocs = await (database.repository('kbDocs') as any).findMany({ filter: { id: { $in: hitIds } }, fields: ['id', 'verifiedAt', 'archivedAt'] });
+    const verifiedIds = new Set((candidateDocs as any[])
+      .filter((doc) => Boolean(doc.verifiedAt) && !doc.archivedAt)
+      .map((doc) => String(doc.id)));
     const documents = await Promise.all(hits.filter((hit) => verifiedIds.has(String(hit.docId ?? hit.id ?? ''))).map(async (hit) => {
       const docId = String(hit.docId ?? hit.id);
       try {
