@@ -110,6 +110,7 @@ export function KnowledgeSpacesPage() {
           </Button>
         ))}
         <Button className='ml-auto' variant='outline' onClick={() => setTopicManagerOpen(true)}>Manage topics</Button>
+        <Button variant='outline' onClick={() => { window.location.href = '/main/knowledge-space-bindings'; }}>Manage Space bindings</Button>
       </div>
       <div className='flex min-h-0 flex-1 flex-col gap-3'>
         <div className={propertiesOpen ? 'grid min-h-0 flex-1 gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]' : 'min-h-0 flex-1'}>
