@@ -7,6 +7,7 @@ import { databaseManagerToken } from '@nocobase/db';
 import { authorizationToken } from '@nocobase/app-plugin-authorization/server';
 import { authenticationToken } from '@nocobase/app-plugin-authentication';
 import { KnowledgeAccessProvider } from './knowledge-access.js';
+import { organizationResources } from '../../../../server/config/organization-resources.js';
 
 const crudActions = {
   findMany: { maxLimit: 100 },
@@ -43,6 +44,14 @@ const securedOrganizationRoutes = defineApiRoutes<AppPluginApplication>(async (a
   const authentication = app.container.resolve(authenticationToken);
   const authorization = app.container.resolve(authorizationToken);
   router.use('*', authentication.required(), authorization.middleware());
+  for (const [repository, resource] of organizationResources) {
+    const reference = (authorization as any).compositeResources.get(resource.name)?.reference?.() ?? resource.reference();
+    router.use('*', authorization.database.authorizeRepository({
+      repository,
+      resource: reference,
+      actions: { findMany: 'read', findOne: 'read', count: 'read', createOne: 'create', updateOne: 'update', deleteOne: 'delete' },
+    }));
+  }
   router.get('/organizationPermissions', async (context) => {
     const authzContext = (context as any).var?.authz;
     if (!authzContext?.identity) return context.json({ error: { message: 'Authorization context is unavailable.' } }, 403);
@@ -65,16 +74,7 @@ const securedOrganizationRoutes = defineApiRoutes<AppPluginApplication>(async (a
     const collection = repository === 'campusSchedules' ? 'campus_schedules' : repository;
     const operation = action === 'findMany' || action === 'findOne' || action === 'count' ? 'read' : action === 'createOne' ? 'create' : action === 'updateOne' ? 'update' : action === 'deleteOne' ? 'delete' : '';
     if (!operation) return context.json({ error: { message: 'Permission denied.' } }, 403);
-    let policy = await authorization.database.policyFor(collection, authzContext);
-    if (!policy[operation]) {
-      const sets = await (authorization as any).permissionSets.getEffective(authzContext.identity);
-      const allowed = sets.some((set: any) => set.grants?.some((grant: any) =>
-        grant.resource?.type === 'database.collection' &&
-        grant.resource?.id === collection &&
-        grant.actions?.some((entry: any) => entry.action === operation),
-      ));
-      if (allowed) policy = { ...policy, [operation]: true };
-    }
+    const policy = await authorization.database.policyFor(collection, authzContext);
     if (!policy[operation]) return context.json({ error: { message: 'Permission denied.' } }, 403);
     addRepositoryRequestConstraint(context, { repository, action: action as any, collection, policy });
     return next();

@@ -10,6 +10,7 @@ import {
   type AuthorizationConfig,
 } from '@nocobase/app-plugin-authorization/server';
 import type { AuthorizationPlugin } from '@nocobase/authorization/core';
+import { organizationResources } from './organization-resources.js';
 
 /**
  * Opt the organization foundation repositories into the native V3 database
@@ -44,6 +45,10 @@ const organizationBusinessOperations = (): AuthorizationPlugin => ({
         title: { key: name, ns: '@business-assistant/plugin-organization-foundation' },
         actions: ['read', 'create', 'update', 'delete'],
       });
+    }
+    for (const [, resource] of organizationResources) {
+      const reference = (authz as any).compositeResources.define(resource);
+      (authz as any).ui.place(reference, { section: 'business' });
     }
   },
 });
