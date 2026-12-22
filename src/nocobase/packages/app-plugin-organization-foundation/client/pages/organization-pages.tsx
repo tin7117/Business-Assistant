@@ -528,7 +528,9 @@ function usePage(kind: 'organizations' | 'brands' | 'campuses') {
     return (permissions.permissions ?? []).some((p) =>
       (p.resource as R)?.type === 'database.collection' &&
       (p.resource as R)?.id === kind &&
-      (p.actions as unknown[] | undefined)?.includes(action),
+      (p.actions as unknown[] | undefined)?.some((entry: any) =>
+        typeof entry === 'string' ? entry === action : entry?.action === action,
+      ),
     );
   };
   const load = () =>
