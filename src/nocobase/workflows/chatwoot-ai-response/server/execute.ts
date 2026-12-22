@@ -96,6 +96,10 @@ export async function run({ input }: { input: { eventId: string; content: string
     const event: any = await db.repository('socialEvents').findOne({ filter: { id: eventId } });
     const integration: any = event ? await db.repository('chatwootIntegrations').findOne({ filter: { id: event.integrationId } }) : null;
     if (!event || !integration?.enabled || !integration.chatwootApiTokenEncrypted) throw new Error('Chatwoot outbound is not configured for this integration');
+    if (process.env.R3C_OUTBOUND_DISABLED === '1') {
+      await persist({ aiResponse: content, status: 'completed', outboundStatus: 'disabled', processedAt: new Date() });
+      return { reply: content };
+    }
     const response = await fetch(`${String(integration.chatwootBaseUrl).replace(/\/$/, '')}/api/v1/accounts/${event.accountId}/conversations/${event.conversationId}/messages`, {
       method: 'POST',
       headers: { api_access_token: decryptSecret(integration.chatwootApiTokenEncrypted), 'content-type': 'application/json' },

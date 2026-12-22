@@ -142,3 +142,22 @@ R3_C_STRUCTURED_DATA_GROUNDING: BLOCKED
 ```
 
 Chưa có bằng chứng cho `COLLECTION_NOT_DISCOVERABLE` hoặc `RESOURCE_NOT_AUTHORIZED`, vì structured tools chưa được gọi.
+
+## R3-C prompt/tool-selection attempt
+
+Đã cập nhật source theo hướng tối thiểu:
+
+- `search_native_knowledge` không còn `autoCall: true`.
+- Mô tả tool nêu rõ chỉ dùng cho FAQ/article/policy/procedure, không dùng cho structured Organization Structure.
+- System prompt yêu cầu `getSkill(data-metadata)` → `getSkill(data-query)` → `dataSourceCounting`/`dataSourceQuery` cho câu hỏi số lượng, danh sách và thông tin hành chính.
+- CLI synthetic đặt `R3C_OUTBOUND_DISABLED=1`.
+
+Build tạo artifact mới:
+
+```text
+383d2c492d5fcedfdba037816d4fff7fc9c7e9b02695055518e2ba298c640efe
+```
+
+Artifact mới chưa được publish vào registry của app process hiện tại. NocoBase kiểm tra checksum và từ chối việc thay payload trong thư mục hash active; không sửa hash thủ công. Artifact active nguyên bản đã được khôi phục từ image để tránh làm hỏng runtime.
+
+Vì vậy chưa chạy lại execution với prompt mới và chưa thể đánh dấu R3-C PASS. Kết quả cuối cùng có bằng chứng vẫn là execution `404596331642880`: model không gọi `getSkill` và không gọi structured tools.

@@ -12,6 +12,7 @@ export default class R3cTrigger extends AppCommand {
   async run() {
     const { flags } = await this.parse(R3cTrigger);
     return this.withApp(async ({ app }) => {
+      process.env.R3C_OUTBOUND_DISABLED = '1';
       await app.start();
       const db: any = app.container.resolve(databaseManagerToken).connection();
       const principals = await db.repository('user').findMany({ filter: { username: flags.actor }, limit: 2 });
@@ -31,7 +32,7 @@ export default class R3cTrigger extends AppCommand {
           employee: integration.aiEmployeeUsername || 'ai_assistant_service',
           actorId: String(principal.id),
         },
-        { eventKey: 'r3c-synthetic-version-9-final-2' },
+        { eventKey: 'r3c-synthetic-version-9-final-3' },
       );
       // workflow.trigger() is asynchronous; keep the CLI application alive
       // long enough for the single synthetic instruction and its diagnostics.

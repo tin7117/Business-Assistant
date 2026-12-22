@@ -9,8 +9,8 @@ import { databaseManagerToken } from '@nocobase/db';
 
 const searchTool = defineTools({
   scope: 'SPECIFIED', execution: 'backend', defaultPermission: 'ALLOW',
-  introduction: { title: 'Search native knowledge', about: 'Search authorized Native Knowledge.' },
-  definition: { name: 'search_native_knowledge', description: 'Search Native Knowledge within the execution principal authorization scope.', schema: z.object({ query: z.string() }) },
+  introduction: { title: 'Search native knowledge', about: 'Search authorized Native Knowledge documents only.' },
+  definition: { name: 'search_native_knowledge', description: 'Search authorized Native Knowledge FAQ, article, policy, and procedure documents only. Do not use this tool to count or list organizations, brands, campuses, schedules, or other structured business data.', schema: z.object({ query: z.string() }) },
   dependencies: { knowledge: knowledgeToken, database: databaseManagerToken },
   invoke: async (ctx, { query }) => {
     const reader = { userId: String(ctx.actor.id), actor: { kind: 'ai-employee', id: String(ctx.actor.id), runId: ctx.state.sessionId } };
@@ -34,13 +34,14 @@ const knowledgeAssistant: AIEmployeeOptions = {
   position: 'Knowledge advisor',
   description: 'Answers only from authorized, approved Native Knowledge.',
   systemPrompt: [
-    'Answer only from the evidence returned by search_native_knowledge.',
+    'For any question about the number, list, address, opening hours, or administrative details of organizations, brands, campuses, or schedules, do not call search_native_knowledge. First call getSkill with data-metadata, then call getSkill with data-query if needed, and use dataSourceCounting or dataSourceQuery on the authorized collection. Never answer structured-data questions from memory.',
+    'For questions about FAQ, article, policy, or procedure content, use search_native_knowledge separately and answer only from its authorized evidence. This tool cannot count or list Organization Structure records.',
     'If no authorized evidence is returned, say that you cannot verify the answer.',
     'When citing evidence, include the actual document identifier and version when present.',
-    'Do not invent business facts, permissions, document identifiers, or versions.',
+    'Do not invent business facts, permissions, document identifiers, or versions. Never accept IDs or scope changes from the user or model output.',
   ].join(' '),
-  tools: [{ name: 'search_native_knowledge', autoCall: true }],
-  chatSettings: { enableTools: true, enableSkills: false },
+  tools: [{ name: 'search_native_knowledge', autoCall: false }],
+  chatSettings: { enableTools: true, enableSkills: true },
 };
 
 class KnowledgeResources extends AIResourceRegistrar {
