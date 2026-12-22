@@ -33,9 +33,9 @@ export async function run({ input }: { input: { eventId: string; content: string
     let conversation: any = await conversations.getConversation({ sessionId, userId: principal.id });
     const defaultSkillSettings = {
       skills: ['data-metadata', 'data-query'],
-      tools: ['search_native_knowledge', 'dataSourceCounting', 'dataSourceQuery', 'getCollectionNames', 'getCollectionMetadata'],
+      tools: ['search_native_knowledge', 'getDataSources', 'dataSourceCounting', 'dataSourceQuery', 'getCollectionNames', 'getCollectionMetadata'],
       enabledSkills: ['data-metadata', 'data-query'],
-      enabledTools: ['search_native_knowledge', 'dataSourceCounting', 'dataSourceQuery', 'getCollectionNames', 'getCollectionMetadata'],
+      enabledTools: ['search_native_knowledge', 'getDataSources', 'dataSourceCounting', 'dataSourceQuery', 'getCollectionNames', 'getCollectionMetadata'],
     };
     const storedSkillSettings = conversation?.options?.skillSettings ?? {};
     const skillSettings = {
