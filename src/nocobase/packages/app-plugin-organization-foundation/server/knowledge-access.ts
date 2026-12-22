@@ -14,6 +14,15 @@ export class KnowledgeAccessProvider extends ServiceProvider<any> {
 
   register() {
     const db = this.app.container.resolve(databaseManagerToken).connection();
+    const authorization: any = this.app.container.resolve(authorizationToken);
+    for (const [name, title] of [
+      ['organizations', 'Organizations'],
+      ['brands', 'Brands'],
+      ['campuses', 'Campuses'],
+      ['campus_schedules', 'Campus Schedules'],
+    ] as const) {
+      authorization.database.collections.add({ name, title });
+    }
     this.app.container.instance(knowledgeAccessToken, {
       space: (space: any) => (allowedScopes.has(space.scope) && (space.scope === 'default' || space.scopeId) ? space : null),
       inherits: (space: any) => parents.get(`${space.scope}:${space.scopeId}`) ?? [],
@@ -46,18 +55,6 @@ export class KnowledgeAccessProvider extends ServiceProvider<any> {
 
   async boot() {
     const db = this.app.container.resolve(databaseManagerToken).connection();
-    const authorization: any = this.app.container.resolve(authorizationToken);
-    // NocoBase V3 database authorization is opt-in per collection. Repository
-    // routes and stored Permission Set grants alone do not make a collection
-    // an authorization resource.
-    for (const [name, title] of [
-      ['organizations', 'Organizations'],
-      ['brands', 'Brands'],
-      ['campuses', 'Campuses'],
-      ['campus_schedules', 'Campus Schedules'],
-    ] as const) {
-      authorization.database.collections.add({ name, title });
-    }
     const knowledge = this.app.container.resolve(knowledgeToken);
     knowledge.registerSubjectProvider({
       type: 'user',
