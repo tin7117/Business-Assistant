@@ -9,21 +9,46 @@ import { databaseManagerToken } from '@nocobase/db';
 
 const searchTool = defineTools({
   scope: 'SPECIFIED', execution: 'backend', defaultPermission: 'ALLOW',
-  introduction: { title: 'Search native knowledge', about: 'Search authorized Native Knowledge documents only.' },
-  definition: { name: 'search_native_knowledge', description: 'Search authorized Native Knowledge FAQ, article, policy, and procedure documents only. Do not use this tool to count or list organizations, brands, campuses, schedules, or other structured business data.', schema: z.object({ query: z.string() }) },
+  introduction: { title: 'Search native knowledge', about: 'Search authorized, verified Native Knowledge documents only.' },
+  definition: { name: 'search_native_knowledge', description: 'Search only authorized and verified Native Knowledge FAQ, article, policy, and procedure documents. Archived or unverified documents are excluded. Do not use this tool to count or list organizations, brands, campuses, schedules, or other structured business data.', schema: z.object({ query: z.string() }) },
   dependencies: { knowledge: knowledgeToken, database: databaseManagerToken },
   invoke: async (ctx, { query }) => {
     const reader = { userId: String(ctx.actor.id), actor: { kind: 'ai-employee', id: String(ctx.actor.id), runId: ctx.state.sessionId } };
-    const spaces = await ctx.deps.database.connection().repository('kbSpaces').findMany();
-    const results = await Promise.all(spaces.map(async (space: any) => {
+    const database = ctx.deps.database.connection();
+    const spaces = await database.repository('kbSpaces').findMany();
+    const entityCollections: Record<string, string> = { organization: 'organizations', brand: 'brands', campus: 'campuses' };
+    const eligibleSpaces = [] as any[];
+    for (const space of spaces as any[]) {
+      if (space.scope === 'default') continue;
+      const collection = entityCollections[String(space.scope)];
+      if (!collection || !space.scopeId) continue;
+      const entity = await (database.repository(collection) as any).findOne({ filter: { id: String(space.scopeId) }, fields: ['id', 'status'] });
+      if (!entity || String(entity.status ?? '').toLowerCase() !== 'active') continue;
+      eligibleSpaces.push(space);
+    }
+    const results = await Promise.all(eligibleSpaces.map(async (space: any) => {
       try {
         return await ctx.deps.knowledge.docs.search(reader, { scope: space.scope, scopeId: String(space.scopeId ?? '') }, query, { limit: 5 });
       } catch {
         return [];
       }
     }));
-    const hits = results.flat().slice(0, 5);
-    return { status: 'success', content: hits };
+    const hits = results.flat().slice(0, 5) as any[];
+    const verified = await (database.repository('kbDocs') as any).findMany({
+      filter: { verifiedAt: { $not: null }, archivedAt: null, id: { $in: hits.map((hit) => String(hit.docId ?? hit.id ?? '')) } },
+      fields: ['id'],
+    });
+    const verifiedIds = new Set((verified as any[]).map((doc) => String(doc.id)));
+    const documents = await Promise.all(hits.filter((hit) => verifiedIds.has(String(hit.docId ?? hit.id ?? ''))).map(async (hit) => {
+      const docId = String(hit.docId ?? hit.id);
+      try {
+        const document = await ctx.deps.knowledge.docs.get(reader, docId);
+        return { ...hit, docId: String(document.id), title: document.title, version: document.version, content: document.content, scope: document.scope, scopeId: document.scopeId };
+      } catch {
+        return null;
+      }
+    }));
+    return { status: 'success', content: documents.filter(Boolean) };
   },
 });
 
