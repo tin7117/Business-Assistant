@@ -39,6 +39,7 @@ export async function run(
   },
   options: any,
 ): Promise<{ reply: string }> {
+  const runtimeImport = (specifier: string) => import(specifier);
   const unwrap = (value: any) => {
     let current = value;
     for (let depth = 0; depth < 4 && current && typeof current === 'object'; depth += 1) {
@@ -67,7 +68,6 @@ export async function run(
   // Workflow source handlers execute from application storage, outside the
   // package's node_modules resolution tree. Resolve the installed runtime
   // export explicitly, with a source/dev fallback for local execution.
-  const runtimeImport = (specifier: string) => import(specifier);
   const aiEmployee = await runtimeImport(
     '/app/dist/node_modules/@nocobase/app-plugin-ai-employee/dist/server/index.js',
   ).catch(() => import('@nocobase/app-plugin-ai-employee/server'));
@@ -148,8 +148,8 @@ export async function run(
     // select_active_campus write path before the agent turn. General queries
     // and ambiguous mentions remain non-mutating.
     const knowledgeTools: any = await runtimeImport(
-      '/app/dist/node_modules/@business-assistant/app-plugin-knowledge-tools/dist/server/plugin.js',
-    ).catch(() => null);
+      '/app/dist/node_modules/@business-assistant/app-plugin-knowledge-tools/dist/server/index.js',
+    ).catch(() => import('@business-assistant/app-plugin-knowledge-tools/server'));
     if (knowledgeTools?.autoSelectExplicitCampus) {
       await knowledgeTools.autoSelectExplicitCampus({
         actor: { ...principal, id: principalId, roles: principalRoles, type: 'user' },

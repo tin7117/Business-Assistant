@@ -18,6 +18,45 @@ function registeredToken(container: any, token: any) {
   return [...bindings.keys()].find((key: any) => key?.name === token.name) ?? token;
 }
 
+function scalarId(value: any): string | number | null {
+  if (typeof value === 'number' && Number.isFinite(value)) return value;
+  if (typeof value === 'string' && value.trim()) return value.trim();
+  return null;
+}
+
+/** NocoBase 3's filter shorthand (`{ field: value }`) accepts only a scalar
+ * per field; it has no Mongo-style `{ $in: [...] }` form. Membership against
+ * several ids must be expressed as the builder callback's `or` of `eq`s. */
+async function resolveInScopeCampuses(
+  db: any,
+  integration: any,
+): Promise<{ brandFound: boolean; campuses: any[] }> {
+  const brandFilter = (filter: any) => {
+    const conditions = [
+      filter.number('organizationId').eq(Number(integration.organizationId)),
+      filter.string('status').eq('active'),
+    ];
+    if (integration.brandId) conditions.push(filter.number('id').eq(Number(integration.brandId)));
+    return filter.and(conditions);
+  };
+  const brands: any[] = await db.repository('brands').findMany({ filter: brandFilter, fields: ['id'], limit: 200 });
+  const brandIds = brands.map((brand: any) => Number(brand.id)).filter(Number.isFinite);
+  if (!brandIds.length) return { brandFound: false, campuses: [] };
+  const allowed = Array.isArray(integration.allowedCampusIds)
+    ? integration.allowedCampusIds.map(Number).filter(Number.isFinite)
+    : [];
+  const campusFilter = (filter: any) => {
+    const conditions = [
+      filter.or(brandIds.map((id: number) => filter.number('brandId').eq(id))),
+      filter.string('status').eq('active'),
+    ];
+    if (allowed.length) conditions.push(filter.or(allowed.map((id: number) => filter.number('id').eq(id))));
+    return filter.and(conditions);
+  };
+  const campuses: any[] = await db.repository('campuses').findMany({ filter: campusFilter, fields: ['id', 'name', 'code'], limit: 200 });
+  return { brandFound: true, campuses };
+}
+
 export async function searchNativeKnowledge(
   ctx: any,
   { query }: { query: string },
@@ -46,9 +85,8 @@ export async function searchNativeKnowledge(
       content: [],
       reason: 'No trusted Campus context was supplied by the server.',
     };
-  const campusId = /^\d+$/.test(String(trustedCampusId))
-    ? Number(trustedCampusId)
-    : String(trustedCampusId);
+  const campusId = scalarId(trustedCampusId);
+  if (campusId === null) return { status: 'CAMPUS_SELECTION_REQUIRED', content: [], reason: 'Invalid trusted Campus identifier.' };
   const campus = await database
     .repository('campuses')
     .findOne({ filter: { id: campusId }, fields: ['id', 'brandId', 'status'] });
@@ -63,7 +101,7 @@ export async function searchNativeKnowledge(
       reason: 'Trusted Campus is missing or inactive.',
     };
   const brand = await database.repository('brands').findOne({
-    filter: { id: campus.brandId },
+    filter: { id: scalarId(campus.brandId) },
     fields: ['id', 'organizationId', 'status'],
   });
   if (
@@ -77,7 +115,7 @@ export async function searchNativeKnowledge(
       reason: 'Trusted Campus parent Brand is missing or inactive.',
     };
   const organization = await database.repository('organizations').findOne({
-    filter: { id: brand.organizationId },
+    filter: { id: scalarId(brand.organizationId) },
     fields: ['id', 'status'],
   });
   if (
@@ -159,23 +197,24 @@ export async function selectActiveCampus(ctx: any, { intentType, queryText }: { 
   if (!ref?.integrationId || !ref?.chatwootConversationId) return { status: 'CONTEXT_UNAVAILABLE', candidates: [] };
   const integration: any = await db.repository('chatwootIntegrations').findOne({ filter: { id: Number(ref.integrationId), enabled: true } });
   if (!integration?.organizationId) return { status: 'CAMPUS_SCOPE_UNCONFIGURED', candidates: [] };
-  const allowed = Array.isArray(integration.allowedCampusIds) ? integration.allowedCampusIds.map(Number) : [];
   // `campuses` is scoped to a Brand in the V3 model; it does not expose an
   // `organizationId` field. Resolve the organization through the selected
   // Brand instead of sending an invalid repository filter to campuses.
-  const brandFilter: any = { organizationId: Number(integration.organizationId), status: 'active' };
-  if (integration.brandId) brandFilter.id = Number(integration.brandId);
-  const brands: any[] = await db.repository('brands').findMany({ filter: brandFilter, fields: ['id', 'organizationId'], limit: 200 });
-  const brandIds = brands.map((brand) => Number(brand.id)).filter(Number.isFinite);
-  if (!brandIds.length) return { status: 'CAMPUS_SCOPE_UNCONFIGURED', candidates: [] };
-  const filter: any = { brandId: brandIds.length === 1 ? brandIds[0] : { $in: brandIds }, status: 'active' };
-  if (allowed.length) filter.id = { $in: allowed };
-  const campuses: any[] = await db.repository('campuses').findMany({ filter, fields: ['id', 'name', 'code', 'status'], limit: 200 });
+  const { brandFound, campuses } = await resolveInScopeCampuses(db, integration);
+  if (!brandFound) return { status: 'CAMPUS_SCOPE_UNCONFIGURED', candidates: [] };
   const q = String(queryText ?? '').trim().toLowerCase();
   const candidates = campuses.filter((c) => !q || [c.name, c.code].some((v) => String(v ?? '').toLowerCase().includes(q)));
   if (intentType !== 'select') return { status: 'SUGGESTIONS', candidates: candidates.map((c) => ({ id: c.id, name: c.name, code: c.code })) };
   if (candidates.length !== 1) return { status: candidates.length ? 'AMBIGUOUS' : 'NOT_FOUND', candidates: candidates.map((c) => ({ id: c.id, name: c.name, code: c.code })) };
-  await db.repository('chatwootConversationContexts').updateOne({ filter: { id: (await db.repository('chatwootConversationContexts').findOne({ filter: { integrationId: Number(ref.integrationId), chatwootConversationId: Number(ref.chatwootConversationId) } })).id }, values: { activeCampusId: candidates[0].id } });
+  const conversationContext = await db.repository('chatwootConversationContexts').findOne({
+    filter: { integrationId: Number(ref.integrationId), chatwootConversationId: Number(ref.chatwootConversationId) },
+    fields: ['id'],
+  });
+  const contextId = scalarId(conversationContext?.id);
+  if (contextId === null) return { status: 'CONTEXT_UNAVAILABLE', candidates: [] };
+  const selectedCampusId = scalarId(candidates[0].id);
+  if (selectedCampusId === null) return { status: 'NOT_FOUND', candidates: [] };
+  await db.repository('chatwootConversationContexts').updateOne({ filter: { id: contextId }, values: { activeCampusId: selectedCampusId } });
   return { status: 'SELECTED', campus: { id: candidates[0].id, name: candidates[0].name, code: candidates[0].code } };
 }
 
@@ -190,15 +229,8 @@ export async function autoSelectExplicitCampus(ctx: any, message: string) {
   if (!ref?.integrationId || !ref?.chatwootConversationId) return { status: 'CONTEXT_UNAVAILABLE' };
   const integration: any = await db.repository('chatwootIntegrations').findOne({ filter: { id: Number(ref.integrationId), enabled: true } });
   if (!integration?.organizationId) return { status: 'CAMPUS_SCOPE_UNCONFIGURED' };
-  const brandFilter: any = { organizationId: Number(integration.organizationId), status: 'active' };
-  if (integration.brandId) brandFilter.id = Number(integration.brandId);
-  const brands: any[] = await db.repository('brands').findMany({ filter: brandFilter, fields: ['id'], limit: 200 });
-  const brandIds = brands.map((brand) => Number(brand.id)).filter(Number.isFinite);
-  if (!brandIds.length) return { status: 'NO_MATCH' };
-  const campusFilter: any = { brandId: brandIds.length === 1 ? brandIds[0] : { $in: brandIds }, status: 'active' };
-  const allowed = Array.isArray(integration.allowedCampusIds) ? integration.allowedCampusIds.map(Number) : [];
-  if (allowed.length) campusFilter.id = { $in: allowed };
-  const campuses: any[] = await db.repository('campuses').findMany({ filter: campusFilter, fields: ['id', 'name', 'code'], limit: 200 });
+  const { brandFound, campuses } = await resolveInScopeCampuses(db, integration);
+  if (!brandFound) return { status: 'NO_MATCH' };
   const matches = campuses.filter((campus) => [campus.name, campus.code].some((value) => {
     const candidate = String(value ?? '').trim().toLowerCase();
     return candidate.length > 0 && (text.includes(candidate) || new RegExp(`(^|[^a-z0-9])${candidate.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z0-9])`, 'i').test(text));
@@ -255,7 +287,11 @@ class KnowledgeToolsProvider extends ServiceProvider {
     // source-mounted dev runtime pnpm can expose a second peer copy; importing
     // the token through the package's resolved app path avoids token identity
     // mismatches while production remains unchanged.
-    const aiEmployee = await import('/workspace/node_modules/@nocobase/app-plugin-ai-employee/dist/server/index.js')
+    // A non-literal specifier keeps this out of Vite's static import analysis
+    // (used by the vitest runner), which otherwise fails the build trying to
+    // resolve this dev-runtime-only absolute path ahead of time.
+    const workspaceAiEmployeePath = '/workspace/node_modules/@nocobase/app-plugin-ai-employee/dist/server/index.js';
+    const aiEmployee = await import(workspaceAiEmployeePath)
       .catch(() => import('@nocobase/app-plugin-ai-employee/server'));
     await new KnowledgeResources({ source: 'application' }).registerAIResources(
       app.container.resolve(aiEmployee.aiManagerToken),
