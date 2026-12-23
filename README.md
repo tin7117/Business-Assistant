@@ -34,3 +34,7 @@ No unverified automatic bookings, no blanket claim of native vector RAG, no migr
 
 ## Provenance
 The separate historical project [Business-System](https://github.com/tin7117/Business-System) supplies **reference behavior and lessons**, not V3 source ownership or a migration mandate. Its Renew line was frozen at the R3b boundary. Any transfer requires deliberate re-design and verification.
+
+## Start dev
+SERVICES=$(docker compose -f compose.yaml -f compose.dev.yaml config --services | grep -v '^nocobase$')
+docker compose -f compose.yaml -f compose.dev.yaml up -d $SERVICES

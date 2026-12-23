@@ -33,10 +33,37 @@ export async function run(
       sessionId: string;
       employee: string;
       actorId: string;
+      integrationId: string;
+      chatwootConversationId: string;
     };
   },
   options: any,
 ): Promise<{ reply: string }> {
+  const unwrap = (value: any) => {
+    let current = value;
+    for (let depth = 0; depth < 4 && current && typeof current === 'object'; depth += 1) {
+      current = current.id ?? current.value ?? current.key ?? current;
+    }
+    return current;
+  };
+  console.log('Chatwoot AI response workflow invoked with input:', input);
+  const eventIdInput = unwrap(input.eventId);
+  const contentInput = unwrap(input.content);
+  const sessionInput = unwrap(input.sessionId);
+  const employeeInput = unwrap(input.employee);
+  const integrationInput = unwrap(input.integrationId);
+  const conversationInput = unwrap(input.chatwootConversationId);
+  const requiredString = (name: string, value: any) => {
+    if (typeof value !== 'string' && typeof value !== 'number')
+      throw new Error(`Workflow input ${name} must be a non-empty scalar string`);
+    const normalized = String(value).trim();
+    if (!normalized) throw new Error(`Workflow input ${name} must not be empty`);
+    return normalized;
+  };
+  const actorInput = requiredString('actorId', unwrap(input.actorId));
+  const integrationId = requiredString('integrationId', integrationInput);
+  const sessionValue = requiredString('sessionId', sessionInput);
+  const conversationId = requiredString('chatwootConversationId', conversationInput);
   // Workflow source handlers execute from application storage, outside the
   // package's node_modules resolution tree. Resolve the installed runtime
   // export explicitly, with a source/dev fallback for local execution.
@@ -59,13 +86,19 @@ export async function run(
   const db: any = options.services
     .resolve(database.databaseManagerToken)
     .connection();
+  const repoFindOne = async (label: string, repository: any, filter: any, fields?: string[]) => {
+    try {
+      return await repository.findOne({ filter, ...(fields ? { fields } : {}) });
+    } catch (error) {
+      throw new Error(`${label} repository lookup failed: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  };
   // AI Employee's native HTTP path passes the complete authenticated user as
   // `currentUser`. Do not replace it with a reduced `{ id, roles, isRoot }`
   // object: authorization resolves the user's native permission-set subject
   // from the user identity, while data tools also depend on the user shape.
-  const principal: any = await db.repository('user').findOne({
-    filter: { id: input.actorId },
-    fields: [
+  const actorId = actorInput;
+  const principal: any = await repoFindOne('principal', db.repository('user'), { id: String(actorId) }, [
       'id',
       'username',
       'name',
@@ -74,10 +107,13 @@ export async function run(
       'description',
       'locale',
       'isRoot',
-    ],
-  });
+    ]);
   if (!principal) throw new Error('Execution principal was not found');
-  const eventId = Number(input.eventId);
+  const principalId = String(unwrap(principal.id));
+  const principalRoles = Array.isArray(principal.roles)
+    ? principal.roles.filter((role: unknown): role is string => typeof role === 'string')
+    : ['member'];
+  const eventId = Number(eventIdInput);
   const persist = async (values: Record<string, unknown>) => {
     if (Number.isSafeInteger(eventId) && eventId > 0) {
       await db
@@ -86,11 +122,13 @@ export async function run(
     }
   };
   try {
-    let sessionId = input.sessionId;
-    let conversation: any = await conversations.getConversation({
-      sessionId,
-      userId: principal.id,
-    });
+    let sessionId = sessionValue;
+    let conversation: any;
+    try {
+      conversation = await conversations.getConversation({ sessionId, userId: principalId });
+    } catch (error) {
+      throw new Error(`conversation lookup failed: ${error instanceof Error ? error.message : String(error)}`);
+    }
     // Employee configuration is the capability boundary. A conversation may
     // carry a narrower native skillSettings allowlist, but the workflow must
     // never manufacture or union tools/skills here: the native AgentService
@@ -98,19 +136,32 @@ export async function run(
     const skillSettings = conversation?.options?.skillSettings;
     if (!conversation) {
       const created = await conversations.create({
-        userId: principal.id,
-        aiEmployee: { username: input.employee },
+        userId: principalId,
+        aiEmployee: { username: String(employeeInput ?? '') },
         title: 'Chatwoot conversation',
       });
       sessionId = created.sessionId;
       conversation = created;
       await persist({ sessionId });
     }
+    // Resolve an explicit unique Campus mention through the same controlled
+    // select_active_campus write path before the agent turn. General queries
+    // and ambiguous mentions remain non-mutating.
+    const knowledgeTools: any = await runtimeImport(
+      '/app/dist/node_modules/@business-assistant/app-plugin-knowledge-tools/dist/server/plugin.js',
+    ).catch(() => null);
+    if (knowledgeTools?.autoSelectExplicitCampus) {
+      await knowledgeTools.autoSelectExplicitCampus({
+        actor: { ...principal, id: principalId, roles: principalRoles, type: 'user' },
+        state: { sessionId, chatwootContext: { integrationId, chatwootConversationId: conversationId } },
+        deps: { database: { connection: () => db } },
+      }, String(contentInput ?? ''));
+    }
     const agent = await factory.createAIEmployee({
-      username: input.employee,
+      username: String(employeeInput ?? ''),
       from: 'main-agent',
-      actor: { ...principal, type: 'user' },
-      state: { sessionId },
+      actor: { ...principal, id: principalId, roles: principalRoles, type: 'user' },
+      state: { sessionId, chatwootContext: { integrationId, chatwootConversationId: conversationId } },
       skillSettings,
       runtime: { logger: options.logger },
     });
@@ -124,8 +175,8 @@ export async function run(
       const registered = await aiManager.toolsManager.listTools({});
       options.logger?.info?.({
         event: 'r3c_ai_tool_boundary',
-        actorId: String(principal.id),
-        employee: input.employee,
+        actorId: principalId,
+        employee: String(employeeInput ?? ''),
         sessionId,
         registeredTools: registered
           .map((tool: any) => tool.definition?.name)
@@ -135,7 +186,7 @@ export async function run(
     }
     const result = await agent.invoke({
       userMessages: [
-        { role: 'user', content: { type: 'text', content: input.content } },
+        { role: 'user', content: { type: 'text', content: String(contentInput ?? '') } },
       ],
     });
     const message: any = result?.message;
@@ -154,13 +205,9 @@ export async function run(
                 )
                 .join('')
             : JSON.stringify(rawContent ?? '');
-    const event: any = await db
-      .repository('socialEvents')
-      .findOne({ filter: { id: eventId } });
+    const event: any = await repoFindOne('social event', db.repository('socialEvents'), { id: eventId });
     const integration: any = event
-      ? await db
-          .repository('chatwootIntegrations')
-          .findOne({ filter: { id: event.integrationId } })
+      ? await repoFindOne('integration', db.repository('chatwootIntegrations'), { id: event.integrationId })
       : null;
     if (
       !event ||

@@ -1,11 +1,12 @@
-name: business-assistant-dev
-
 # Development override: only NocoBase is source-mounted for hot reload.
 # Combine with compose.yaml so its independent PostgreSQL dependency remains available.
 services:
-  nocobase:
+  nocobase-dev:
     image: business-assistant:nocobase3-dev
     working_dir: /workspace
+    depends_on:
+      nocobase-db:
+        condition: service_healthy
     build:
       context: .
       dockerfile: Dockerfile.dev
@@ -28,8 +29,11 @@ services:
       DB_PASSWORD: ${NOCOBASE_DB_PASSWORD:?Set NocoBase database password}
       SECRETS_KEYS: 1:${NOCOBASE_ENCRYPTION_KEY:?Set NocoBase encryption key}
       PNPM_STORE_DIR: /pnpm-store
+      CI: "true"
       CHOKIDAR_USEPOLLING: ${CHOKIDAR_USEPOLLING:-true}
       TZ: Asia/Ho_Chi_Minh
+    ports:
+      - "127.0.0.1:${NOCOBASE_PORT:-13000}:13000"
     volumes:
       - ./src/nocobase:/workspace
       - nocobase_v3_dev_node_modules:/workspace/node_modules

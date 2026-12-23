@@ -1,4 +1,6 @@
 import { Flags } from '@oclif/core';
+import { readdir } from 'node:fs/promises';
+import path from 'node:path';
 import { AppCommand } from '@nocobase/app-cli';
 import { databaseManagerToken } from '@nocobase/db';
 import { workflowServiceToken } from '@nocobase/app-plugin-workflow/server';
@@ -26,6 +28,13 @@ export default class R3cTrigger extends AppCommand {
       if (!integration.aiEmployeeUsername) throw new Error('Integration has no AI Employee configured');
       if (!integration.workflowKey) throw new Error('Integration has no workflow configured');
       const workflow = app.container.resolve(workflowServiceToken) as any;
+      await workflow.synchronizeDeploymentArtifacts();
+      const workflowRepositoryPath = '/app/dist/node_modules/@nocobase/app-plugin-workflow/dist/server/repositories/workflow-repository.js';
+      const workflowRepoModule: any = await import(workflowRepositoryPath);
+      const workflowRepository = new workflowRepoModule.WorkflowRepository(db, workflow);
+      const artifactRoot = path.resolve(process.cwd(), 'dist/workflows', integration.workflowKey);
+      const artifactHashes = (await readdir(artifactRoot)).filter((name) => /^[a-f0-9]{64}$/.test(name));
+      if (artifactHashes.length) await workflowRepository.enable(artifactHashes.sort().at(-1));
       const sessionId = '9b8d6e24-6f8a-4b8d-9c4e-2a7d1f5e9031';
       if (!integration.workflowKey) throw new Error('Integration has no workflow configured');
       const receipt = await workflow.trigger(
@@ -36,6 +45,8 @@ export default class R3cTrigger extends AppCommand {
           sessionId,
           employee: integration.aiEmployeeUsername,
           actorId: String(principal.id),
+          integrationId: String(integration.id),
+          chatwootConversationId: '21',
         },
         { eventKey: 'r3c-synthetic-version-9-final-3' },
       );

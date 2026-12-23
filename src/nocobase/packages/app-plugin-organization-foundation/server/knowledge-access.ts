@@ -8,6 +8,12 @@ const allowedScopes = new Set(['default', 'organization', 'brand', 'campus']);
 const names = new Map<string, string>();
 const parents = new Map<string, readonly { scope: string; scopeId: string }[]>();
 
+function registeredToken(container: any, token: any) {
+  const bindings = container?.bindings;
+  if (!(bindings instanceof Map)) return token;
+  return [...bindings.keys()].find((key: any) => key?.name === token.name) ?? token;
+}
+
 export class KnowledgeAccessProvider extends ServiceProvider<any> {
   readonly name = '@business-assistant/organization-knowledge-access';
 
@@ -24,7 +30,7 @@ export class KnowledgeAccessProvider extends ServiceProvider<any> {
       // names are not exposed as UI permission resources by this plugin.
       authorization.database.collections.add({ name, title });
     }
-    this.app.container.instance(knowledgeAccessToken, {
+    this.app.container.instance(registeredToken(this.app.container, knowledgeAccessToken), {
       space: (space: any) => (allowedScopes.has(space.scope) && (space.scope === 'default' || space.scopeId) ? space : null),
       inherits: (space: any) => parents.get(`${space.scope}:${space.scopeId}`) ?? [],
       forReader: (reader: any) => ({
@@ -75,7 +81,7 @@ export class KnowledgeAccessProvider extends ServiceProvider<any> {
         await permissionSets.updateOne({ filter: { id: (aiService as any).id }, values: { grants } });
       }
     }
-    const knowledge = this.app.container.resolve(knowledgeToken);
+    const knowledge = this.app.container.resolve(registeredToken(this.app.container, knowledgeToken));
     knowledge.registerSubjectProvider({
       type: 'user',
       title: 'Users',

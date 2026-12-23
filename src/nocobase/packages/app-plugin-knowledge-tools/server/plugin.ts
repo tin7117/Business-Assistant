@@ -2,7 +2,6 @@ import path from 'node:path';
 import { defineTools } from '@nocobase/ai-employee';
 import {
   AIResourceRegistrar,
-  aiManagerToken,
 } from '@nocobase/app-plugin-ai-employee/server';
 import { knowledgeToken } from '@nocobase/app-plugin-knowledge/server/tokens';
 import {
@@ -12,6 +11,12 @@ import {
 import { ServiceProvider } from '@nocobase/service-provider';
 import { z } from 'zod';
 import { databaseManagerToken } from '@nocobase/db';
+
+function registeredToken(container: any, token: any) {
+  const bindings = container?.bindings;
+  if (!(bindings instanceof Map)) return token;
+  return [...bindings.keys()].find((key: any) => key?.name === token.name) ?? token;
+}
 
 export async function searchNativeKnowledge(
   ctx: any,
@@ -26,7 +31,11 @@ export async function searchNativeKnowledge(
     },
   };
   const database = ctx.deps.database.connection();
-  const trustedCampusId = ctx.state?.trustedContext?.campusId;
+  const ref = ctx.state?.chatwootContext;
+  const context = ref?.integrationId && ref?.chatwootConversationId
+    ? await database.repository('chatwootConversationContexts').findOne({ filter: { integrationId: Number(ref.integrationId), chatwootConversationId: Number(ref.chatwootConversationId) } })
+    : null;
+  const trustedCampusId = context?.activeCampusId;
   if (
     trustedCampusId === undefined ||
     trustedCampusId === null ||
@@ -144,6 +153,60 @@ export async function searchNativeKnowledge(
   return { status: 'success', content: documents.filter(Boolean) };
 }
 
+export async function selectActiveCampus(ctx: any, { intentType, queryText }: { intentType: 'select' | 'inquire_area'; queryText: string }) {
+  const ref = ctx.state?.chatwootContext;
+  const db = ctx.deps.database.connection();
+  if (!ref?.integrationId || !ref?.chatwootConversationId) return { status: 'CONTEXT_UNAVAILABLE', candidates: [] };
+  const integration: any = await db.repository('chatwootIntegrations').findOne({ filter: { id: Number(ref.integrationId), enabled: true } });
+  if (!integration?.organizationId) return { status: 'CAMPUS_SCOPE_UNCONFIGURED', candidates: [] };
+  const allowed = Array.isArray(integration.allowedCampusIds) ? integration.allowedCampusIds.map(Number) : [];
+  // `campuses` is scoped to a Brand in the V3 model; it does not expose an
+  // `organizationId` field. Resolve the organization through the selected
+  // Brand instead of sending an invalid repository filter to campuses.
+  const brandFilter: any = { organizationId: Number(integration.organizationId), status: 'active' };
+  if (integration.brandId) brandFilter.id = Number(integration.brandId);
+  const brands: any[] = await db.repository('brands').findMany({ filter: brandFilter, fields: ['id', 'organizationId'], limit: 200 });
+  const brandIds = brands.map((brand) => Number(brand.id)).filter(Number.isFinite);
+  if (!brandIds.length) return { status: 'CAMPUS_SCOPE_UNCONFIGURED', candidates: [] };
+  const filter: any = { brandId: brandIds.length === 1 ? brandIds[0] : { $in: brandIds }, status: 'active' };
+  if (allowed.length) filter.id = { $in: allowed };
+  const campuses: any[] = await db.repository('campuses').findMany({ filter, fields: ['id', 'name', 'code', 'status'], limit: 200 });
+  const q = String(queryText ?? '').trim().toLowerCase();
+  const candidates = campuses.filter((c) => !q || [c.name, c.code].some((v) => String(v ?? '').toLowerCase().includes(q)));
+  if (intentType !== 'select') return { status: 'SUGGESTIONS', candidates: candidates.map((c) => ({ id: c.id, name: c.name, code: c.code })) };
+  if (candidates.length !== 1) return { status: candidates.length ? 'AMBIGUOUS' : 'NOT_FOUND', candidates: candidates.map((c) => ({ id: c.id, name: c.name, code: c.code })) };
+  await db.repository('chatwootConversationContexts').updateOne({ filter: { id: (await db.repository('chatwootConversationContexts').findOne({ filter: { integrationId: Number(ref.integrationId), chatwootConversationId: Number(ref.chatwootConversationId) } })).id }, values: { activeCampusId: candidates[0].id } });
+  return { status: 'SELECTED', campus: { id: candidates[0].id, name: candidates[0].name, code: candidates[0].code } };
+}
+
+/** Resolve an explicit, unique Campus mention before an agent turn. This is
+ * deliberately narrower than directory search: counts, lists, comparisons
+ * and area suggestions must never mutate conversation context. */
+export async function autoSelectExplicitCampus(ctx: any, message: string) {
+  const text = String(message ?? '').trim().toLowerCase();
+  if (!text || /\b(bao nhiêu|mấy|danh sách|liệt kê|so sánh|khu vực|ở đâu)\b/i.test(text)) return { status: 'NO_MUTATION' };
+  const ref = ctx.state?.chatwootContext;
+  const db = ctx.deps.database.connection();
+  if (!ref?.integrationId || !ref?.chatwootConversationId) return { status: 'CONTEXT_UNAVAILABLE' };
+  const integration: any = await db.repository('chatwootIntegrations').findOne({ filter: { id: Number(ref.integrationId), enabled: true } });
+  if (!integration?.organizationId) return { status: 'CAMPUS_SCOPE_UNCONFIGURED' };
+  const brandFilter: any = { organizationId: Number(integration.organizationId), status: 'active' };
+  if (integration.brandId) brandFilter.id = Number(integration.brandId);
+  const brands: any[] = await db.repository('brands').findMany({ filter: brandFilter, fields: ['id'], limit: 200 });
+  const brandIds = brands.map((brand) => Number(brand.id)).filter(Number.isFinite);
+  if (!brandIds.length) return { status: 'NO_MATCH' };
+  const campusFilter: any = { brandId: brandIds.length === 1 ? brandIds[0] : { $in: brandIds }, status: 'active' };
+  const allowed = Array.isArray(integration.allowedCampusIds) ? integration.allowedCampusIds.map(Number) : [];
+  if (allowed.length) campusFilter.id = { $in: allowed };
+  const campuses: any[] = await db.repository('campuses').findMany({ filter: campusFilter, fields: ['id', 'name', 'code'], limit: 200 });
+  const matches = campuses.filter((campus) => [campus.name, campus.code].some((value) => {
+    const candidate = String(value ?? '').trim().toLowerCase();
+    return candidate.length > 0 && (text.includes(candidate) || new RegExp(`(^|[^a-z0-9])${candidate.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z0-9])`, 'i').test(text));
+  }));
+  if (matches.length !== 1) return { status: matches.length > 1 ? 'AMBIGUOUS' : 'NO_MATCH' };
+  return selectActiveCampus(ctx, { intentType: 'select', queryText: String(matches[0].name) });
+}
+
 const searchTool = defineTools({
   scope: 'SPECIFIED',
   execution: 'backend',
@@ -161,10 +224,17 @@ const searchTool = defineTools({
   dependencies: { knowledge: knowledgeToken, database: databaseManagerToken },
   invoke: searchNativeKnowledge,
 });
+const selectTool = defineTools({
+  scope: 'SPECIFIED', execution: 'backend', defaultPermission: 'ALLOW',
+  introduction: { title: 'Select active campus', about: 'Select an active campus from the server-authorized integration scope.' },
+  definition: { name: 'select_active_campus', description: 'Use for campus selection or suggestions. Never accept or request an ID; resolve by the customer text within the server-authorized scope.', schema: z.object({ intentType: z.enum(['select', 'inquire_area']), queryText: z.string() }) },
+  dependencies: { database: databaseManagerToken }, invoke: selectActiveCampus,
+});
 
 class KnowledgeResources extends AIResourceRegistrar {
   protected async registerTools(manager: any) {
     await manager.registerTools(searchTool);
+    await manager.registerTools(selectTool);
   }
   protected async registerAIEmployees(_manager: any) {
     /* Native Employee configuration remains authoritative. */
@@ -174,8 +244,21 @@ class KnowledgeToolsProvider extends ServiceProvider {
   readonly name = '@business-assistant/app-plugin-knowledge-tools';
   async boot() {
     const app: any = this.app;
+    // The source-mounted dev app and the bundled server can resolve the same
+    // native package through different pnpm peer paths. Alias the local token
+    // to the already-registered native token by its public name.
+    const nativeToken = registeredToken(app.container, knowledgeToken);
+    if (nativeToken !== knowledgeToken && !app.container.has(knowledgeToken)) {
+      app.container.instance(knowledgeToken, app.container.resolve(nativeToken));
+    }
+    // Resolve the token from the application workspace instance. In the
+    // source-mounted dev runtime pnpm can expose a second peer copy; importing
+    // the token through the package's resolved app path avoids token identity
+    // mismatches while production remains unchanged.
+    const aiEmployee = await import('/workspace/node_modules/@nocobase/app-plugin-ai-employee/dist/server/index.js')
+      .catch(() => import('@nocobase/app-plugin-ai-employee/server'));
     await new KnowledgeResources({ source: 'application' }).registerAIResources(
-      app.container.resolve(aiManagerToken),
+      app.container.resolve(aiEmployee.aiManagerToken),
     );
   }
 }

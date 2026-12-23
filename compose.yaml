@@ -116,4 +116,4 @@ volumes:
   chatwoot_v3_storage:
     name: business-system_chatwoot_storage
   redis_v3_data:
-    name: business-system_redis_data
+    name: business-assistant_redis_data

@@ -26,13 +26,14 @@ function fixture() {
         archivedAt: new Date(),
       },
     },
+    chatwootConversationContexts: { s1: { id: 1, activeCampusId: 1 } },
   };
   const searched: string[] = [];
   const repo = (name: string) => ({
     findMany: vi.fn(async () => (name === 'kbSpaces' ? spaces : [])),
-    findOne: vi.fn(
-      async ({ filter }: any) => rows[name]?.[String(filter.id)] ?? null,
-    ),
+    findOne: vi.fn(async ({ filter }: any) => name === 'chatwootConversationContexts'
+      ? rows.chatwootConversationContexts.s1
+      : rows[name]?.[String(filter.id)] ?? null),
   });
   const database = { repository: vi.fn((name: string) => repo(name)) };
   const knowledge = {
@@ -58,6 +59,7 @@ function fixture() {
       deps: { database: { connection: () => database }, knowledge },
     },
     searched,
+    spaces,
     knowledge,
     rows,
   };
@@ -76,7 +78,7 @@ describe('R3-C Phase 1 fail-closed Knowledge scope', () => {
 
   it('searches only Campus A and its authorized parents', async () => {
     const { ctx, searched, knowledge } = fixture();
-    ctx.state.trustedContext = { campusId: 1 };
+    ctx.state.chatwootContext = { integrationId: 1, chatwootConversationId: 1 };
     const result = await searchNativeKnowledge(ctx, { query: 'test' });
     expect(searched.sort()).toEqual([
       'brand:10',
@@ -89,8 +91,12 @@ describe('R3-C Phase 1 fail-closed Knowledge scope', () => {
   });
 
   it('does not search sibling Campus B', async () => {
-    const { ctx, searched } = fixture();
-    ctx.state.trustedContext = { campusId: 2 };
+    const { ctx, searched, rows, spaces } = fixture();
+    ctx.state.chatwootContext = { integrationId: 1, chatwootConversationId: 1 };
+    (ctx.deps.database.connection() as any).repository = vi.fn((name: string) => ({
+      findMany: vi.fn(async () => name === 'kbSpaces' ? spaces : []),
+      findOne: vi.fn(async ({ filter }: any) => name === 'chatwootConversationContexts' ? ({ id: 1, activeCampusId: 2 }) : rows[name]?.[String(filter.id)] ?? null),
+    }));
     await searchNativeKnowledge(ctx, { query: 'test' });
     expect(searched).toContain('campus:2');
     expect(searched).not.toContain('campus:1');
@@ -98,12 +104,15 @@ describe('R3-C Phase 1 fail-closed Knowledge scope', () => {
 
   it('fails closed for inactive or invalid parent context', async () => {
     const inactive = fixture();
-    inactive.ctx.state.trustedContext = { campusId: 9 };
+    const inactiveSpaces = inactive.spaces;
+    inactive.ctx.state.chatwootContext = { integrationId: 1, chatwootConversationId: 1 };
+    (inactive.ctx.deps.database.connection() as any).repository = vi.fn((name: string) => ({ findMany: vi.fn(async () => name === 'kbSpaces' ? inactiveSpaces : []), findOne: vi.fn(async ({ filter }: any) => name === 'chatwootConversationContexts' ? ({ id: 1, activeCampusId: 9 }) : inactive.rows[name]?.[String(filter.id)] ?? null) }));
     expect(
       await searchNativeKnowledge(inactive.ctx, { query: 'test' }),
     ).toMatchObject({ status: 'CAMPUS_SELECTION_REQUIRED', content: [] });
     const invalidParent = fixture();
-    invalidParent.ctx.state.trustedContext = { campusId: 1 };
+    invalidParent.ctx.state.chatwootContext = { integrationId: 1, chatwootConversationId: 1 };
+    (invalidParent.ctx.deps.database.connection() as any).repository = vi.fn((name: string) => ({ findMany: vi.fn(async () => name === 'kbSpaces' ? invalidParent.spaces : []), findOne: vi.fn(async ({ filter }: any) => name === 'chatwootConversationContexts' ? ({ id: 1, activeCampusId: 1 }) : invalidParent.rows[name]?.[String(filter.id)] ?? null) }));
     invalidParent.rows.brands['10'] = null;
     expect(
       await searchNativeKnowledge(invalidParent.ctx, { query: 'test' }),
@@ -112,7 +121,7 @@ describe('R3-C Phase 1 fail-closed Knowledge scope', () => {
 
   it('excludes pending and archived documents at the backend boundary', async () => {
     const { ctx } = fixture();
-    ctx.state.trustedContext = { campusId: 1 };
+    ctx.state.chatwootContext = { integrationId: 1, chatwootConversationId: 1 };
     const result = await searchNativeKnowledge(ctx, { query: 'test' });
     expect(result.content.length).toBeGreaterThan(0);
     expect(result.content.every((doc: any) => doc.docId === 'good')).toBe(true);
