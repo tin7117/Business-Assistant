@@ -1,0 +1,120 @@
+import { describe, expect, it, vi } from 'vitest';
+import { searchNativeKnowledge } from '../packages/app-plugin-knowledge-tools/server/plugin';
+
+function fixture() {
+  const spaces = [
+    { scope: 'campus', scopeId: '1' },
+    { scope: 'campus', scopeId: '2' },
+    { scope: 'brand', scopeId: '10' },
+    { scope: 'organization', scopeId: '100' },
+    { scope: 'campus', scopeId: '3' },
+  ];
+  const rows: Record<string, any> = {
+    campuses: {
+      '1': { id: 1, brandId: 10, status: 'active' },
+      '2': { id: 2, brandId: 10, status: 'active' },
+      '9': { id: 9, brandId: 10, status: 'inactive' },
+    },
+    brands: { '10': { id: 10, organizationId: 100, status: 'active' } },
+    organizations: { '100': { id: 100, status: 'active' } },
+    kbDocs: {
+      good: { id: 'good', verifiedAt: new Date(), archivedAt: null },
+      pending: { id: 'pending', verifiedAt: null, archivedAt: null },
+      archived: {
+        id: 'archived',
+        verifiedAt: new Date(),
+        archivedAt: new Date(),
+      },
+    },
+  };
+  const searched: string[] = [];
+  const repo = (name: string) => ({
+    findMany: vi.fn(async () => (name === 'kbSpaces' ? spaces : [])),
+    findOne: vi.fn(
+      async ({ filter }: any) => rows[name]?.[String(filter.id)] ?? null,
+    ),
+  });
+  const database = { repository: vi.fn((name: string) => repo(name)) };
+  const knowledge = {
+    docs: {
+      search: vi.fn(async (_reader: any, scope: any) => {
+        searched.push(`${scope.scope}:${scope.scopeId}`);
+        return [{ docId: 'good' }, { docId: 'pending' }, { docId: 'archived' }];
+      }),
+      get: vi.fn(async (_reader: any, id: string) => ({
+        id,
+        title: id,
+        version: 1,
+        content: `content-${id}`,
+        scope: 'campus',
+        scopeId: '1',
+      })),
+    },
+  };
+  return {
+    ctx: {
+      actor: { id: 'user-a' },
+      state: { sessionId: 's1' },
+      deps: { database: { connection: () => database }, knowledge },
+    },
+    searched,
+    knowledge,
+    rows,
+  };
+}
+
+describe('R3-C Phase 1 fail-closed Knowledge scope', () => {
+  it('returns observable CAMPUS_SELECTION_REQUIRED without searching when context is absent', async () => {
+    const { ctx, knowledge } = fixture();
+    const result = await searchNativeKnowledge(ctx, { query: 'test' });
+    expect(result).toMatchObject({
+      status: 'CAMPUS_SELECTION_REQUIRED',
+      content: [],
+    });
+    expect(knowledge.docs.search).not.toHaveBeenCalled();
+  });
+
+  it('searches only Campus A and its authorized parents', async () => {
+    const { ctx, searched, knowledge } = fixture();
+    ctx.state.trustedContext = { campusId: 1 };
+    const result = await searchNativeKnowledge(ctx, { query: 'test' });
+    expect(searched.sort()).toEqual([
+      'brand:10',
+      'campus:1',
+      'organization:100',
+    ]);
+    expect(searched).not.toContain('campus:2');
+    expect(result.content.length).toBeGreaterThan(0);
+    expect(result.content.every((doc: any) => doc.docId === 'good')).toBe(true);
+  });
+
+  it('does not search sibling Campus B', async () => {
+    const { ctx, searched } = fixture();
+    ctx.state.trustedContext = { campusId: 2 };
+    await searchNativeKnowledge(ctx, { query: 'test' });
+    expect(searched).toContain('campus:2');
+    expect(searched).not.toContain('campus:1');
+  });
+
+  it('fails closed for inactive or invalid parent context', async () => {
+    const inactive = fixture();
+    inactive.ctx.state.trustedContext = { campusId: 9 };
+    expect(
+      await searchNativeKnowledge(inactive.ctx, { query: 'test' }),
+    ).toMatchObject({ status: 'CAMPUS_SELECTION_REQUIRED', content: [] });
+    const invalidParent = fixture();
+    invalidParent.ctx.state.trustedContext = { campusId: 1 };
+    invalidParent.rows.brands['10'] = null;
+    expect(
+      await searchNativeKnowledge(invalidParent.ctx, { query: 'test' }),
+    ).toMatchObject({ status: 'CAMPUS_SELECTION_REQUIRED', content: [] });
+  });
+
+  it('excludes pending and archived documents at the backend boundary', async () => {
+    const { ctx } = fixture();
+    ctx.state.trustedContext = { campusId: 1 };
+    const result = await searchNativeKnowledge(ctx, { query: 'test' });
+    expect(result.content.length).toBeGreaterThan(0);
+    expect(result.content.every((doc: any) => doc.docId === 'good')).toBe(true);
+  });
+});
