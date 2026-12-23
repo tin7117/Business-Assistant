@@ -62,6 +62,17 @@ export class KnowledgeAccessProvider extends ServiceProvider<any> {
 
   async boot() {
     const db = this.app.container.resolve(databaseManagerToken).connection();
+    const permissionSets = db.repository('authorizationPermissionSets');
+    const aiService = await permissionSets.findOne({ filter: { key: 'ai_service' } });
+    const storedGrants = typeof (aiService as any)?.grants === 'string'
+      ? JSON.parse((aiService as any).grants)
+      : (aiService as any)?.grants;
+    if (aiService && Array.isArray(storedGrants)) {
+      const grants = storedGrants.filter((grant: any) => !String(grant?.resource?.id ?? '').startsWith('organization.'));
+      if (grants.length !== storedGrants.length) {
+        await permissionSets.updateOne({ filter: { id: (aiService as any).id }, values: { grants } });
+      }
+    }
     const knowledge = this.app.container.resolve(knowledgeToken);
     knowledge.registerSubjectProvider({
       type: 'user',

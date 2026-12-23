@@ -44,10 +44,9 @@ const securedOrganizationRoutes = defineApiRoutes<AppPluginApplication>(async (a
   const authorization = app.container.resolve(authorizationToken);
   router.use('*', authentication.required(), authorization.middleware());
   for (const [repository, resource] of organizationResources) {
-    const reference = resource.reference();
     router.use('*', authorization.database.authorizeRepository({
       repository,
-      resource: reference,
+      resource: resource.reference(),
       actions: { findMany: 'read', findOne: 'read', count: 'read', createOne: 'create', updateOne: 'update', deleteOne: 'delete' },
     }));
   }
