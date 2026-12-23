@@ -20,6 +20,8 @@ export class KnowledgeAccessProvider extends ServiceProvider<any> {
       ['campuses', 'Campuses'],
       ['campus_schedules', 'Campus Schedules'],
     ] as const) {
+      // Required internally by repository policy resolution. These physical
+      // names are not exposed as UI permission resources by this plugin.
       authorization.database.collections.add({ name, title });
     }
     this.app.container.instance(knowledgeAccessToken, {

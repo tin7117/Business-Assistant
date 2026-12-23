@@ -46,9 +46,11 @@ const organizationBusinessOperations = (): AuthorizationPlugin => ({
         actions: ['read', 'create', 'update', 'delete'],
       });
     }
+    // Composite resources are registered internally for authorizeRepository()
+    // but intentionally not placed in the Permission Sets UI. The UI exposes
+    // only the native main.* database resources.
     for (const [, resource] of organizationResources) {
-      const reference = (authz as any).compositeResources.define(resource);
-      (authz as any).ui.place(reference, { section: (authz as any).ui.sections.other('business') });
+      (authz as any).compositeResources.define(resource);
     }
   },
 });
