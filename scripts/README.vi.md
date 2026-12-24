@@ -2,22 +2,50 @@
 
 Runtime production dùng `compose.yaml`; runtime development dùng `compose.dev.yaml` và có hạ tầng riêng hoàn toàn.
 
-Khởi động development bằng một lệnh:
+Tất cả thao tác runtime dùng một script duy nhất:
 
 ```bash
-docker compose -f compose.yaml -f compose.dev.yaml up --build nocobase
+scripts/runtime.sh init
+scripts/runtime.sh start-dev
 ```
 
-Lệnh trên chỉ start NocoBase source-mounted và dependency `nocobase-db`; không start Chatwoot, Redis hoặc Sidekiq. Các volume dev có hậu tố `_dev`, không dùng volume production.
+Script chỉ start `nocobase-dev` và dependency `nocobase-db`; không start Chatwoot, Redis hoặc Sidekiq. Các volume dev có hậu tố `_dev`.
 
-Các script dưới đây quản lý stack mặc định từ `compose.yaml`:
+Khởi động runtime image:
 
 ```bash
-scripts/init.sh                 # kiểm tra .env, config, Compose và DB; không start
-scripts/status.sh               # trạng thái container + HTTP health
+scripts/runtime.sh start
+```
+
+Hai script không chạy đồng thời vì cùng dùng port `13000` và database `nocobase_v3`. Script sẽ dừng nếu phát hiện container còn lại đang chạy; không tự ý stop service khác.
+
+Development source được mount trực tiếp vào container và có watcher. Sau khi sửa plugin, ưu tiên:
+
+```bash
+docker compose -f compose.yaml -f compose.dev.yaml exec nocobase-dev pnpm build
+```
+
+Chỉ restart `nocobase-dev` nếu watcher không reload hoặc module server còn cache cũ:
+
+```bash
+docker compose -f compose.yaml -f compose.dev.yaml restart nocobase-dev
+```
+
+Các lệnh còn lại:
+
+```bash
+scripts/runtime.sh status
+scripts/runtime.sh stop
+```
+
+`start-dev` và `start` sẽ bỏ qua nếu đúng runtime tương ứng đã chạy. Nếu runtime đối nghịch đang chạy, script hỏi xác nhận trước khi stop; không tự động dừng service khác.
+
+Các script cũ đã được hợp nhất vào `scripts/runtime.sh`:
+
+```bash
+scripts/runtime.sh init         # kiểm tra .env, config và Compose; không start
+scripts/runtime.sh status       # trạng thái container + HTTP
 scripts/backup-postgres.sh      # backup custom-format của nocobase_v3
-scripts/restart.sh              # recreate riêng NocoBase và chờ healthy
-scripts/restart.sh --status
 ```
 
 `backup-postgres.sh` tạo backup mới dưới
