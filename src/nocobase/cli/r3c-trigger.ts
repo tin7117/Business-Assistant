@@ -1,14 +1,32 @@
 import { Flags } from '@oclif/core';
 import { readdir } from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { AppCommand } from '@nocobase/app-cli';
 import { databaseManagerToken } from '@nocobase/db';
 import { workflowServiceToken } from '@nocobase/app-plugin-workflow/server';
+
+/** `WorkflowRepository` is an internal module the package does not export
+ * publicly (no `enable()` is exposed from `@nocobase/app-plugin-workflow/server`).
+ * Rather than hardcoding an absolute `/app/dist/node_modules/...` path —
+ * which only matches a deployment where `storage`/`dist` are siblings under
+ * `/app`, and breaks in this dev container where everything lives under
+ * `/workspace` — resolve the package's own installed location through
+ * Node's module resolution for its public `/server` entry, then derive the
+ * internal path relative to that. This works in any deployment layout. */
+async function loadWorkflowRepository() {
+  const serverEntryUrl = await import.meta.resolve('@nocobase/app-plugin-workflow/server');
+  const packageRoot = path.resolve(fileURLToPath(serverEntryUrl), '../../..');
+  const internalPath = path.join(packageRoot, 'dist/server/repositories/workflow-repository.js');
+  return import(internalPath);
+}
 
 export default class R3cTrigger extends AppCommand {
   static summary = 'Run one synthetic R3-C AI workflow execution.';
   static flags = {
     actor: Flags.string({ description: 'Optional execution principal username. Defaults to the enabled Integration principal.' }),
+    content: Flags.string({ description: 'Synthetic inbound message content.', default: 'Small Wonder có bao nhiêu cơ sở?' }),
+    eventKey: Flags.string({ description: 'Idempotency key for this synthetic event; reusing one skips re-triggering.' }),
   };
 
   async run() {
@@ -29,8 +47,7 @@ export default class R3cTrigger extends AppCommand {
       if (!integration.workflowKey) throw new Error('Integration has no workflow configured');
       const workflow = app.container.resolve(workflowServiceToken) as any;
       await workflow.synchronizeDeploymentArtifacts();
-      const workflowRepositoryPath = '/app/dist/node_modules/@nocobase/app-plugin-workflow/dist/server/repositories/workflow-repository.js';
-      const workflowRepoModule: any = await import(workflowRepositoryPath);
+      const workflowRepoModule: any = await loadWorkflowRepository();
       const workflowRepository = new workflowRepoModule.WorkflowRepository(db, workflow);
       const artifactRoot = path.resolve(process.cwd(), 'dist/workflows', integration.workflowKey);
       const artifactHashes = (await readdir(artifactRoot)).filter((name) => /^[a-f0-9]{64}$/.test(name));
@@ -41,14 +58,14 @@ export default class R3cTrigger extends AppCommand {
         integration.workflowKey,
         {
           eventId: '60',
-          content: 'Small Wonder có bao nhiêu cơ sở?',
+          content: flags.content,
           sessionId,
           employee: integration.aiEmployeeUsername,
           actorId: String(principal.id),
           integrationId: String(integration.id),
           chatwootConversationId: '21',
         },
-        { eventKey: 'r3c-synthetic-version-9-final-3' },
+        { eventKey: flags.eventKey || 'r3c-synthetic-version-9-final-3' },
       );
       // workflow.trigger() is asynchronous; keep the CLI application alive
       // long enough for the single synthetic instruction and its diagnostics.

@@ -7,6 +7,23 @@ import {
   offerHumanHandoff,
   selectActiveCampus,
 } from '../packages/app-plugin-knowledge-tools/server/plugin';
+import * as publicServerEntry from '../packages/app-plugin-knowledge-tools/server/index';
+
+describe('public server entry (the bare specifier execute.ts actually imports)', () => {
+  it('re-exports every function/constant execute.ts calls through it, not just the ones selectActiveCampusTool uses', () => {
+    // execute.ts imports `@business-assistant/app-plugin-knowledge-tools/server`,
+    // which resolves to this index.ts, never to plugin.ts directly. A name
+    // only exported from plugin.ts silently becomes `undefined` on the
+    // `knowledgeTools` object execute.ts receives, and every `knowledgeTools?.x`
+    // optional-chained call quietly no-ops instead of failing loudly — exactly
+    // what happened to evaluateHumanHandoff before this test existed.
+    expect(typeof publicServerEntry.autoSelectExplicitCampus).toBe('function');
+    expect(typeof publicServerEntry.evaluateHumanHandoff).toBe('function');
+    expect(typeof publicServerEntry.confirmHumanHandoff).toBe('function');
+    expect(typeof publicServerEntry.offerHumanHandoff).toBe('function');
+    expect(typeof publicServerEntry.HANDOFF_CONFIRMED_REPLY).toBe('string');
+  });
+});
 
 /** Minimal stand-in for the repository filter-builder DSL `resolveInScopeCampuses`
  * calls (`filter.number(...).eq(...)`, `filter.and([...])`, `filter.or([...])`),
