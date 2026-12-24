@@ -1,8 +1,16 @@
-# Business-Assistant — NocoBase 3 Rules
+# Business-Assistant — NocoBase 3 Agent Rules
+
+## Agent skill source
+
+The canonical NocoBase 3 skills are stored under:
+
+`src/nocobase/.agents/skills/`
+
+The former root-level `.agents/skills/` directory is intentionally removed and must not be used. Before changing NocoBase code, read this file, then `src/nocobase/AGENTS.md`, followed by the relevant `SKILL.md` under `src/nocobase/.agents/skills/`.
 
 ## 1. Nền tảng & phạm vi
 - Dự án độc lập trên **NocoBase 3 Core** (code-first TypeScript, `pnpm` workspace) đặt tại `src/nocobase/`. Không fork, patch hoặc chỉnh sửa source Core.
-- Điểm vào bắt buộc: đọc `.agents/skills/nocobase-app-development/SKILL.md`, `.agents/skills/nocobase-plugin-development/SKILL.md` và `SKILL.md` của plugin liên quan trước khi sửa code. Không sửa thủ công nội dung trong `.agents/skills/`.
+- Điểm vào bắt buộc: đọc `src/nocobase/.agents/skills/nocobase-app-development/SKILL.md`, `src/nocobase/.agents/skills/nocobase-plugin-development/SKILL.md` và `SKILL.md` của plugin liên quan trước khi sửa code. Không sửa thủ công nội dung trong `src/nocobase/.agents/skills/`.
 - Tuyệt đối KHÔNG dùng kiến thức, API hoặc Skill no-code của NocoBase 2 (`nocobase-data-modeling`, `nocobase-ui-builder`, FlowEngine/RunJS, Page Designer, DB-backed UI schema).
 - Không tự xây Plugin Manager, Customization Registry hoặc extension framework mới.
 
@@ -13,7 +21,7 @@
 - Giữ ranh giới đa tenant `Organization -> Brand -> Campus` ở tầng dữ liệu/server; không giao LLM tự quyết định phạm vi truy cập.
 
 ## 3. Quy chuẩn UI (`shadcn/ui` + NocoBase UI Library)
-- Đọc `.agents/skills/shadcn/SKILL.md` khi tạo hoặc sửa giao diện. Chỉ dùng component `shadcn/ui` và NocoBase UI Library đã cấu hình trong workspace (`components.json`, `client/styles.css`, `#components/*`); không cài thêm UI library ngoài (Ant Design, MUI, Chakra).
+- Đọc `src/nocobase/.agents/skills/shadcn/SKILL.md` khi tạo hoặc sửa giao diện. Chỉ dùng component `shadcn/ui` và NocoBase UI Library đã cấu hình trong workspace (`components.json`, `client/styles.css`, `#components/*`); không cài thêm UI library ngoài (Ant Design, MUI, Chakra).
 - Trang quản trị CRUD có header (tiêu đề, tìm kiếm/lọc, nút `Create`), form tạo/sửa trong `Dialog` hoặc `Sheet` kèm `Label` đầy đủ, dùng `Select` của `shadcn/ui` thay cho `<select>` gốc.
 - Danh sách dùng `Table` có padding chuẩn, `Badge` cho trạng thái, `AlertDialog` xác nhận khi xóa, và chế độ xem chi tiết (`Sheet`/`Card`) hiển thị lưới nhãn/giá trị 2 cột (`—` cho trường trống).
 

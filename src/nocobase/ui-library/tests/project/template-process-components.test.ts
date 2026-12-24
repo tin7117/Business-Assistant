@@ -1,0 +1,17 @@
+// @vitest-environment node
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+
+const root = new URL('../../', import.meta.url);
+const read = (path: string) => readFileSync(new URL(path, root), 'utf8');
+describe('preinstalled process components', () => {
+  it('the default template declares the graph dependencies in client devDependencies', () => {
+    const manifest = JSON.parse(
+      read('../packages/templates/app-template-default/package.json'),
+    );
+    expect(manifest.devDependencies).toMatchObject({
+      '@xyflow/react': '^12.11.5',
+      elkjs: '^0.10.2',
+    });
+  });
+});

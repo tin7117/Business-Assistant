@@ -1,0 +1,9 @@
+.agent-annotations
+node_modules
+**/node_modules
+.pnpm-store
+**/.pnpm-store
+storage
+config.yml
+.env
+dist

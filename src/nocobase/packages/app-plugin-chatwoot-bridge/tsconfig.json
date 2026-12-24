@@ -1,0 +1,1 @@
+{"compilerOptions":{"target":"ES2022","module":"NodeNext","moduleResolution":"NodeNext","strict":true,"declaration":true,"jsx":"react-jsx","outDir":"dist","rootDir":"../../","skipLibCheck":true,"noImplicitAny":false,"baseUrl":".","paths":{"#components/*":["../../../client/components/*"]}},"include":["server/**/*.ts","client/**/*.ts","client/**/*.tsx","database/**/*.ts"]}

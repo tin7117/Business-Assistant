@@ -1,0 +1,173 @@
+{
+  "collection": {
+    "constraints": [
+      {
+        "fields": [
+          "id"
+        ],
+        "name": "idx_kb_upload_tickets_id",
+        "type": "primary"
+      }
+    ],
+    "db": {
+      "schema": "public"
+    },
+    "fields": [
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(64)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 64,
+        "name": "id",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(64)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 64,
+        "name": "tokenHash",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(64)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 64,
+        "name": "userId",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(16)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 16,
+        "name": "actorKind",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(64)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 64,
+        "name": "actorId",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(64)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 64,
+        "name": "runId",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "defaultExpression": "'{}'::json",
+          "nativeType": "json",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "json"
+        },
+        "defaultValue": {},
+        "name": "request",
+        "nullable": false,
+        "type": "json"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "timestamp(3) with time zone",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "datetimeTz"
+        },
+        "fractionalSecondsPrecision": 3,
+        "name": "expiresAt",
+        "nullable": false,
+        "type": "datetimeTz"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "timestamp(3) with time zone",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "datetimeTz"
+        },
+        "fractionalSecondsPrecision": 3,
+        "name": "usedAt",
+        "nullable": true,
+        "type": "datetimeTz"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "timestamp(3) with time zone",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "datetimeTz"
+        },
+        "fractionalSecondsPrecision": 3,
+        "name": "createdAt",
+        "nullable": false,
+        "type": "datetimeTz"
+      }
+    ],
+    "indexes": [],
+    "kind": "table",
+    "name": "kbUploadTickets",
+    "naming": {
+      "tablePrefix": "",
+      "underscored": true
+    }
+  },
+  "formatVersion": 1,
+  "name": "kbUploadTickets",
+  "warnings": []
+}

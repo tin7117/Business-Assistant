@@ -25,7 +25,6 @@ export default createReactVitestConfig({
     include: ['tests/**/*.test.{ts,tsx}'],
     // Playwright runs tests/playwright/ against a built application; its files are named *.test.ts too.
     exclude: ['tests/playwright/**'],
-    setupFiles: ['./tests/setup/client-config.ts'],
     // Keep the command usable if an application intentionally removes all scaffold tests before adding its own.
     passWithNoTests: true,
     coverage: {

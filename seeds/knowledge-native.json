@@ -1,0 +1,1189 @@
+{
+  "version": 1,
+  "knowledge_base": {
+    "code": "SMALL_WONDER_KNOWLEDGE",
+    "name": "Small Wonder Knowledge"
+  },
+  "records": [
+    {
+      "external_id": "Q4-001",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "QUAN_4",
+      "title": "Học phí được tính như thế nào? Lên lớp có tăng không?",
+      "content": "Học phí được tính như thế nào? Lên lớp có tăng không?\n\nDạ học phí không tăng lũy tiến theo độ tuổi; mức trung bình phụ thuộc vào phương án đóng 1, 2, 3 học kỳ hoặc cả năm. Ba mẹ có thể chia sẻ nhóm tuổi và dự kiến ngân sách để trường tư vấn phương án phù hợp ạ.",
+      "topic": "Học phí & ưu đãi",
+      "source_ids": [
+        "N007"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "Q4-003",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "QUAN_4",
+      "title": "Chương trình Wondrous Mind là gì?",
+      "content": "Chương trình Wondrous Mind là gì?\n\nDạ Wondrous Mind kết hợp phương pháp giáo dục mầm non Singapore và kinh nghiệm giáo dục Anh Quốc của Busy Bees. Chương trình phát triển các lĩnh vực nhận thức, ngôn ngữ, toán, vận động, sức khỏe và nghệ thuật; gồm các môn trọng tâm Inquiry, Toán Singapore và English Language Arts, cùng các hoạt động bổ trợ ạ.",
+      "topic": "Chương trình học",
+      "source_ids": [
+        "N004",
+        "N006"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "Q4-005",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "QUAN_4",
+      "title": "Bé có học với giáo viên nước ngoài không?",
+      "content": "Bé có học với giáo viên nước ngoài không?\n\nDạ theo thông tin chương trình, từ 3 tuổi con có thêm các tiết học với giáo viên nước ngoài. Giáo viên dạy tiếng Anh được đào tạo theo chương trình Wondrous Mind ạ.",
+      "topic": "Chương trình học",
+      "source_ids": [
+        "N006"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "Q4-006",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "QUAN_4",
+      "title": "Trường có những không gian gì?",
+      "content": "Trường có những không gian gì?\n\nDạ trường có lớp học, khu vực học cụ, không gian sinh hoạt chung, khu ăn uống và nhà vệ sinh. Ba mẹ có thể ghé tham quan thực tế tại trường ạ.",
+      "topic": "Cơ sở vật chất",
+      "source_ids": [
+        "N127",
+        "N128",
+        "N129",
+        "N130",
+        "N131",
+        "N132",
+        "N133",
+        "N134",
+        "N135",
+        "N136",
+        "N137",
+        "N138",
+        "N139",
+        "N140",
+        "N141",
+        "N142",
+        "N143",
+        "N144",
+        "N145",
+        "N146",
+        "N147",
+        "N148",
+        "N149",
+        "N150",
+        "N151",
+        "N152"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "Q4-007",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "QUAN_4",
+      "title": "Trường có camera không? Ba mẹ xem từ xa được không?",
+      "content": "Trường có camera không? Ba mẹ xem từ xa được không?\n\nDạ trường có hệ thống camera giám sát nội bộ do Ban Giám hiệu quản lý. Trường không chia sẻ camera trực tuyến để bảo đảm quyền riêng tư của các con; nếu cần kiểm tra một sự việc, ba mẹ có thể trao đổi với nhà trường để được hỗ trợ ạ.",
+      "topic": "Camera & an toàn",
+      "source_ids": [
+        "N005"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "Q4-008",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "QUAN_4",
+      "title": "Những ngày đầu có được xem camera tại trường không?",
+      "content": "Những ngày đầu có được xem camera tại trường không?\n\nDạ trong hai ngày đầu, trường có thể hỗ trợ ba mẹ quan sát tại trường trong khoảng thời gian giới hạn. Cô cũng cập nhật hình ảnh, tình hình của con để ba mẹ yên tâm hơn ạ.",
+      "topic": "Camera & an toàn",
+      "source_ids": [
+        "N005"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "Q4-009",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "QUAN_4",
+      "title": "Ba mẹ theo dõi tình hình bé qua đâu?",
+      "content": "Ba mẹ theo dõi tình hình bé qua đâu?\n\nDạ cô sẽ cập nhật hình ảnh và tình hình sinh hoạt của con, ba mẹ có thể trao đổi trực tiếp với cô hoặc qua kênh liên lạc của trường. Trong tuần đầu, bộ phận tuyển sinh cũng hỗ trợ gửi thêm hình ảnh cho ba mẹ ạ.",
+      "topic": "Camera & an toàn",
+      "source_ids": [
+        "N005"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "Q4-010",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "QUAN_4",
+      "title": "Đồ ăn của bé được nấu ở đâu?",
+      "content": "Đồ ăn của bé được nấu ở đâu?\n\nDạ trường có bếp tại chỗ, chế biến thức ăn mới trong ngày, không hâm lại. Bếp vận hành theo quy trình một chiều, lưu mẫu thức ăn 24 giờ. Thực phẩm do 4 Season Food cung cấp, có hồ sơ nguồn gốc và chứng từ ạ.",
+      "topic": "Thời khóa biểu & thực đơn",
+      "source_ids": [
+        "N003"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "Q4-011",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "QUAN_4",
+      "title": "Bé mang thức ăn từ nhà đến trường được không?",
+      "content": "Bé mang thức ăn từ nhà đến trường được không?\n\nDạ để đảm bảo việc kiểm soát chất lượng thực phẩm, trường không nhận thức ăn từ bên ngoài mang vào ạ.",
+      "topic": "Thời khóa biểu & thực đơn",
+      "source_ids": [
+        "N003"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "Q4-012",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "QUAN_4",
+      "title": "Bé nhỏ ăn gì? Ba mẹ xem thực đơn ở đâu?",
+      "content": "Bé nhỏ ăn gì? Ba mẹ xem thực đơn ở đâu?\n\nDạ thực đơn thay đổi theo tuần, được cập nhật trên ứng dụng Best Start In Life. Với nhóm bé nhỏ, thức ăn được chế biến mềm và cắt nhỏ phù hợp độ tuổi ạ.",
+      "topic": "Thời khóa biểu & thực đơn",
+      "source_ids": [
+        "N003"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "Q4-013",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "QUAN_4",
+      "title": "Dụng cụ ăn uống có được vệ sinh không?",
+      "content": "Dụng cụ ăn uống có được vệ sinh không?\n\nDạ dụng cụ ăn uống của các con được rửa, sấy khô và khử khuẩn bằng máy ạ.",
+      "topic": "Thời khóa biểu & thực đơn",
+      "source_ids": [
+        "N003"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "Q4-014",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "QUAN_4",
+      "title": "Một ngày của bé nhóm nhỏ ở trường như thế nào?",
+      "content": "Một ngày của bé nhóm nhỏ ở trường như thế nào?\n\nDạ theo thời khóa biểu mẫu, con đến trường từ 7h30, ăn sáng, sinh hoạt vòng tròn, vận động và tham gia các hoạt động học tập. Con ăn trưa, vệ sinh, nghỉ trưa, ăn xế rồi học và chơi vào buổi chiều trước khi ra về ạ.",
+      "topic": "Thời khóa biểu & thực đơn",
+      "source_ids": [
+        "N004"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "Q4-016",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "QUAN_4",
+      "title": "Một lớp có bao nhiêu bé, tỷ lệ cô và bé thế nào?",
+      "content": "Một lớp có bao nhiêu bé, tỷ lệ cô và bé thế nào?\n\nDạ nhóm 18–24 và 24–36 tháng có tỷ lệ 1 cô/6 bé, nhóm 3–4 tuổi là 1/8, 4–5 tuổi là 1/9 và 5–6 tuổi là 1/10. Sĩ số tối đa 25 bé/lớp ạ.",
+      "topic": "Tỷ lệ cô – bé",
+      "source_ids": [
+        "N002"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "Q4-017",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "QUAN_4",
+      "title": "Bé mới đi học có được cô hỗ trợ làm quen không?",
+      "content": "Bé mới đi học có được cô hỗ trợ làm quen không?\n\nDạ trước khi con nhập học, cô chủ nhiệm sẽ trao đổi 1:1 với ba mẹ về tính cách và thói quen sinh hoạt của con. Khi lớp ổn định, trường chỉ tiếp nhận 1–2 bé mới mỗi tuần để các cô có thời gian hỗ trợ các con làm quen ạ.",
+      "topic": "Tỷ lệ cô – bé",
+      "source_ids": [
+        "N002"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "Q4-019",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "QUAN_4",
+      "title": "Trường ở đâu? Có chỗ đậu ô tô không?",
+      "content": "Trường ở đâu? Có chỗ đậu ô tô không?\n\nDạ trường nằm ở tầng trệt và tầng lửng chung cư De La Sol, số 1 Tôn Thất Thuyết, phường Vĩnh Hội, Quận 4. Ba mẹ có thể đậu ô tô phía trước trường, bảo vệ sẽ hỗ trợ ạ.",
+      "topic": "Lịch tham quan & vị trí",
+      "source_ids": [
+        "N001"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "Q4-020",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "QUAN_4",
+      "title": "Ba mẹ có thể tham quan trường lúc nào?",
+      "content": "Ba mẹ có thể tham quan trường lúc nào?\n\nDạ ngày thường ba mẹ có thể đến sau 9h sáng hoặc sau 14h chiều. Thứ Bảy trường đón khách từ 9h đến 12h. Ba mẹ muốn ghé vào khung giờ nào để trường sắp xếp ạ?",
+      "topic": "Lịch tham quan & vị trí",
+      "source_ids": [
+        "N001"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "TD-004",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "THU_DUC",
+      "title": "Hệ Quốc tế học tiếng Anh bao nhiêu?",
+      "content": "Hệ Quốc tế học tiếng Anh bao nhiêu?\n\nDạ chương trình Quốc tế của trường có 90% thời lượng tiếng Anh và 10% tiếng Việt ạ.",
+      "topic": "Chương trình học",
+      "source_ids": [
+        "N014"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "TD-005",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "THU_DUC",
+      "title": "Trẻ học những gì trong chương trình Wondrous Mind?",
+      "content": "Trẻ học những gì trong chương trình Wondrous Mind?\n\nDạ chương trình hướng đến sáu lĩnh vực phát triển của trẻ, với các môn trọng tâm Inquiry, Toán Singapore và English Language Arts, cùng những hoạt động phát triển các kỹ năng khác ạ.",
+      "topic": "Chương trình học",
+      "source_ids": [
+        "N014"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "TD-006",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "THU_DUC",
+      "title": "Cơ sở rộng không, có phòng chức năng/sân chơi không?",
+      "content": "Cơ sở rộng không, có phòng chức năng/sân chơi không?\n\nDạ cơ sở tại Urban Green có khoảng 2.000 m² với 12 lớp học, phòng nghệ thuật, phòng vận động, sân chơi trong nhà và ngoài trời. Lớp học có ánh sáng tự nhiên, máy lọc không khí và điều hòa hai chiều ạ.",
+      "topic": "Cơ sở vật chất",
+      "source_ids": [
+        "N013"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "TD-007",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "THU_DUC",
+      "title": "Phòng học có đủ rộng khi đông bé không?",
+      "content": "Phòng học có đủ rộng khi đông bé không?\n\nDạ các phòng học có diện tích từ 51–67 m². Trường bố trí giáo viên tổ chức hoạt động và có Ban Giám hiệu hỗ trợ. Ba mẹ có thể ghé để quan sát thực tế lớp học ạ.",
+      "topic": "Cơ sở vật chất",
+      "source_ids": [
+        "N010"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "TD-008",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "THU_DUC",
+      "title": "Có camera cho ba mẹ xem trực tuyến không?",
+      "content": "Có camera cho ba mẹ xem trực tuyến không?\n\nDạ trường có camera nội bộ tại các khu vực, được Ban Giám hiệu quản lý. Vì quyền riêng tư của các con, trường không cấp tài khoản để xem từ xa; khi cần, ba mẹ có thể trao đổi để được hỗ trợ xem tại trường hoặc kiểm tra sự việc ạ.",
+      "topic": "Camera & an toàn",
+      "source_ids": [
+        "N012"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "TD-009",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "THU_DUC",
+      "title": "Ba mẹ xem hình ảnh, bữa ăn, giấc ngủ của bé ở đâu?",
+      "content": "Ba mẹ xem hình ảnh, bữa ăn, giấc ngủ của bé ở đâu?\n\nDạ trường dùng ứng dụng Best Start In Life để cập nhật thông tin đón trả, hình ảnh, bữa ăn, giấc ngủ, vệ sinh cá nhân, chương trình và thực đơn. Ba mẹ cũng có thể trao đổi trực tiếp với cô khi đón con ạ.",
+      "topic": "Camera & an toàn",
+      "source_ids": [
+        "N012"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "TD-010",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "THU_DUC",
+      "title": "Bé mới đi học có được chăm sóc và cập nhật riêng không?",
+      "content": "Bé mới đi học có được chăm sóc và cập nhật riêng không?\n\nDạ trước khi nhập học, cô sẽ gặp ba mẹ 1:1 để tìm hiểu thói quen và tính cách của bé, từ đó hỗ trợ con làm quen dần với trường. Những ngày đầu, bộ phận tuyển sinh cũng hỗ trợ gửi thêm hình ảnh và video của con ạ.",
+      "topic": "Camera & an toàn",
+      "source_ids": [
+        "N012"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "TD-011",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "THU_DUC",
+      "title": "Trường có đảm bảo an toàn PCCC không?",
+      "content": "Trường có đảm bảo an toàn PCCC không?\n\nDạ cơ sở có hai lối thoát hiểm; giáo viên được đào tạo sơ cấp cứu, xử lý tình huống và phòng cháy chữa cháy ạ.",
+      "topic": "Camera & an toàn",
+      "source_ids": [
+        "N008"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "TD-012",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "THU_DUC",
+      "title": "Thực đơn có thay đổi không? Bé nhỏ ăn được không?",
+      "content": "Thực đơn có thay đổi không? Bé nhỏ ăn được không?\n\nDạ trường có bếp nấu tại chỗ, thực đơn đa dạng và thay đổi theo tuần. Với bé nhỏ, thức ăn được chế biến mềm hoặc xay phù hợp với độ tuổi của con ạ.",
+      "topic": "Thời khóa biểu & thực đơn",
+      "source_ids": [
+        "N011",
+        "N013"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "TD-013",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "THU_DUC",
+      "title": "Tỷ lệ cô và bé, sĩ số tối đa từng lớp là bao nhiêu?",
+      "content": "Tỷ lệ cô và bé, sĩ số tối đa từng lớp là bao nhiêu?\n\nDạ nhóm 18–24 và 24–36 tháng có tỷ lệ 1 cô/6 bé; nhóm 3–4 tuổi 1/8, 4–5 tuổi 1/9, 5–6 tuổi 1/10. Sĩ số tối đa theo bảng là 25 bé/lớp ạ.",
+      "topic": "Tỷ lệ cô – bé",
+      "source_ids": [
+        "N010"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "TD-015",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "THU_DUC",
+      "title": "Trường có thể đón ba mẹ tham quan giờ nào?",
+      "content": "Trường có thể đón ba mẹ tham quan giờ nào?\n\nDạ nếu ba mẹ muốn quan sát hoạt động của các con, trường có thể sắp xếp khung giờ ngày thường 8h45–10h30 hoặc 15h–16h30. Ba mẹ thuận tiện khung giờ nào ạ?",
+      "topic": "Lịch tham quan & vị trí",
+      "source_ids": [
+        "N009"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "TD-017",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "THU_DUC",
+      "title": "Địa chỉ đầy đủ và hướng dẫn đường đến trường?",
+      "content": "Địa chỉ đầy đủ và hướng dẫn đường đến trường?\n\nDạ cơ sở Small Wonder Thủ Đức nằm tại Urban Green ạ.",
+      "topic": "Lịch tham quan & vị trí",
+      "source_ids": [
+        "N013"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "TD-018",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "THU_DUC",
+      "title": "Ba mẹ lo lắng vì đọc được đánh giá không tốt, có thể trải nghiệm thử không?",
+      "content": "Ba mẹ lo lắng vì đọc được đánh giá không tốt, có thể trải nghiệm thử không?\n\nDạ trường hiểu rằng mỗi gia đình có những trải nghiệm và băn khoăn riêng. Ba mẹ có thể trao đổi trực tiếp với nhà trường và ghé quan sát lớp học, môi trường thực tế trước khi quyết định ạ.",
+      "topic": "Khác / nhập học",
+      "source_ids": [
+        "N008"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "GV-005",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "GO_VAP",
+      "title": "Chương trình Wondrous Mind học những gì?",
+      "content": "Chương trình Wondrous Mind học những gì?\n\nDạ chương trình có ba môn trọng tâm là English Language Arts, Toán Singapore và Inquiry. Các con còn tham gia những hoạt động vận động, nghệ thuật và sáng tạo để phát triển cân bằng ạ.",
+      "topic": "Chương trình học",
+      "source_ids": [
+        "N048",
+        "N050"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "GV-006",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "GO_VAP",
+      "title": "Hệ Song ngữ học tiếng Anh thế nào?",
+      "content": "Hệ Song ngữ học tiếng Anh thế nào?\n\nDạ các con được học những môn trọng tâm bằng tiếng Anh và các hoạt động khác bằng tiếng Việt. Nhóm dưới 3 tuổi có khoảng 1 giờ tiếng Anh mỗi ngày; từ 3 tuổi khoảng 1,5 giờ mỗi ngày với giáo viên tiếng Anh người Việt và 1,5 giờ/tuần với giáo viên nước ngoài ạ.",
+      "topic": "Chương trình học",
+      "source_ids": [
+        "N049",
+        "N053",
+        "N054"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "GV-007",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "GO_VAP",
+      "title": "Hệ Global học bao nhiêu tiếng Anh?",
+      "content": "Hệ Global học bao nhiêu tiếng Anh?\n\nDạ theo thông tin chương trình Global dành cho bé từ 3 tuổi, con được tiếp xúc tiếng Anh khoảng 90% thời lượng. Ba mẹ có thể trao đổi thêm với trường để được tư vấn lộ trình học phù hợp độ tuổi ạ.",
+      "topic": "Chương trình học",
+      "source_ids": [
+        "N049"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "GV-008",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "GO_VAP",
+      "title": "Bé được phát triển những kỹ năng gì?",
+      "content": "Bé được phát triển những kỹ năng gì?\n\nDạ chương trình hướng đến khả năng sử dụng tiếng Anh tự nhiên, các kỹ năng nghe, nói, đọc và viết, tư duy logic, sự tự tin, vận động và kỹ năng sống để con có nền tảng tốt khi chuyển cấp ạ.",
+      "topic": "Chương trình học",
+      "source_ids": [
+        "N050"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "GV-009",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "GO_VAP",
+      "title": "Cô gửi hình ảnh học tập hằng ngày không?",
+      "content": "Cô gửi hình ảnh học tập hằng ngày không?\n\nDạ theo lịch cập nhật nhóm 24–36 tháng, hình ảnh học tập được gửi vào thứ Hai, Tư, Sáu; thông tin ăn uống vẫn được cập nhật hằng ngày ạ.",
+      "topic": "Chương trình học",
+      "source_ids": [
+        "N051",
+        "N052"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "GV-010",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "GO_VAP",
+      "title": "Trường rộng bao nhiêu? Có phải leo nhiều tầng không?",
+      "content": "Trường rộng bao nhiêu? Có phải leo nhiều tầng không?\n\nDạ cơ sở Gò Vấp có khoảng 2.500 m², toàn bộ không gian nằm ở tầng trệt, có khu ăn uống riêng. Phòng học có diện tích khoảng 50–70 m² ạ.",
+      "topic": "Cơ sở vật chất",
+      "source_ids": [
+        "N029",
+        "N032",
+        "N045",
+        "N047",
+        "N061"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "GV-011",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "GO_VAP",
+      "title": "Ngày đầu đi học, ba mẹ được xem camera không?",
+      "content": "Ngày đầu đi học, ba mẹ được xem camera không?\n\nDạ trong ngày đầu, nếu đã đăng ký, ba mẹ có thể được hỗ trợ xem camera tại trường khoảng 30–45 phút ạ.",
+      "topic": "Camera & an toàn",
+      "source_ids": [
+        "N017"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "GV-013",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "GO_VAP",
+      "title": "Trường học từ mấy giờ đến mấy giờ?",
+      "content": "Trường học từ mấy giờ đến mấy giờ?\n\nDạ trường hoạt động từ thứ Hai đến thứ Sáu, từ 7h đến 17h ạ.",
+      "topic": "Thời khóa biểu & thực đơn",
+      "source_ids": [
+        "N036",
+        "N053"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "GV-015",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "GO_VAP",
+      "title": "Bé ăn mấy bữa một ngày? Có uống sữa không?",
+      "content": "Bé ăn mấy bữa một ngày? Có uống sữa không?\n\nDạ con có ba bữa chính gồm ăn sáng, ăn trưa và ăn xế, có thêm giờ ăn nhẹ và hai cữ sữa. Trường sử dụng sữa tươi nguyên kem không đường Meadow Fresh nhập khẩu từ New Zealand theo thông tin tư vấn ạ.",
+      "topic": "Thời khóa biểu & thực đơn",
+      "source_ids": [
+        "N036",
+        "N037"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "GV-016",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "GO_VAP",
+      "title": "Thức ăn có được nấu tại trường không?",
+      "content": "Thức ăn có được nấu tại trường không?\n\nDạ trường tự chế biến thức ăn tại bếp của trường, không thuê đơn vị nấu bên ngoài. Bếp vận hành theo quy trình một chiều, sử dụng thực phẩm tươi trong ngày. Trường cũng có buffet định kỳ hằng tháng ạ.",
+      "topic": "Thời khóa biểu & thực đơn",
+      "source_ids": [
+        "N035",
+        "N037"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "GV-017",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "GO_VAP",
+      "title": "Bé chưa ăn được cơm có được hỗ trợ không?",
+      "content": "Bé chưa ăn được cơm có được hỗ trợ không?\n\nDạ ba mẹ có thể trao đổi với cô về khả năng ăn và thói quen ăn uống của con để trường hỗ trợ phù hợp ạ.",
+      "topic": "Thời khóa biểu & thực đơn",
+      "source_ids": [
+        "N035",
+        "N039"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "GV-018",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "GO_VAP",
+      "title": "Ba mẹ theo dõi bé ăn ngủ và vệ sinh thế nào?",
+      "content": "Ba mẹ theo dõi bé ăn ngủ và vệ sinh thế nào?\n\nDạ cô cập nhật các thông tin Food, Nap và Potty sau giờ học, đặc biệt với nhóm 14–36 tháng. Ba mẹ có thể xem hình ảnh khay cơm, phần ăn của con và theo dõi cân nặng, chiều cao hằng tháng; thực đơn được gửi vào đầu tuần ạ.",
+      "topic": "Thời khóa biểu & thực đơn",
+      "source_ids": [
+        "N040",
+        "N041"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "GV-019",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "GO_VAP",
+      "title": "Ba mẹ nhận kế hoạch học tập của bé như thế nào?",
+      "content": "Ba mẹ nhận kế hoạch học tập của bé như thế nào?\n\nDạ trường cập nhật kế hoạch học tập theo tuần, có hình ảnh hoạt động và những buổi trao đổi định kỳ để ba mẹ hiểu hơn về quá trình học của con ạ.",
+      "topic": "Thời khóa biểu & thực đơn",
+      "source_ids": [
+        "N042"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "GV-020",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "GO_VAP",
+      "title": "Tỷ lệ cô bé và sĩ số một lớp là bao nhiêu?",
+      "content": "Tỷ lệ cô bé và sĩ số một lớp là bao nhiêu?\n\nDạ lớp có sĩ số tối đa 25 bé. Theo thông tin tư vấn, lớp được bố trí 4 giáo viên gồm cô chính, giáo viên tiếng Việt và hai trợ giảng; đối với nhóm nhỏ, tỷ lệ chăm sóc được tư vấn khoảng 1 cô/6 bé ạ.",
+      "topic": "Tỷ lệ cô – bé",
+      "source_ids": [
+        "N031",
+        "N032",
+        "N033",
+        "N034"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "GV-021",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "GO_VAP",
+      "title": "Trường có nhận nhiều bé mới cùng lúc không?",
+      "content": "Trường có nhận nhiều bé mới cùng lúc không?\n\nDạ trường chỉ tiếp nhận tối đa 1–2 bé mới mỗi tuần khi sắp xếp nhập học, để có thời gian hỗ trợ các bé làm quen ạ.",
+      "topic": "Tỷ lệ cô – bé",
+      "source_ids": [
+        "N022"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "GV-023",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "GO_VAP",
+      "title": "Địa chỉ trường ở đâu?",
+      "content": "Địa chỉ trường ở đâu?\n\nDạ Small Wonder Gò Vấp ở 616/36 Lê Đức Thọ, phường An Hội Đông, TP.HCM ạ.",
+      "topic": "Lịch tham quan & vị trí",
+      "source_ids": [
+        "N020",
+        "N025"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "GV-024",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "GO_VAP",
+      "title": "Ba mẹ muốn đặt lịch tham quan trường?",
+      "content": "Ba mẹ muốn đặt lịch tham quan trường?\n\nDạ ba mẹ muốn ghé ngày thường hay cuối tuần ạ? Nếu thuận tiện ngày thường, ba mẹ có thể quan sát trực tiếp các hoạt động học và sinh hoạt của con. Trường sẽ sắp xếp lịch phù hợp ạ.",
+      "topic": "Lịch tham quan & vị trí",
+      "source_ids": [
+        "N018",
+        "N020",
+        "N029",
+        "N030"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "GV-026",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "GO_VAP",
+      "title": "Nếu con bị ốm hoặc sốt ở trường thì sao?",
+      "content": "Nếu con bị ốm hoặc sốt ở trường thì sao?\n\nDạ nếu con bị bệnh truyền nhiễm, trường sẽ đề nghị con nghỉ đến khi hồi phục hoặc có giấy xác nhận của bác sĩ. Nếu con sốt ở trường, cô sẽ đưa con đến phòng y tế và liên hệ ba mẹ đón con ạ.",
+      "topic": "Khác / nhập học",
+      "source_ids": [
+        "N016"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "GV-027",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "GO_VAP",
+      "title": "Bé mới đi học có nên học nửa ngày không?",
+      "content": "Bé mới đi học có nên học nửa ngày không?\n\nDạ trường hỗ trợ con làm quen bằng lịch nửa ngày trong ba ngày đầu ạ.",
+      "topic": "Khác / nhập học",
+      "source_ids": [
+        "N017"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "BL-003",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "BINH_LOI",
+      "title": "Hệ Global học tiếng Anh thế nào?",
+      "content": "Hệ Global học tiếng Anh thế nào?\n\nDạ hệ Global có 90% thời lượng tiếng Anh. Giáo viên tiếng Anh người Việt (EVT) là cô chủ nhiệm đồng hành với con cả ngày, giáo viên tiếng Việt hỗ trợ các hoạt động bằng tiếng Việt; giáo viên nước ngoài phụ trách các tiết theo chương trình ạ.",
+      "topic": "Chương trình học",
+      "source_ids": [
+        "N076",
+        "N078",
+        "N079",
+        "N080"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "BL-004",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "BINH_LOI",
+      "title": "Hệ Song ngữ có bao nhiêu giờ tiếng Anh?",
+      "content": "Hệ Song ngữ có bao nhiêu giờ tiếng Anh?\n\nDạ nhóm 14–36 tháng học tiếng Anh với EVT khoảng 1 giờ/ngày, 5 giờ/tuần. Nhóm 3–6 tuổi khoảng 1,5 giờ/ngày, 6 giờ/tuần; từ 3 tuổi còn có Wonder Club với giáo viên nước ngoài khoảng 1,5 giờ/tuần ạ.",
+      "topic": "Chương trình học",
+      "source_ids": [
+        "N076",
+        "N077",
+        "N080"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "BL-005",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "BINH_LOI",
+      "title": "Giáo viên nước ngoài dạy những môn gì ở hệ Global?",
+      "content": "Giáo viên nước ngoài dạy những môn gì ở hệ Global?\n\nDạ giáo viên nước ngoài phụ trách các hoạt động P&C, Wonder Club và CLIL, khoảng 4 giờ/tuần theo chương trình được tư vấn ạ.",
+      "topic": "Chương trình học",
+      "source_ids": [
+        "N078",
+        "N079"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "BL-006",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "BINH_LOI",
+      "title": "Chương trình Wondrous Mind có điểm gì nổi bật?",
+      "content": "Chương trình Wondrous Mind có điểm gì nổi bật?\n\nDạ chương trình kết hợp phương pháp giáo dục mầm non Singapore và kinh nghiệm giáo dục Anh Quốc, với các môn trọng tâm Inquiry, Toán Singapore và English Language Arts; hướng đến sự phát triển toàn diện của con ạ.",
+      "topic": "Chương trình học",
+      "source_ids": [
+        "N076",
+        "N078",
+        "N080"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "BL-007",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "BINH_LOI",
+      "title": "Ba mẹ theo dõi chương trình học của bé bằng cách nào?",
+      "content": "Ba mẹ theo dõi chương trình học của bé bằng cách nào?\n\nDạ cô cập nhật chương trình học theo tuần trên ứng dụng để ba mẹ tiện theo dõi ạ.",
+      "topic": "Chương trình học",
+      "source_ids": [
+        "N067"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "BL-008",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "BINH_LOI",
+      "title": "Cơ sở vật chất của trường như thế nào?",
+      "content": "Cơ sở vật chất của trường như thế nào?\n\nDạ trường có không gian học tập và vui chơi thoáng đãng. Ba mẹ có thể đặt lịch đến tham quan thực tế để xem môi trường sinh hoạt của các con ạ.",
+      "topic": "Cơ sở vật chất",
+      "source_ids": [
+        "N074",
+        "N075"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "BL-009",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "BINH_LOI",
+      "title": "Trường có camera trực tuyến cho ba mẹ xem không?",
+      "content": "Trường có camera trực tuyến cho ba mẹ xem không?\n\nDạ trường có camera nội bộ ở lớp học, khu vui chơi và khu ăn uống để kiểm soát an toàn. Trường không cung cấp tài khoản xem từ xa vì quyền riêng tư và bản quyền chương trình. Khi có sự việc, trường sẽ phối hợp với ba mẹ để kiểm tra ạ.",
+      "topic": "Camera & an toàn",
+      "source_ids": [
+        "N073"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "BL-010",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "BINH_LOI",
+      "title": "Ba mẹ biết con sinh hoạt ở trường ra sao?",
+      "content": "Ba mẹ biết con sinh hoạt ở trường ra sao?\n\nDạ cô cập nhật thông tin, hình ảnh các hoạt động, bữa ăn và giấc ngủ của con qua ứng dụng; lúc đón con, cô cũng trao đổi trực tiếp với ba mẹ. Khi có vấn đề cần lưu ý, trường sẽ chủ động thông báo ạ.",
+      "topic": "Camera & an toàn",
+      "source_ids": [
+        "N071",
+        "N072",
+        "N073"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "BL-011",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "BINH_LOI",
+      "title": "Ba mẹ có thể quan sát lớp học khi đến trường không?",
+      "content": "Ba mẹ có thể quan sát lớp học khi đến trường không?\n\nDạ ba mẹ có thể quan sát từ bên ngoài lớp và trao đổi với trường về việc học, sinh hoạt của con ạ.",
+      "topic": "Camera & an toàn",
+      "source_ids": [
+        "N071",
+        "N072"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "BL-012",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "BINH_LOI",
+      "title": "Nguồn thực phẩm của trường từ đâu?",
+      "content": "Nguồn thực phẩm của trường từ đâu?\n\nDạ trường sử dụng thực phẩm do 4 Seasons Food cung cấp. Nhà trường lưu hồ sơ chứng nhận nguồn gốc thực phẩm để kiểm soát chất lượng ạ.",
+      "topic": "Thời khóa biểu & thực đơn",
+      "source_ids": [
+        "N070"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "BL-014",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "BINH_LOI",
+      "title": "Tỷ lệ cô và bé theo độ tuổi thế nào?",
+      "content": "Tỷ lệ cô và bé theo độ tuổi thế nào?\n\nDạ nhóm nhỏ 14–36 tháng có tỷ lệ khoảng 1 cô/6 bé; nhóm 3–4 tuổi 1/8, 4–5 tuổi 1/9 và 5–6 tuổi 1/10. Sĩ số tối đa là 25 bé/lớp ạ.",
+      "topic": "Tỷ lệ cô – bé",
+      "source_ids": [
+        "N066",
+        "N068"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "BL-015",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "BINH_LOI",
+      "title": "Nhóm nhỏ tối đa được bố trí bao nhiêu cô?",
+      "content": "Nhóm nhỏ tối đa được bố trí bao nhiêu cô?\n\nDạ theo bảng tỷ lệ, nhóm nhỏ có tối đa 25 bé và 5 giáo viên; nhóm 3–4 tuổi có 4 giáo viên, nhóm 4–6 tuổi có 3 giáo viên khi đủ sĩ số ạ.",
+      "topic": "Tỷ lệ cô – bé",
+      "source_ids": [
+        "N066",
+        "N068"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "BL-017",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "BINH_LOI",
+      "title": "Ba mẹ có thể tham quan trường thời gian nào?",
+      "content": "Ba mẹ có thể tham quan trường thời gian nào?\n\nDạ ngày thường trường đón ba mẹ từ 9h–10h30 hoặc 15h–16h30; thứ Bảy từ 8h30–12h. Nếu ba mẹ muốn đến khung giờ khác, trường có thể trao đổi để sắp xếp ạ.",
+      "topic": "Lịch tham quan & vị trí",
+      "source_ids": [
+        "N065"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "BL-019",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "BINH_LOI",
+      "title": "Những ngày đầu bé có thể đi học nửa ngày không?",
+      "content": "Những ngày đầu bé có thể đi học nửa ngày không?\n\nDạ trong ba ngày đầu, tùy khả năng thích nghi của con, ba mẹ có thể đón con vào buổi trưa. Nếu con thích nghi tốt, con có thể ở lại lâu hơn. Học phí không tính theo nửa ngày ạ.",
+      "topic": "Khác / nhập học",
+      "source_ids": [
+        "N064"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "BL-020",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "BINH_LOI",
+      "title": "Cô có trao đổi với ba mẹ trước khi nhập học không?",
+      "content": "Cô có trao đổi với ba mẹ trước khi nhập học không?\n\nDạ trước ngày con đi học, cô sẽ gặp ba mẹ để tìm hiểu thói quen của con. Trong hai tuần đầu, ngoài thông tin trên ứng dụng, bộ phận tuyển sinh cũng sẽ hỗ trợ cập nhật tình hình của con ạ.",
+      "topic": "Khác / nhập học",
+      "source_ids": [
+        "N064"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "BT-004",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "BINH_THANH",
+      "title": "Nhóm 18–24 tháng hệ Song ngữ học tiếng Anh bao nhiêu?",
+      "content": "Nhóm 18–24 tháng hệ Song ngữ học tiếng Anh bao nhiêu?\n\nDạ theo chương trình của nhóm 18–24 tháng, con có 10 tiết tiếng Anh và 20 tiết tiếng Việt mỗi tuần ạ.",
+      "topic": "Chương trình học",
+      "source_ids": [
+        "N093"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "BT-005",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "BINH_THANH",
+      "title": "Giáo viên chủ nhiệm và giáo viên tiếng Anh có bằng cấp gì?",
+      "content": "Giáo viên chủ nhiệm và giáo viên tiếng Anh có bằng cấp gì?\n\nDạ giáo viên chủ nhiệm được đào tạo chuyên ngành giáo dục mầm non ở bậc cao đẳng hoặc đại học, có tối thiểu 2 năm kinh nghiệm. Giáo viên tiếng Anh người Việt có bằng chuyên ngành liên quan, chứng chỉ tiếng Anh/giảng dạy và ít nhất 2 năm kinh nghiệm, được đào tạo 40 giờ về tâm lý trẻ và phương pháp giảng dạy theo quy trình Busy Bees ạ.",
+      "topic": "Chương trình học",
+      "source_ids": [
+        "N093"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "BT-006",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "BINH_THANH",
+      "title": "Trẻ học theo chương trình nào?",
+      "content": "Trẻ học theo chương trình nào?\n\nDạ Wondrous Mind kết hợp kinh nghiệm giáo dục Anh Quốc và phương pháp giáo dục mầm non Singapore, hướng đến phát triển sáu lĩnh vực của trẻ ạ.",
+      "topic": "Chương trình học",
+      "source_ids": [
+        "N125"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "BT-008",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "BINH_THANH",
+      "title": "Trường có những không gian học và chơi nào?",
+      "content": "Trường có những không gian học và chơi nào?\n\nDạ cơ sở có phòng học, học cụ, khu vui chơi trong nhà, khu vui chơi ngoài trời, khu ăn uống và nhà vệ sinh. Ba mẹ có thể đến tham quan để quan sát thực tế ạ.",
+      "topic": "Cơ sở vật chất",
+      "source_ids": [
+        "N097",
+        "N098",
+        "N099",
+        "N100",
+        "N101",
+        "N102",
+        "N103",
+        "N104",
+        "N105",
+        "N106",
+        "N107",
+        "N108",
+        "N109",
+        "N110",
+        "N111",
+        "N112",
+        "N113",
+        "N114",
+        "N115",
+        "N116",
+        "N117",
+        "N118",
+        "N119",
+        "N120",
+        "N122",
+        "N123"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "BT-009",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "BINH_THANH",
+      "title": "Có camera cho ba mẹ xem qua điện thoại không?",
+      "content": "Có camera cho ba mẹ xem qua điện thoại không?\n\nDạ trường có hệ thống camera giám sát nội bộ do Hiệu trưởng quản lý. Trường không chia sẻ camera trực tuyến vì quyền riêng tư của các con; nếu có sự việc cần kiểm tra, ba mẹ có thể trao đổi để được hỗ trợ tại phòng Hiệu trưởng ạ.",
+      "topic": "Camera & an toàn",
+      "source_ids": [
+        "N095"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "BT-010",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "BINH_THANH",
+      "title": "Bé mới nhập học, cô có cập nhật tình hình của con không?",
+      "content": "Bé mới nhập học, cô có cập nhật tình hình của con không?\n\nDạ cô sẽ chủ động cập nhật tình hình ăn uống, giấc ngủ, sức khỏe và tâm lý của con, đặc biệt trong thời gian đầu đi học. Nếu có vấn đề cần lưu ý, cô sẽ trao đổi với ba mẹ ạ.",
+      "topic": "Camera & an toàn",
+      "source_ids": [
+        "N096"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "BT-011",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "BINH_THANH",
+      "title": "Giờ học và lịch sinh hoạt của bé nhóm nhỏ?",
+      "content": "Giờ học và lịch sinh hoạt của bé nhóm nhỏ?\n\nDạ trường hoạt động từ 7h30–17h30. Theo lịch Playgroup mẫu, con ăn sáng khi đến trường, ăn nhẹ giữa buổi, ăn trưa khoảng 10h30–11h, nghỉ trưa khoảng 11h30–14h và ăn xế khoảng 14h15–14h45 ạ.",
+      "topic": "Thời khóa biểu & thực đơn",
+      "source_ids": [
+        "N092"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "BT-012",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "BINH_THANH",
+      "title": "Bé có được uống sữa ở trường không?",
+      "content": "Bé có được uống sữa ở trường không?\n\nDạ theo lịch nhóm nhỏ, con uống sữa tươi nguyên kem không đường vào bữa sáng và bữa xế, khoảng 110–150 ml mỗi cữ ạ.",
+      "topic": "Thời khóa biểu & thực đơn",
+      "source_ids": [
+        "N092"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "BT-013",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "BINH_THANH",
+      "title": "Bé chưa tự xúc ăn có được cô hỗ trợ không?",
+      "content": "Bé chưa tự xúc ăn có được cô hỗ trợ không?\n\nDạ ban đầu cô sẽ hỗ trợ đút cho con ăn, sau đó hướng dẫn dần để con làm quen với việc tự xúc ăn ạ.",
+      "topic": "Thời khóa biểu & thực đơn",
+      "source_ids": [
+        "N085"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "BT-014",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "BINH_THANH",
+      "title": "Ba mẹ xem thực đơn/kế hoạch học tập ở đâu?",
+      "content": "Ba mẹ xem thực đơn/kế hoạch học tập ở đâu?\n\nDạ trường cập nhật thực đơn và chương trình học theo tuần trên ứng dụng để ba mẹ thuận tiện theo dõi ạ.",
+      "topic": "Thời khóa biểu & thực đơn",
+      "source_ids": [
+        "N094"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "BT-015",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "BINH_THANH",
+      "title": "Tỷ lệ cô và bé, sĩ số tối đa là bao nhiêu?",
+      "content": "Tỷ lệ cô và bé, sĩ số tối đa là bao nhiêu?\n\nDạ theo bảng tỷ lệ, nhóm 18–24 và 24–36 tháng là 1 cô/6 bé, 3–4 tuổi là 1/8, 4–5 tuổi là 1/9 và 5–6 tuổi là 1/10. Sĩ số tối đa là 25 bé/lớp ạ.",
+      "topic": "Tỷ lệ cô – bé",
+      "source_ids": [
+        "N091"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "BT-017",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "BINH_THANH",
+      "title": "Ba mẹ có thể tham quan trường lúc nào?",
+      "content": "Ba mẹ có thể tham quan trường lúc nào?\n\nDạ từ thứ Hai đến thứ Sáu, ba mẹ có thể tham quan trường trong khung giờ 9h–11h hoặc 14h–16h30. Ba mẹ muốn đến khung giờ nào để trường sắp xếp ạ?",
+      "topic": "Lịch tham quan & vị trí",
+      "source_ids": [
+        "N084",
+        "N088",
+        "N089"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "BT-018",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "BINH_THANH",
+      "title": "Tham quan trường buổi sáng có thể xem các hoạt động gì?",
+      "content": "Tham quan trường buổi sáng có thể xem các hoạt động gì?\n\nDạ nếu ba mẹ đến khoảng 9h, ba mẹ có thể quan sát lớp học, tham quan trường, nghe tư vấn chương trình và xem hoạt động chuẩn bị bữa trưa của các con vào khoảng 10h ạ.",
+      "topic": "Lịch tham quan & vị trí",
+      "source_ids": [
+        "N088"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "BT-020",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "BINH_THANH",
+      "title": "Trường có cho học thử một tuần không?",
+      "content": "Trường có cho học thử một tuần không?\n\nDạ theo chính sách được tư vấn, trường không có chương trình học thử một tuần. Ba mẹ có thể trao đổi với trường về việc cho con làm quen trước khi nhập học ạ.",
+      "topic": "Khác / nhập học",
+      "source_ids": [
+        "N086"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    },
+    {
+      "external_id": "BT-021",
+      "organization_code": "BUSY_BEES",
+      "brand_code": "SMALL_WONDER",
+      "campus_code": "BINH_THANH",
+      "title": "Bé nhập học ngày nào và cần chuẩn bị gì?",
+      "content": "Bé nhập học ngày nào và cần chuẩn bị gì?\n\nDạ trường thường sắp xếp cho con bắt đầu đi học vào thứ Hai. Trước ngày nhập học, cô sẽ gặp ba mẹ để trao đổi về con và những đồ dùng cần chuẩn bị ạ.",
+      "topic": "Khác / nhập học",
+      "source_ids": [
+        "N087"
+      ],
+      "document_type": "faq",
+      "status": "pending_review"
+    }
+  ]
+}

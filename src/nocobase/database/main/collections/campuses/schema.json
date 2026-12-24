@@ -185,7 +185,7 @@
         "nativeType": "text",
         "nativeTypeSchema": "pg_catalog",
         "nullable": true,
-        "ordinalPosition": 15
+        "ordinalPosition": 13
       },
       {
         "autoIncrement": false,
@@ -194,7 +194,7 @@
         "nativeType": "json",
         "nativeTypeSchema": "pg_catalog",
         "nullable": true,
-        "ordinalPosition": 16
+        "ordinalPosition": 14
       },
       {
         "autoIncrement": false,
@@ -206,7 +206,7 @@
         "nativeType": "text",
         "nativeTypeSchema": "pg_catalog",
         "nullable": true,
-        "ordinalPosition": 17
+        "ordinalPosition": 15
       },
       {
         "autoIncrement": false,
@@ -220,7 +220,7 @@
         "nativeType": "character varying(255)",
         "nativeTypeSchema": "pg_catalog",
         "nullable": true,
-        "ordinalPosition": 18
+        "ordinalPosition": 16
       },
       {
         "autoIncrement": false,
@@ -234,7 +234,7 @@
         "nativeType": "character varying(1024)",
         "nativeTypeSchema": "pg_catalog",
         "nullable": true,
-        "ordinalPosition": 19
+        "ordinalPosition": 17
       }
     ],
     "foreignKeys": [

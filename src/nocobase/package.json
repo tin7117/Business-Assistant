@@ -144,6 +144,7 @@
     "@nocobase/app-plugin-database-explorer": "1.0.0-beta.11",
     "@nocobase/app-plugin-file": "1.0.0-beta.20",
     "@nocobase/app-plugin-i18n": "1.0.0-beta.13",
+    "@nocobase/app-plugin-knowledge": "0.1.0-beta.0",
     "@nocobase/app-plugin-notification": "1.0.0-beta.24",
     "@nocobase/app-plugin-notification-in-app": "1.0.0-beta.22",
     "@nocobase/app-plugin-notification-providers": "0.2.0-beta.10",
@@ -169,7 +170,9 @@
     "@nocobase/repository-input": "0.1.0-beta.2",
     "@nocobase/app-cli": "1.0.0-beta.14",
     "@business-assistant/app-plugin-smoke": "workspace:*",
-    "@business-assistant/app-plugin-organization-foundation": "workspace:*"
+    "@business-assistant/app-plugin-organization-foundation": "workspace:*",
+    "@business-assistant/app-plugin-knowledge-tools": "workspace:*",
+    "@business-assistant/app-plugin-chatwoot-bridge": "workspace:*"
   },
   "imports": {
     "#components/*": "./client/components/*.js",

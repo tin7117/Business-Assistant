@@ -1,0 +1,144 @@
+{
+  "items": [
+    {
+      "name": "inbox",
+      "type": "registry:block",
+      "title": "Inbox",
+      "description": "The /inbox page of @nocobase/app-plugin-notification-in-app, generated from the plugin's own source, for an application that copies the page out to own it entirely: a two-column workspace whose list column has Pending, Unread and All tabs and one type filter with the notification categories, a list grouped as Pending, Today and Earlier, a detail pane with read, unread, delete and open, decisions through registered renderers and pending sources, j / k navigation and realtime refresh. Normally register the plugin instead: it provides this page at /inbox and the header inbox button, and is customized through its options, its extension points and routeComponentOverrides.",
+      "categories": ["inbox"],
+      "meta": {
+        "group": "Inbox",
+        "iframeHeight": 760
+      },
+      "dependencies": [
+        "@nocobase/app-client@^4.0.0-beta.11",
+        "@nocobase/app-plugin-notification-in-app@^2.0.0-beta.6",
+        "@nocobase/i18n@^1.0.0-beta.4",
+        "@tanstack/react-query@^5.81.5",
+        "cn@^0.4.0",
+        "lucide-react@^0.487.0",
+        "react-router@^7.0.2"
+      ],
+      "registryDependencies": [
+        "alert",
+        "badge",
+        "button",
+        "context-menu",
+        "dropdown-menu",
+        "empty",
+        "kbd",
+        "select",
+        "skeleton",
+        "spinner",
+        "tabs",
+        "textarea",
+        "tooltip",
+        "@nocobase/page-header"
+      ],
+      "docs": "Generated from packages/plugins/app-plugin-notification-in-app/client/inbox-page; do not install it to get an inbox, register @nocobase/app-plugin-notification-in-app on the server and client instead. Install it only to own the page: replace the plugin's page with a route component override for routeId @nocobase/app-plugin-notification-in-app:inbox (routeComponentOverrides in defineAppRuntime()) whose page renders <InboxPage /> from inbox-page.tsx, and edit the copy. It keeps the plugin's translations (namespace @nocobase/app-plugin-notification-in-app) and its extension lists: renderers and pending sources registered with inboxRenderersToken and inboxSourcesToken still reach the copy.",
+      "files": [
+        {
+          "path": "inbox/inbox-page.tsx",
+          "type": "registry:component",
+          "target": "client/extensions/nocobase-inbox/inbox-page.tsx"
+        },
+        {
+          "path": "inbox/use-inbox-page.tsx",
+          "type": "registry:hook",
+          "target": "client/extensions/nocobase-inbox/use-inbox-page.tsx"
+        },
+        {
+          "path": "inbox/inbox-rail.tsx",
+          "type": "registry:component",
+          "target": "client/extensions/nocobase-inbox/inbox-rail.tsx"
+        },
+        {
+          "path": "inbox/inbox-list.tsx",
+          "type": "registry:component",
+          "target": "client/extensions/nocobase-inbox/inbox-list.tsx"
+        },
+        {
+          "path": "inbox/inbox-item.tsx",
+          "type": "registry:component",
+          "target": "client/extensions/nocobase-inbox/inbox-item.tsx"
+        },
+        {
+          "path": "inbox/inbox-detail.tsx",
+          "type": "registry:component",
+          "target": "client/extensions/nocobase-inbox/inbox-detail.tsx"
+        },
+        {
+          "path": "inbox/decision-actions-bar.tsx",
+          "type": "registry:component",
+          "target": "client/extensions/nocobase-inbox/decision-actions-bar.tsx"
+        },
+        {
+          "path": "inbox/registry-scope.tsx",
+          "type": "registry:component",
+          "target": "client/extensions/nocobase-inbox/registry-scope.tsx"
+        },
+        {
+          "path": "inbox/categories.ts",
+          "type": "registry:lib",
+          "target": "client/extensions/nocobase-inbox/categories.ts"
+        },
+        {
+          "path": "inbox/frame.ts",
+          "type": "registry:lib",
+          "target": "client/extensions/nocobase-inbox/frame.ts"
+        },
+        {
+          "path": "inbox/inbox-actions.ts",
+          "type": "registry:lib",
+          "target": "client/extensions/nocobase-inbox/inbox-actions.ts"
+        },
+        {
+          "path": "inbox/model.ts",
+          "type": "registry:lib",
+          "target": "client/extensions/nocobase-inbox/model.ts"
+        },
+        {
+          "path": "inbox/registry.ts",
+          "type": "registry:lib",
+          "target": "client/extensions/nocobase-inbox/registry.ts"
+        },
+        {
+          "path": "inbox/source.ts",
+          "type": "registry:lib",
+          "target": "client/extensions/nocobase-inbox/source.ts"
+        }
+      ]
+    },
+    {
+      "name": "inbox-button",
+      "type": "registry:component",
+      "title": "Inbox Button",
+      "description": "A header button linking to the inbox, with an amber badge for what waits on the viewer or the unread count, its tooltip, and the browser tab title prefix. Use it in an application header of your own; the in-app notification plugin already registers a header inbox button, so use this only when you replace it (headerActionOverrides on inbox). Presentational: pass inboxBadge(waiting, unread), with the unread count from useInboxUnreadCount() of @nocobase/app-plugin-notification-in-app/client/inbox.",
+      "categories": ["inbox"],
+      "meta": {
+        "group": "Inbox",
+        "iframeHeight": 320
+      },
+      "dependencies": [
+        "@nocobase/i18n@^1.0.0-beta.4",
+        "cn@^0.4.0",
+        "lucide-react@^0.487.0",
+        "react-router@^7.0.2"
+      ],
+      "registryDependencies": ["tooltip"],
+      "docs": "Render <InboxButton badge={inboxBadge(waiting, unread)} /> inside a TooltipProvider, with inboxBadge from #components/inbox-badge, waiting what your inbox counts as waiting (0 without decisions) and unread from useInboxUnreadCount() of @nocobase/app-plugin-notification-in-app/client/inbox; useDocumentTitleBadge(badge?.text ?? null) prefixes the tab title. Add the inboxButton.* keys its README lists to client/locales/.",
+      "files": [
+        {
+          "path": "inbox-button.tsx",
+          "type": "registry:component",
+          "target": "client/components/inbox-button.tsx"
+        },
+        {
+          "path": "inbox-badge.ts",
+          "type": "registry:lib",
+          "target": "client/components/inbox-badge.ts"
+        }
+      ]
+    }
+  ]
+}

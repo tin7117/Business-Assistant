@@ -1,0 +1,42 @@
+{
+  "document": {
+    "fields": {
+      "createdAt": {
+        "type": "datetimeTz"
+      },
+      "createdById": {
+        "type": "string"
+      },
+      "docId": {
+        "type": "string"
+      },
+      "id": {
+        "type": "string"
+      },
+      "level": {
+        "type": "string"
+      },
+      "spaceId": {
+        "type": "string"
+      },
+      "subjectId": {
+        "type": "string"
+      },
+      "subjectType": {
+        "type": "string"
+      }
+    },
+    "name": "kbDocAccess",
+    "relations": {
+      "doc": {
+        "foreignKey": "docId",
+        "target": "kbDocs",
+        "targetKey": "id",
+        "type": "belongsTo"
+      }
+    },
+    "version": 1
+  },
+  "formatVersion": 1,
+  "name": "kbDocAccess"
+}

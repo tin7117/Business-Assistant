@@ -89,6 +89,12 @@ Ba trang đã được nâng cấp trong `src/nocobase/packages/app-plugin-organ
 
 Validation source: `pnpm typecheck` PASS; `pnpm build` PASS. Build chỉ tạo artifact source, không deploy và không restart runtime hiện hữu theo phạm vi task. Workspace chưa có primitive `AlertDialog`; Dialog được dùng cho confirmation, giữ cùng hành vi modal và keyboard accessibility.
 
+## Final owner acceptance
+
+Ngày 20-12-2026, owner xác nhận V3.2 PASS và chấp nhận implementation hiện tại. Trạng thái cuối: `V3.2_PASS_OWNER_ACCEPTED`.
+
+Deferred/non-blocking: UI polish, opening-hours UX, reconcile đủ năm campus trong dev DB, xác minh giờ chính thức và additional browser/second-runtime verification nếu cần.
+
 ## Cleanup
 
 Runtime disposable vẫn được giữ tạm để tái kiểm tra; chưa triển khai vào demo runtime. Sau khi owner xác nhận evidence, có thể dọn container/database/volume disposable.

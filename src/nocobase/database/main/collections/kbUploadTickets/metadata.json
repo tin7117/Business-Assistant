@@ -1,0 +1,40 @@
+{
+  "document": {
+    "fields": {
+      "actorId": {
+        "type": "string"
+      },
+      "actorKind": {
+        "type": "string"
+      },
+      "createdAt": {
+        "type": "datetimeTz"
+      },
+      "expiresAt": {
+        "type": "datetimeTz"
+      },
+      "id": {
+        "type": "string"
+      },
+      "request": {
+        "type": "json"
+      },
+      "runId": {
+        "type": "string"
+      },
+      "tokenHash": {
+        "type": "string"
+      },
+      "usedAt": {
+        "type": "datetimeTz"
+      },
+      "userId": {
+        "type": "string"
+      }
+    },
+    "name": "kbUploadTickets",
+    "version": 1
+  },
+  "formatVersion": 1,
+  "name": "kbUploadTickets"
+}

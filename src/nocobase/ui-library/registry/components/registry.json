@@ -1,0 +1,729 @@
+{
+  "items": [
+    {
+      "name": "page-container",
+      "type": "registry:component",
+      "title": "Page Container",
+      "description": "The frame of a page: full width, responsive padding, and the spacing between its sections. Use it as the outermost element of every page. Preinstalled in the templates.",
+      "categories": ["page-layout"],
+      "meta": {
+        "group": "Page layout",
+        "iframeHeight": 560
+      },
+      "dependencies": ["cn@^0.4.0"],
+      "docs": "Wrap each page in PageContainer. Content rendered inside another page, such as an inline child route or a tab panel, adds none of its own.",
+      "files": [
+        {
+          "path": "page-container.tsx",
+          "type": "registry:component",
+          "target": "client/components/page-container.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-header",
+      "type": "registry:component",
+      "title": "Page Header",
+      "description": "The heading of a page: its title, an optional description, and page-level actions. Use it once per page, inside PageContainer. Preinstalled in the templates.",
+      "categories": ["page-layout"],
+      "meta": {
+        "group": "Page layout",
+        "iframeHeight": 420
+      },
+      "docs": "Render PageHeader once per page, as the first child of its PageContainer. On a phone the description shows at most two lines and the eyebrow (a small label above the title) is left out, so the first screen reaches the page's content; put a section label in eyebrow rather than a row of its own above the header.",
+      "files": [
+        {
+          "path": "page-header.tsx",
+          "type": "registry:component",
+          "target": "client/components/page-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "record-link",
+      "type": "registry:component",
+      "title": "Record Link",
+      "description": "A native router link for record names and identifiers in tables and lists: foreground text at rest, underline on hover and visible keyboard focus. Preinstalled in the Default application template.",
+      "categories": ["data-display"],
+      "meta": {
+        "group": "Data display",
+        "iframeHeight": 300
+      },
+      "dependencies": ["react-router@^7.0.2", "cn@^0.4.0"],
+      "docs": "Render inside a React Router and pass the record route through to. Carry the current list query in to.search when opening a child route. Supports native Link props and refs; use action buttons and menu items separately.",
+      "files": [
+        {
+          "path": "record-link.tsx",
+          "type": "registry:component",
+          "target": "client/components/record-link.tsx"
+        }
+      ]
+    },
+    {
+      "name": "settings-dialog",
+      "type": "registry:component",
+      "title": "Settings Dialog",
+      "description": "A settings dialog after shadcn's sidebar-13: grouped categories in a sidebar on the left, the open one on the right, a scrolling row on a phone. Use it for account or application settings that open over the current page.",
+      "categories": ["page-layout"],
+      "meta": {
+        "group": "Page layout",
+        "iframeHeight": 720
+      },
+      "dependencies": ["cn@^0.4.0"],
+      "registryDependencies": ["dialog", "sidebar"],
+      "docs": "Pass groups of { id, label, icon } items, the activeId and onSelect (or renderItem to draw each entry as a router link), and render the open entry as children, optionally in a SettingsDialogSection. Every word comes from the props; the component ships no locale keys.",
+      "files": [
+        {
+          "path": "settings-dialog.tsx",
+          "type": "registry:component",
+          "target": "client/components/settings-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "route-dialog",
+      "type": "registry:component",
+      "title": "Route Dialog",
+      "description": "A child route presented as a centered modal dialog, opened and closed by its URL. Use it for create and edit forms. Preinstalled in the templates.",
+      "categories": ["route-overlays"],
+      "meta": {
+        "group": "Route overlays",
+        "iframeHeight": 640
+      },
+      "dependencies": [
+        "@base-ui/react@^1.6.0",
+        "@nocobase/app-client@^4.0.0-beta.9",
+        "@nocobase/i18n@^1.0.0-beta.4",
+        "cn@^0.4.0",
+        "lucide-react@^0.487.0",
+        "react-router@^7.0.2"
+      ],
+      "registryDependencies": [
+        "button",
+        "dialog",
+        "alert-dialog",
+        "@nocobase/feedback-form"
+      ],
+      "docs": "Return RouteDialog from the component of a child route, and call useRouteOverlay() only from inside it. The close button is translated under routeOverlay.close; add it to your locale resources (Close, 关闭), or it reads Close in every language. Inside an application (its NavigationGuardProvider), the overlay asks \"Discard changes?\" before every way out (close button, Esc, backdrop, Cancel, browser back, links) while a FeedbackForm inside has unsaved input. Give the FeedbackForm values={form.getValues} and savedValues (the stored record as the form shows it, or a create form's blank values, never the restored draft): leaving then asks whenever the values differ, whatever changed them (typing, a Select, a date or relation picker, an upload, or a restored draft passed as defaultValues), and not once they are back to the saved ones. Any other form inside, a plain <form> included, asks once a field or a Select-like widget differs from how it was just before the user first touched it, but cannot tell a restored draft from saved input, nor its own successful save from a failed one (it still asks after either), so create and edit forms always use FeedbackForm with both values; a search form (role='search') never counts. Settings forms that ask their own question render OwnDiscardQuestion so it is asked once; a kept draft is never a reason to render it. dirty adds anything else and never switches the question off, so do not derive it from a saved draft. The save leaves without asking when it navigates or closes from the FeedbackForm's onSubmit with a type='submit' save button; it still asks while the save button is disabled and after a failed or rejected save, browser back and reload included, and an untouched form or read-only drawer closes at once. Its copy is under routeOverlay.discardTitle, routeOverlay.discardDescription, routeOverlay.keepEditing and routeOverlay.discard.",
+      "files": [
+        {
+          "path": "route-dialog.tsx",
+          "type": "registry:component",
+          "target": "client/components/route-dialog.tsx"
+        },
+        {
+          "path": "route-overlay.tsx",
+          "type": "registry:component",
+          "target": "client/components/route-overlay.tsx"
+        },
+        {
+          "path": "discard-guard.tsx",
+          "type": "registry:component",
+          "target": "client/components/discard-guard.tsx"
+        },
+        {
+          "path": "use-route-overlay.ts",
+          "type": "registry:component",
+          "target": "client/components/use-route-overlay.ts"
+        }
+      ]
+    },
+    {
+      "name": "route-drawer",
+      "type": "registry:component",
+      "title": "Route Drawer",
+      "description": "A child route presented as a modal panel at the right edge, opened and closed by its URL. Use it for a record's details. Preinstalled in the templates.",
+      "categories": ["route-overlays"],
+      "meta": {
+        "group": "Route overlays",
+        "iframeHeight": 640
+      },
+      "dependencies": [
+        "@base-ui/react@^1.6.0",
+        "@nocobase/app-client@^4.0.0-beta.9",
+        "@nocobase/i18n@^1.0.0-beta.4",
+        "cn@^0.4.0",
+        "lucide-react@^0.487.0",
+        "react-router@^7.0.2"
+      ],
+      "registryDependencies": [
+        "button",
+        "dialog",
+        "alert-dialog",
+        "@nocobase/feedback-form"
+      ],
+      "docs": "Return RouteDrawer from the component of a child route, and call useRouteOverlay() only from inside it. The close button is translated under routeOverlay.close; add it to your locale resources (Close, 关闭), or it reads Close in every language. Inside an application (its NavigationGuardProvider), the overlay asks \"Discard changes?\" before every way out (close button, Esc, backdrop, Cancel, browser back, links) while a FeedbackForm inside has unsaved input. Give the FeedbackForm values={form.getValues} and savedValues (the stored record as the form shows it, or a create form's blank values, never the restored draft): leaving then asks whenever the values differ, whatever changed them (typing, a Select, a date or relation picker, an upload, or a restored draft passed as defaultValues), and not once they are back to the saved ones. Any other form inside, a plain <form> included, asks once a field or a Select-like widget differs from how it was just before the user first touched it, but cannot tell a restored draft from saved input, nor its own successful save from a failed one (it still asks after either), so create and edit forms always use FeedbackForm with both values; a search form (role='search') never counts. Settings forms that ask their own question render OwnDiscardQuestion so it is asked once; a kept draft is never a reason to render it. dirty adds anything else and never switches the question off, so do not derive it from a saved draft. The save leaves without asking when it navigates or closes from the FeedbackForm's onSubmit with a type='submit' save button; it still asks while the save button is disabled and after a failed or rejected save, browser back and reload included, and an untouched form or read-only drawer closes at once. Its copy is under routeOverlay.discardTitle, routeOverlay.discardDescription, routeOverlay.keepEditing and routeOverlay.discard.",
+      "files": [
+        {
+          "path": "route-drawer.tsx",
+          "type": "registry:component",
+          "target": "client/components/route-drawer.tsx"
+        },
+        {
+          "path": "route-overlay.tsx",
+          "type": "registry:component",
+          "target": "client/components/route-overlay.tsx"
+        },
+        {
+          "path": "discard-guard.tsx",
+          "type": "registry:component",
+          "target": "client/components/discard-guard.tsx"
+        },
+        {
+          "path": "use-route-overlay.ts",
+          "type": "registry:component",
+          "target": "client/components/use-route-overlay.ts"
+        }
+      ]
+    },
+    {
+      "name": "route-child-page",
+      "type": "registry:component",
+      "title": "Route Child Page",
+      "description": "A child route presented as a non-modal page covering the content area, keeping the page beneath mounted. Use it for a drill-down that needs the whole content area. Preinstalled in the templates.",
+      "categories": ["route-overlays"],
+      "meta": {
+        "group": "Route overlays",
+        "iframeHeight": 560
+      },
+      "dependencies": [
+        "@nocobase/app-client@^4.0.0-beta.9",
+        "cn@^0.4.0",
+        "@nocobase/i18n@^1.0.0-beta.4"
+      ],
+      "docs": "Return RouteChildPage from the component of a child route. It covers the nearest positioned ancestor, so render a page's own outlet beside its container rather than inside it. A child page that can only render inside another one, such as the child page of a tab, covers that one whole. On a route declaring a child-page presentation the application opens the layer first; this component then adds its content and className to that layer. Like RouteDialog, it asks \"Discard changes?\" before the back button, a breadcrumb, a link or browser back while a FeedbackForm inside (values and savedValues) or any other form differs from what is saved, and warns before a reload, inside an application's NavigationGuardProvider; write no guard of the page's own. Forms that ask their own question render OwnDiscardQuestion. The question's copy is under routeOverlay.discardTitle, routeOverlay.discardDescription, routeOverlay.keepEditing and routeOverlay.discard.",
+      "files": [
+        {
+          "path": "route-child-page.tsx",
+          "type": "registry:component",
+          "target": "client/components/route-child-page.tsx"
+        },
+        {
+          "path": "discard-guard.tsx",
+          "type": "registry:component",
+          "target": "client/components/discard-guard.tsx"
+        }
+      ],
+      "registryDependencies": ["alert-dialog", "@nocobase/feedback-form"]
+    },
+    {
+      "name": "kanban",
+      "type": "registry:component",
+      "title": "Kanban",
+      "description": "A generic board: columns of cards dragged within and between columns, reporting each move through a callback. Use it for any board view, such as records grouped by status.",
+      "categories": ["data-display"],
+      "meta": {
+        "group": "Data display",
+        "iframeHeight": 560
+      },
+      "dependencies": [
+        "@dnd-kit/core@^6.3.1",
+        "@dnd-kit/sortable@^10.0.0",
+        "@dnd-kit/utilities@^3.2.2",
+        "cn@^0.4.0"
+      ],
+      "docs": "Adapted from the Kibo UI kanban (MIT). Compose KanbanProvider, KanbanBoard, KanbanHeader, KanbanCards and KanbanCard; apply each onMove to your items and pass them back. Pass labels to translate the screen reader announcements.",
+      "files": [
+        {
+          "path": "kanban.tsx",
+          "type": "registry:component",
+          "target": "client/components/kanban.tsx"
+        }
+      ]
+    },
+    {
+      "name": "property-fields",
+      "type": "registry:component",
+      "title": "Property Fields",
+      "description": "The fields of a record's property card: the titled card, label and value rows, a select, chips with creation, a date, a number, a line of text, a long text, a link, a person as a value, and a row of avatars. Use it for the side column of a detail page. PropertyCard draws its fields one of two ways: variant form shows every value in its control, and variant inline reads first, each value plain text that a double-click, Enter or F2 edits, shaded under the pointer, with a copy button on hover; a long text opens whole on a click, and a link, which a click opens, is edited from a pencil.",
+      "categories": ["data-entry"],
+      "meta": {
+        "group": "Data entry",
+        "iframeHeight": 680
+      },
+      "dependencies": [
+        "@nocobase/app-client@^4.0.0-beta.7",
+        "cn@^0.4.0",
+        "date-fns@^4.4.0",
+        "lucide-react@^0.487.0"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "calendar",
+        "combobox",
+        "input",
+        "popover",
+        "select",
+        "tooltip",
+        "textarea",
+        "@nocobase/long-text"
+      ],
+      "docs": "Values in, changes out: each field reports a change through onChange. Pass PropertyFieldLabels built from your locale resources for the words the fields show themselves. Set variant='inline' on PropertyCard for the read-first card, and give each field an aria-label, its name while it shows as text.",
+      "files": [
+        {
+          "path": "property-fields.tsx",
+          "type": "registry:component",
+          "target": "client/components/property-fields.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rich-text-editor",
+      "type": "registry:component",
+      "title": "Rich Text Editor",
+      "description": "A Markdown-in, Markdown-out rich text editor on official Tiptap extensions, with a composable toolbar, @mentions from an async search, pasted or dropped uploads, and room for your own extensions. Use it for descriptions and comments; store uploads through @nocobase/app-plugin-file.",
+      "categories": ["data-entry"],
+      "meta": {
+        "group": "Data entry",
+        "iframeHeight": 820
+      },
+      "dependencies": [
+        "@tiptap/core@^3.30.2",
+        "@tiptap/extension-file-handler@^3.30.2",
+        "@tiptap/extension-link@^3.30.2",
+        "@tiptap/extension-list@^3.30.2",
+        "@tiptap/extension-mention@^3.30.2",
+        "@tiptap/extension-placeholder@^3.30.2",
+        "@tiptap/extension-table@^3.30.2",
+        "@tiptap/extension-text-style@^3.30.2",
+        "@tiptap/markdown@^3.30.2",
+        "@tiptap/pm@^3.30.2",
+        "@tiptap/react@^3.30.2",
+        "@tiptap/starter-kit@^3.30.2",
+        "@tiptap/suggestion@^3.30.2",
+        "cn@^0.4.0",
+        "lucide-react@^0.487.0"
+      ],
+      "registryDependencies": ["toggle"],
+      "docs": "Give value and onChange (Markdown). onMentionSearch answers candidates for @query; mentions are stored as [@Name](mention://<kind>/<id>). onUpload stores a pasted or dropped file and answers its URL. extensions adds to or overrides richTextExtensions(); toolbar takes a render function, and RichTextToolbar, RichTextToolbarButton, RichTextInlineTools and RichTextBlockTools compose your own. Every word comes from labels, English by default.",
+      "files": [
+        {
+          "path": "rich-text-editor.tsx",
+          "type": "registry:component",
+          "target": "client/components/rich-text-editor.tsx"
+        },
+        {
+          "path": "rich-text-markdown.ts",
+          "type": "registry:lib",
+          "target": "client/components/rich-text-markdown.ts"
+        }
+      ]
+    },
+    {
+      "name": "markdown-view",
+      "type": "registry:component",
+      "title": "Markdown View",
+      "description": "The shared Markdown renderer: GitHub-flavoured Markdown as compact prose with mention chips, sanitised URLs, #anchor links on the page and every other link in a new tab. Use it to display what rich-text-editor writes, and wrap it with components and remarkPlugins for documents, chat or reports.",
+      "categories": ["data-display"],
+      "meta": {
+        "group": "Data display",
+        "iframeHeight": 520
+      },
+      "dependencies": [
+        "cn@^0.4.0",
+        "lucide-react@^0.487.0",
+        "react-markdown@^10.1.0",
+        "remark-gfm@^4.0.1"
+      ],
+      "docs": "Pass the Markdown as content. components replaces single elements by tag (render markdownViewComponents.<tag> to keep the base look; define them at module level), remarkPlugins adds syntax after remark-gfm and remarkCjkAutolink, renderCodeBlock draws a fenced block such as a mermaid diagram, renderLink replaces a link, transformUrl sets a stricter URL policy and mentionIcon picks a mention chip's icon. Raw HTML is never rendered.",
+      "files": [
+        {
+          "path": "markdown-view.tsx",
+          "type": "registry:component",
+          "target": "client/components/markdown-view.tsx"
+        },
+        {
+          "path": "remark-cjk-autolink.ts",
+          "type": "registry:lib",
+          "target": "client/components/remark-cjk-autolink.ts"
+        }
+      ]
+    },
+    {
+      "name": "long-text",
+      "type": "registry:component",
+      "title": "Long Text",
+      "description": "A long text shown in part, the last line fading out instead of an ellipsis. LongText is for where there is room, such as the description under a page's title or a comment: five lines that unfold in place on a click. LongTextPreview is for a narrow column, such as a record's introduction or address beside its page: three muted lines whose whole text opens in a pop-up, so the column never grows. Neither reacts unless the text overflows.",
+      "categories": ["data-display"],
+      "meta": {
+        "group": "Data display",
+        "iframeHeight": 560
+      },
+      "dependencies": ["cn@^0.4.0"],
+      "registryDependencies": ["popover"],
+      "docs": "Pass the text as children; a string keeps its line breaks, and rendered content such as MarkdownView works too. LongTextPreview needs a label, the heading of the pop-up that shows the text whole.",
+      "files": [
+        {
+          "path": "long-text.tsx",
+          "type": "registry:component",
+          "target": "client/components/long-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "comment-thread",
+      "type": "registry:component",
+      "title": "Comment Thread",
+      "description": "A record's activity line: comment threads with reactions, reply, edit, delete and resolve, the consumer's own entries between them, and a composer with modes and files. Use it for a record's discussion, such as comments on an issue.",
+      "categories": ["data-display"],
+      "meta": {
+        "group": "Data display",
+        "iframeHeight": 720
+      },
+      "dependencies": [
+        "cn@^0.4.0",
+        "lucide-react@^0.487.0",
+        "react-virtuoso@^4.18.15"
+      ],
+      "registryDependencies": [
+        "alert-dialog",
+        "avatar",
+        "badge",
+        "button",
+        "dropdown-menu",
+        "popover",
+        "tabs",
+        "toggle",
+        "tooltip",
+        "@nocobase/rich-text-editor"
+      ],
+      "docs": "Map your comments to CommentItem and threads to CommentThreadItem, oldest first, and put your own entries between them as custom entries (TimelineActivity draws a change). Every action is a callback that answers a promise; renderMarkdown draws the text (markdown-view suits it). Every word comes from labels, English by default.",
+      "files": [
+        {
+          "path": "comment-thread.tsx",
+          "type": "registry:component",
+          "target": "client/components/comment-thread.tsx"
+        }
+      ]
+    },
+    {
+      "name": "attachment-list",
+      "type": "registry:component",
+      "title": "Attachment List",
+      "description": "Files on a record or a message: image thumbnails and file chips with download, the files waiting to be sent, and a section that takes uploads. Use it to show and add files stored through @nocobase/app-plugin-file.",
+      "categories": ["data-display"],
+      "meta": {
+        "group": "Data display",
+        "iframeHeight": 520
+      },
+      "dependencies": ["cn@^0.4.0", "lucide-react@^0.487.0"],
+      "registryDependencies": ["alert-dialog", "button", "dialog"],
+      "docs": "Map your files to AttachmentFile. onPreview opens your own preview for every file; without it images open in the item's dialog and other files download. AttachmentPanel takes uploads through onUpload and confirms removals before calling onRemove. Every word comes from labels, English by default.",
+      "files": [
+        {
+          "path": "attachment-list.tsx",
+          "type": "registry:component",
+          "target": "client/components/attachment-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "flow-diagram",
+      "type": "registry:component",
+      "title": "Flow Diagram",
+      "description": "Read-only React Flow canvas with ELK orthogonal routing for directed graphs, including branches, cycles, parallel edges and self-loops. Use for interactive process views; pass nodes, edges and detail callbacks.",
+      "categories": ["diagrams"],
+      "meta": {
+        "group": "Diagrams",
+        "iframeHeight": 560
+      },
+      "dependencies": [
+        "@xyflow/react@^12.11.5",
+        "elkjs@^0.10.2",
+        "@nocobase/i18n@^1.0.0-beta.4",
+        "cn@^0.4.0",
+        "lucide-react@^0.487.0"
+      ],
+      "docs": "Pass nodes and edges with unique ids, an ariaLabel and either a bounded canvas height or autoHeight. Use direction DOWN with autoHeight for detailed page diagrams; height follows the full layout including outer routes and labels. The default node is 232×104 canvas units; set width/height for richer renderNode content. direction is RIGHT or DOWN. nodeDescription and nodeActions add supporting summaries and configuration controls. For bounded canvases, initialMinZoom=0.8 preserves initial readability and showMiniMap provides overview navigation; Fit still shows the whole graph. Translate flowDiagram.overview when using the minimap. onNodeClick/onEdgeClick open your details; onLayoutError reports invalid graph or layout failures. Translate flowDiagram.empty, loading, failed, nodeHelp and edgeHelp; see the components README. Includes React Flow CSS. Uses application primary/card/foreground/border tokens in light and dark themes. Ordinary edges are subdued, solid and labeled directly on the route. Set visited on nodes/edges for actual history and highlighted for the current node or available edges; current nodes have a stronger fill and ring. ELK optimizes port order to reduce crossings. Decorative nodes/edges are not focusable or selectable. Body portals detach when React Activity hides the diagram, retaining component state without leaving fullscreen content visible during permission rechecks.",
+      "files": [
+        {
+          "path": "flow-diagram.tsx",
+          "type": "registry:component",
+          "target": "client/components/flow-diagram.tsx"
+        },
+        {
+          "path": "flow-layout.ts",
+          "type": "registry:component",
+          "target": "client/components/flow-layout.ts"
+        },
+        {
+          "path": "flow-diagram-css.d.ts",
+          "type": "registry:component",
+          "target": "client/components/flow-diagram-css.d.ts"
+        },
+        {
+          "path": "body-portal.tsx",
+          "type": "registry:component",
+          "target": "client/components/body-portal.tsx"
+        }
+      ],
+      "registryDependencies": ["button", "tooltip"]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:component",
+      "title": "Drawer",
+      "description": "A touch drawer for navigation, filters and pane details. Drag toward the opening edge to dismiss it.",
+      "categories": ["route-overlays"],
+      "meta": { "group": "Route overlays", "iframeHeight": 540 },
+      "dependencies": [
+        "@base-ui/react@^1.7.0",
+        "@nocobase/app-client@^4.0.0-beta.23",
+        "@nocobase/i18n@^1.0.0-beta.4",
+        "cn@^0.4.0",
+        "lucide-react@^0.487.0"
+      ],
+      "registryDependencies": ["button"],
+      "docs": "Match swipeDirection to the content side (down for bottom). Translate actions.close in the host namespace.",
+      "files": [
+        {
+          "path": "ui/drawer.tsx",
+          "type": "registry:component",
+          "target": "client/components/ui/drawer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:component",
+      "title": "Data Table",
+      "description": "Standard TanStack Table v8 table with controlled server pagination and sorting, selection and column visibility, plus optional table-settings, filter-tag and search-box extension points.",
+      "categories": ["data-display"],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "@nocobase/i18n@^1.0.0-beta.4",
+        "cn@^0.4.0",
+        "lucide-react@^0.487.0"
+      ],
+      "registryDependencies": [
+        "@nocobase/drawer",
+        "table",
+        "button",
+        "select",
+        "dropdown-menu",
+        "input-group",
+        "input",
+        "popover",
+        "@nocobase/list-feedback",
+        "@nocobase/loading"
+      ],
+      "docs": "Use DataTable with typed columns and getRowId. Server data must use manualPagination and manualSorting with controlled state; never sort or paginate only a fetched page locally. pagination=false renders every supplied row and leaves pagination to the caller. Pass loading={active && request.loading} for an app-owned list: explicit false suppresses unresolved loading feedback while the query is paused, while omitting loading keeps listState-driven feedback. Pass loading for the current request: with rows of the current query it is a background refresh that keeps rows and shows a delayed RefreshIndicator; a new query hides previous rows, keeps their body and pagination height, and never shows the previous page count. Pass listState from resolveListState so loading, empty, failure and permission states stay distinct. Pass loadingIdentity, the current query's stable identity such as its request path, so a new query restarts the 300ms and 10-second display thresholds without remounting the table or losing its kept geometry; the table itself is busy only while it shows retained rows. Do not pass renderCard for an ordinary business list: on phones narrower than 768px it stays a table that scrolls sideways inside its own frame, with header sort, selection, row actions and pagination by tap. Pass renderCard only when the business explicitly needs a card view; phones then show compact cards with the same states, selection and pagination. Pass DataTableSearch (value, onSearch, label) as search, with no separate search button: it applies 300ms after typing pauses and at once on Enter, never mid-IME composition. Pass each filter as a DataTableFilter with its label in filters, with filterCount: they share one toolbar row, and on a phone the filters collapse into an icon Filters button named and badged with the count that opens a bottom sheet; on desktop each filter sits in a compact slot of its own. Pass a result count as summary instead of a row above the table: it ends the toolbar row on desktop and sits above the pagination on a phone. With renderCard, pass a translated getColumnLabel so the phone cards get the icon Sort menu on that row by themselves; do not render another DataTableSortMenu in the toolbar. Each phone card shows the cell of the actions column (actionsColumnId, 'actions' by default): place renderCard's card.actions in the card's layout, or the table puts it in the card's top-right corner; pass actionsColumnId={null} only for a list whose rows and cards deliberately offer no actions. Spread useTableUrlState into DataTable so its sortableColumns limit header and menu sorting to the URL's sortColumns. Pass filtered with onClearFilters so Clear filters stays on the toolbar row while filtered results show, and give the select column's header checkbox its own aria-label: the visible \"Select all on this page\" text above the cards is a tap target hidden from assistive technology. Keep the selection column's id as select (or pass selectionColumnId) so its select-all header stays above the cards with a visible label. Three optional props are extension points and change nothing when omitted: searchBox renders DataTableSearch from its props in place of search; conditions (DataTableConditions: fields, value, onChange, max) adds a Filter button and one removable tag per temporary condition the host keeps and sends to its list; views (DataTableViews, normally the tableProps of @nocobase/app-plugin-table-views) lays the columns out by its draft (order, visibility, display names, widths, frozen leading columns, row density), resizes columns from their headers when setColumnWidth is given, adds its toolbar controls, and makes phone cards show the visible columns in order under their display names instead of renderCard.",
+      "files": [
+        {
+          "path": "data-table/column-header.tsx",
+          "type": "registry:component",
+          "target": "client/components/data-table/column-header.tsx"
+        },
+        {
+          "path": "data-table/conditions.tsx",
+          "type": "registry:component",
+          "target": "client/components/data-table/conditions.tsx"
+        },
+        {
+          "path": "data-table/data-table.tsx",
+          "type": "registry:component",
+          "target": "client/components/data-table/data-table.tsx"
+        },
+        {
+          "path": "data-table/filters.tsx",
+          "type": "registry:component",
+          "target": "client/components/data-table/filters.tsx"
+        },
+        {
+          "path": "data-table/index.ts",
+          "type": "registry:component",
+          "target": "client/components/data-table/index.ts"
+        },
+        {
+          "path": "data-table/pagination.tsx",
+          "type": "registry:component",
+          "target": "client/components/data-table/pagination.tsx"
+        },
+        {
+          "path": "data-table/search.tsx",
+          "type": "registry:component",
+          "target": "client/components/data-table/search.tsx"
+        },
+        {
+          "path": "data-table/sort-menu.tsx",
+          "type": "registry:component",
+          "target": "client/components/data-table/sort-menu.tsx"
+        },
+        {
+          "path": "data-table/view-options.tsx",
+          "type": "registry:component",
+          "target": "client/components/data-table/view-options.tsx"
+        }
+      ]
+    },
+    {
+      "name": "setup-readiness",
+      "type": "registry:component",
+      "title": "Setup Readiness",
+      "description": "Contextual prerequisite checks for a feature, with missing, ready and unavailable states. Connect real authorized business reads; never infer readiness from installed plugins. Preinstalled in application templates.",
+      "categories": ["page-layout"],
+      "meta": {
+        "group": "Page layout",
+        "iframeHeight": 420
+      },
+      "registryDependencies": ["button"],
+      "docs": "Memoize SetupCheck descriptors and the async inspect callback; wire useSetupReadiness to the feature’s authorized aggregate read and pass its state to SetupReadiness. Supply translated labels, stable ids and authorized configuration links. No checks or disabled inspection causes no reads. Refresh on the host route key and after configuration saves; focus rechecks mounted checks. Unknown reason is unavailable, signIn, forbidden or invalid. Only missing checks render configuration links; denied/invalid reads are not missing. Initial all-ready hides; explicit refresh keeps a compact confirmation and the refresh control. This is informational; execution still validates prerequisites server-side. Templates also include RequiredRoleSetup for explicitly declared business roles.",
+      "files": [
+        {
+          "path": "setup-readiness.tsx",
+          "type": "registry:component",
+          "target": "client/components/setup-readiness.tsx"
+        },
+        {
+          "path": "setup-readiness-state.ts",
+          "type": "registry:component",
+          "target": "client/components/setup-readiness-state.ts"
+        }
+      ]
+    },
+    {
+      "name": "feedback-form",
+      "type": "registry:component",
+      "title": "Feedback Form",
+      "description": "Preserves form input, maps safe field errors and focuses the first editable error in layout order. Preinstalled in the templates.",
+      "categories": ["form"],
+      "dependencies": [
+        "@nocobase/app-client@^4.0.0-beta.4",
+        "@nocobase/i18n@^2.0.0-beta.1"
+      ],
+      "files": [
+        {
+          "path": "feedback-form.tsx",
+          "type": "registry:component",
+          "target": "client/components/feedback-form.tsx"
+        }
+      ],
+      "meta": {
+        "group": "Forms",
+        "iframeHeight": 560
+      },
+      "docs": "Show mapped reasons only beside fields/groups, with automatic reveal/focus and no top summary or navigation list. Unmapped failures or unavailable focus targets keep a safe accessible form message. Use submitted names or data-field-path; return promises or pass caught errors via error. RHF consumers pass submitting and validationErrors. Register persistent FormFeedback descriptors for unmounted regions and stable rows. Add formFeedback.field, invalid, failed, network and denied to application translations; device-approval includes them in its locales. Reconcile copied source as well as the runtime when upgrading. Publication is gated by check-form-feedback-release.mjs: the declared app-client version floor must be obtainable and export the form APIs in JavaScript and declarations. Release the runtime and raise this item's floor before publishing the registry. Existing controlled fields expose trusted errors through aria-errormessage or explicitly associated data-slot=field-error / data-feedback-field-error nodes. Inside a route overlay, pass values={form.getValues} and savedValues so the overlay asks before discarding unsaved values, including a restored draft and fields without input events."
+    },
+    {
+      "name": "list-feedback",
+      "type": "registry:component",
+      "title": "List feedback",
+      "description": "Accessible list loading, empty, filtered, permission and request feedback for tables and cards.",
+      "dependencies": [
+        "@nocobase/app-client@^4.0.0-beta.9",
+        "lucide-react@^0.487.0",
+        "@nocobase/i18n@^1.0.0-beta.4",
+        "react-router@^7.0.2"
+      ],
+      "registryDependencies": [
+        "button",
+        "alert",
+        "empty",
+        "@nocobase/loading",
+        "@nocobase/pending-button"
+      ],
+      "docs": "Pass resolveListState from @nocobase/app-client. ListFeedback renders loading through @nocobase/loading, keeping the body's footprint at once and showing the indicator and one status after 300ms, and every other built-in state as one matching icon and one short line; render ListFeedbackActions with the existing retry, clear and sign-in controls in the host toolbar; pass filtered while the host's search or filters are applied so Clear filters also shows with results. Merge listFeedback translations listed in the components README. Keep the standard create action in the permission-gated page header, including for empty collections; reserve empty and emptyAction for intentional business-specific empty content. Retry uses PendingButton, so the host passes the real retry request as busy. Pass identity, the current query's stable identity, so consecutive queries each get their own display delay.",
+      "files": [
+        {
+          "path": "list-feedback.tsx",
+          "type": "registry:component",
+          "target": "client/components/list-feedback.tsx"
+        }
+      ]
+    },
+    {
+      "name": "loading",
+      "type": "registry:component",
+      "title": "Loading",
+      "description": "Region-owned loading feedback with delayed display and long-wait guidance.",
+      "categories": ["feedback"],
+      "meta": {
+        "group": "Feedback"
+      },
+      "dependencies": [
+        "@nocobase/app-client@^4.0.0-beta.9",
+        "@nocobase/i18n@^2.0.0-beta.1",
+        "cn@^0.4.0"
+      ],
+      "registryDependencies": [],
+      "docs": "Use real pending/submitting state. Feedback appears after 300ms, long-wait guidance after 10s, and clears immediately. Add pendingFeedback.working, pendingFeedback.longWait and status.loading to application translations. Preserve useSubmission protection; pending is recoverable state, not busy. Publish the runtime exporting usePendingFeedback before Registry publication. RefreshIndicator marks a background refresh of content that still belongs to the current query and permission scope; render it inside the positioned element owning that content and add status.refreshing to translations.",
+      "files": [
+        {
+          "path": "loading.tsx",
+          "type": "registry:component",
+          "target": "client/components/loading.tsx"
+        },
+        {
+          "path": "brand-loading-mark.tsx",
+          "type": "registry:component",
+          "target": "client/components/brand-loading-mark.tsx"
+        },
+        {
+          "path": "brand-mark-geometry.ts",
+          "type": "registry:component",
+          "target": "client/components/brand-mark-geometry.ts"
+        }
+      ]
+    },
+    {
+      "name": "pending-button",
+      "type": "registry:component",
+      "title": "Pending Button",
+      "description": "A stable-size native action button with immediate busy semantics and delayed feedback.",
+      "categories": ["feedback"],
+      "meta": {
+        "group": "Feedback"
+      },
+      "dependencies": [
+        "@nocobase/app-client@^4.0.0-beta.9",
+        "@nocobase/i18n@^2.0.0-beta.1",
+        "cn@^0.4.0",
+        "@base-ui/react@^1.6.0"
+      ],
+      "registryDependencies": ["button"],
+      "docs": "Use real pending/submitting state. Feedback appears after 300ms, long-wait guidance after 10s, and clears immediately. Add pendingFeedback.working, pendingFeedback.longWait and status.loading to application translations. Preserve useSubmission protection; pending is recoverable state, not busy. Publish the runtime exporting usePendingFeedback before Registry publication.",
+      "files": [
+        {
+          "path": "pending-button.tsx",
+          "type": "registry:component",
+          "target": "client/components/pending-button.tsx"
+        },
+        {
+          "path": "brand-loading-mark.tsx",
+          "type": "registry:component",
+          "target": "client/components/brand-loading-mark.tsx"
+        },
+        {
+          "path": "brand-mark-geometry.ts",
+          "type": "registry:component",
+          "target": "client/components/brand-mark-geometry.ts"
+        }
+      ]
+    },
+    {
+      "name": "task-progress",
+      "type": "registry:component",
+      "title": "Task Progress",
+      "description": "One long-running task record: real determinate progress, honest indeterminate waiting, failure, result and background continuation.",
+      "categories": ["feedback"],
+      "meta": {
+        "group": "Feedback"
+      },
+      "dependencies": [
+        "@nocobase/i18n@^2.0.0-beta.1",
+        "cn@^0.4.0",
+        "@base-ui/react@^1.6.0"
+      ],
+      "registryDependencies": [],
+      "docs": "Render one task record from the server's own job or task state; do not create a client-side task. Pass processed and total, or percent, only when the task really reports them; otherwise the bar is indeterminate and shows no percentage. Status changes are announced once, percentage updates are not. Set continuesInBackground when the task survives leaving the page. Put the result location (a download action or link) and failure recovery in message and actions, and offer cancel only when the server can really cancel. Add the taskProgress translations listed in the components README.",
+      "files": [
+        {
+          "path": "task-progress.tsx",
+          "type": "registry:component",
+          "target": "client/components/task-progress.tsx"
+        }
+      ]
+    }
+  ]
+}

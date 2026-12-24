@@ -1,0 +1,24 @@
+{
+  // Checks the registry sources the way a plugin compiles them after installation, against the real workspace
+  // packages rather than the preview's mocks. NodeNext resolution is the point: a relative import without its `.js`
+  // extension fails here instead of in the first plugin that installs the item.
+  "extends": "@nocobase/dev-config/tsconfig/client-library.json",
+  "compilerOptions": {
+    "noEmit": true,
+    // The library and the unused-local check plugins compile client code with, as packages/tools/create-plugin's
+    // template sets them, so an item cannot rely on a newer built-in than the plugin that installs it.
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "noUnusedLocals": true,
+    // The workspace packages resolve to their TypeScript sources here, and @nocobase/agent-protocol (under the agents
+    // plugin's shared types) reads Node's `process` in a default parameter. An installed plugin resolves its
+    // declarations instead, which do not.
+    "types": ["node"],
+    // Declaration checks would also cover the preview's shadcn copies below, which do not annotate their exports, so
+    // the explicit export types a plugin's declaration build requires are a rule in MAINTAINING.md instead.
+    "declaration": false,
+    "declarationMap": false,
+    "isolatedDeclarations": false,
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.registry.tsbuildinfo"
+  },
+  "include": ["registry/**/*.ts", "registry/**/*.tsx"]
+}

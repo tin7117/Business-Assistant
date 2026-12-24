@@ -1,0 +1,57 @@
+{
+  "document": {
+    "fields": {
+      "aclKey": {
+        "type": "string"
+      },
+      "anchor": {
+        "type": "string"
+      },
+      "charCount": {
+        "type": "integer"
+      },
+      "docId": {
+        "type": "string"
+      },
+      "hash": {
+        "type": "string"
+      },
+      "headingPath": {
+        "type": "json"
+      },
+      "id": {
+        "type": "string"
+      },
+      "lineEnd": {
+        "type": "integer"
+      },
+      "lineStart": {
+        "type": "integer"
+      },
+      "ordinal": {
+        "type": "integer"
+      },
+      "spaceId": {
+        "type": "string"
+      },
+      "text": {
+        "type": "text"
+      },
+      "version": {
+        "type": "integer"
+      }
+    },
+    "name": "kbChunks",
+    "relations": {
+      "doc": {
+        "foreignKey": "docId",
+        "target": "kbDocs",
+        "targetKey": "id",
+        "type": "belongsTo"
+      }
+    },
+    "version": 1
+  },
+  "formatVersion": 1,
+  "name": "kbChunks"
+}
