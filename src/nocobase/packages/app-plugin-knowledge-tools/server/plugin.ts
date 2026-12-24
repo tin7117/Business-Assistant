@@ -77,7 +77,14 @@ async function resolveInScopeCampuses(
       filter.number('organizationId').eq(Number(integration.organizationId)),
       filter.string('status').eq('active'),
     ];
-    if (integration.brandId) conditions.push(filter.number('id').eq(Number(integration.brandId)));
+    // The Brand restriction only ever narrows what this integration may
+    // recommend. When the caller asks whether a named Campus exists at all
+    // in the Organization (`applyAllowedCampusScope=false`), every Brand of
+    // the Organization must be searched, or a real Campus belonging to a
+    // sibling Brand is indistinguishable from one that does not exist.
+    if (applyAllowedCampusScope && integration.brandId) {
+      conditions.push(filter.number('id').eq(Number(integration.brandId)));
+    }
     return filter.and(conditions);
   };
   const brands: any[] = await db.repository('brands').findMany({ filter: brandFilter, fields: ['id'], limit: 200 });
@@ -545,6 +552,35 @@ export async function confirmHumanHandoff(ctx: any, { decision }: { decision: 'y
   return { status: 'DECLINED' };
 }
 
+/** Model-facing tool: records that the model, in this very turn, is about to
+ * tell the customer it has no information and is offering a human colleague
+ * instead — see rule 3 of the employee's `about` prompt and
+ * docs/tasks/TASK_05_HUMAN_HANDOFF_OUT_OF_SCOPE.vi.md. Whether the current
+ * question is answerable at all is left entirely to the model (no hardcoded
+ * keyword list could tell "a real but unknown place" apart from an ordinary
+ * question); this tool only persists the resulting state so the customer's
+ * next reply is correctly interpreted by `confirm_human_handoff`. Idempotent
+ * and a no-op once already awaiting or already handed off. */
+export async function offerHumanHandoff(ctx: any) {
+  const ref = ctx.state?.chatwootContext;
+  const db = ctx.deps.database.connection();
+  if (!ref?.integrationId || !ref?.chatwootConversationId) return { status: 'CONTEXT_UNAVAILABLE' };
+  const context = await db.repository('chatwootConversationContexts').findOne({
+    filter: { integrationId: Number(ref.integrationId), chatwootConversationId: Number(ref.chatwootConversationId) },
+    fields: ['id', 'awaitingHandoffConfirmation', 'aiHandedOff'],
+  });
+  const contextId = scalarId(context?.id);
+  if (contextId === null) return { status: 'CONTEXT_UNAVAILABLE' };
+  if (context?.aiHandedOff) return { status: 'ALREADY_HANDED_OFF' };
+  if (!context?.awaitingHandoffConfirmation) {
+    await db.repository('chatwootConversationContexts').updateOne({
+      filter: { id: contextId },
+      values: { awaitingHandoffConfirmation: true },
+    });
+  }
+  return { status: 'OFFERED' };
+}
+
 const searchTool = defineTools({
   scope: 'SPECIFIED',
   execution: 'backend',
@@ -592,6 +628,20 @@ const confirmHandoffTool = defineTools({
   },
   dependencies: { database: databaseManagerToken }, invoke: confirmHumanHandoff,
 });
+const offerHandoffTool = defineTools({
+  scope: 'SPECIFIED', execution: 'backend', defaultPermission: 'ALLOW',
+  introduction: {
+    title: 'Offer human handoff',
+    about: 'Call exactly once, in the same turn you are about to tell the customer you have no information and ask if they want a human colleague instead.',
+  },
+  definition: {
+    name: 'offer_human_handoff',
+    description:
+      'Takes no input. Call this exactly once, in the same turn where you are about to reply with the fixed "no information, want a human colleague?" fallback sentence (rule 3). Never call it for any other reply.',
+    schema: z.object({}),
+  },
+  dependencies: { database: databaseManagerToken }, invoke: offerHumanHandoff,
+});
 
 class KnowledgeResources extends AIResourceRegistrar {
   protected async registerTools(manager: any) {
@@ -599,6 +649,7 @@ class KnowledgeResources extends AIResourceRegistrar {
     await manager.registerTools(selectTool);
     await manager.registerTools(profileTool);
     await manager.registerTools(confirmHandoffTool);
+    await manager.registerTools(offerHandoffTool);
   }
   protected async registerAIEmployees(_manager: any) {
     /* Native Employee configuration remains authoritative. */

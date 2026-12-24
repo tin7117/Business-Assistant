@@ -240,6 +240,19 @@ export async function run(
       }
       return { reply: handoffDecision.reply };
     }
+    // Captured before this turn's agent runs, so the post-turn safety net
+    // below can tell a dangling offer from a previous turn (never answered,
+    // must be cleared) apart from one the model itself just made via
+    // `offer_human_handoff` in this very turn (must survive to the next
+    // turn, for the customer's reply). See
+    // docs/tasks/TASK_05_HUMAN_HANDOFF_OUT_OF_SCOPE.vi.md.
+    const preTurnContext: any = await repoFindOne(
+      'conversation context',
+      db.repository('chatwootConversationContexts'),
+      { integrationId: Number(integrationId), chatwootConversationId: Number(conversationId) },
+      ['awaitingHandoffConfirmation'],
+    );
+    const wasAwaitingBeforeTurn = !!preTurnContext?.awaitingHandoffConfirmation;
     // Personal data the customer typed (phone numbers, emails) never reaches
     // the LLM provider or the persisted conversation history: it is replaced
     // by a shortcode here, and restored only in the final outbound reply.
@@ -320,7 +333,12 @@ export async function run(
           conversationId,
         });
       }
-    } else if (postTurnContext?.awaitingHandoffConfirmation) {
+    } else if (postTurnContext?.awaitingHandoffConfirmation && wasAwaitingBeforeTurn) {
+      // A dangling offer from a previous turn that this turn's agent never
+      // addressed with `confirm_human_handoff` — never carried forward a
+      // second turn. A flag the model just set in this turn (via
+      // `offer_human_handoff`) is left alone so the customer's next reply
+      // can still confirm or decline it.
       await db.repository('chatwootConversationContexts').updateOne({
         filter: { id: postTurnContext.id },
         values: { awaitingHandoffConfirmation: false },

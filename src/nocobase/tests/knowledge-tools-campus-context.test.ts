@@ -4,6 +4,7 @@ import {
   confirmHumanHandoff,
   evaluateHumanHandoff,
   getActiveScopeProfile,
+  offerHumanHandoff,
   selectActiveCampus,
 } from '../packages/app-plugin-knowledge-tools/server/plugin';
 
@@ -27,12 +28,21 @@ function fixture({
   allowedCampusIds: number[] | null;
   sentBefore?: number;
 }) {
-  const integration = { id: 1, organizationId: 100, brandId: null, enabled: true, allowedCampusIds };
-  const brandRows = [{ id: 10, organizationId: 100, status: 'active' }];
+  const integration = { id: 1, organizationId: 100, brandId: 10, enabled: true, allowedCampusIds };
+  // Brand 20 is a sibling Brand of the same Organization, not the
+  // integration's own Brand 10 — it exercises the fix to the brand-level
+  // filter in `resolveInScopeCampuses` (previously applied unconditionally,
+  // hiding a sibling Brand's real Campus from the "does this exist at all"
+  // check and silently collapsing OUT_OF_SCOPE into NO_MATCH).
+  const brandRows = [
+    { id: 10, organizationId: 100, status: 'active' },
+    { id: 20, organizationId: 100, status: 'active' },
+  ];
   const campusRows = [
     { id: 1, name: 'Vĩnh Hội', code: 'QUAN_4', brandId: 10, status: 'active', ward: 'P1', openingHours: { mon: '8-17' }, timezone: 'Asia/Ho_Chi_Minh' },
     { id: 2, name: 'Hiệp Bình', code: 'THU_DUC', brandId: 10, status: 'active' },
     { id: 4, name: 'Bình Lợi Trung', code: 'BINH_LOI', brandId: 10, status: 'active' },
+    { id: 7, name: 'Nhà Bè', code: 'NHA_BE', brandId: 20, status: 'active' },
   ];
   const organizationRows = [{ id: 100, status: 'active' }];
   const contextRow: any = {
@@ -114,6 +124,13 @@ describe('Campus auto-select: no hardcoded keywords, typo/diacritic tolerant', (
       { contextId: 1, eventId: 777, oldCampusId: 1, newCampusId: null, source: 'auto_explicit', matchedText: 'tư vấn cơ sở bình lợi trung', createdAt: expect.any(Date) },
     ]);
   });
+
+  it('recognizes a real Campus belonging to a sibling Brand of the same Organization as OUT_OF_SCOPE, not NO_MATCH', async () => {
+    const { ctx, contextRow } = fixture({ allowedCampusIds: [1, 2, 4] });
+    const result = await autoSelectExplicitCampus(ctx, 'tôi muốn hỏi về cơ sở Nhà Bè');
+    expect(result).toMatchObject({ status: 'OUT_OF_SCOPE', campus: { id: 7, name: 'Nhà Bè' } });
+    expect(contextRow.activeCampusId).toBeNull();
+  });
 });
 
 describe('Campus context change log also covers the model-invoked tool path', () => {
@@ -126,23 +143,24 @@ describe('Campus context change log also covers the model-invoked tool path', ()
     ]);
   });
 
-  it('"inquire_area" lists every in-scope Campus instead of none, when the customer\'s free phrasing matches no name/code', async () => {
+  it('"inquire_area" lists every active Campus of the Organization instead of none, when the customer\'s free phrasing matches no name/code', async () => {
     const { ctx } = fixture({ allowedCampusIds: [1, 2, 4] });
     const result = await selectActiveCampus(ctx, { intentType: 'inquire_area', queryText: 'các cơ sở' });
     expect(result.status).toBe('SUGGESTIONS');
-    expect(result.candidates.map((c: any) => c.id).sort()).toEqual([1, 2, 4]);
+    expect(result.candidates.map((c: any) => c.id).sort()).toEqual([1, 2, 4, 7]);
   });
 
   it('"inquire_area" reports the true organization-wide total, flagging campuses outside this integration\'s advisory scope', async () => {
     const { ctx } = fixture({ allowedCampusIds: [1, 2] });
     const result: any = await selectActiveCampus(ctx, { intentType: 'inquire_area', queryText: 'danh sách cơ sở' });
     expect(result.status).toBe('SUGGESTIONS');
-    expect(result.totalActiveCount).toBe(3);
+    expect(result.totalActiveCount).toBe(4);
     expect(result.allowedCount).toBe(2);
     expect(result.candidates.map((c: any) => [c.id, c.advisoryScope]).sort()).toEqual([
       [1, 'allowed'],
       [2, 'allowed'],
       [4, 'out_of_scope'],
+      [7, 'out_of_scope'],
     ]);
   });
 
@@ -231,5 +249,30 @@ describe('confirm_human_handoff', () => {
     expect(result).toEqual({ status: 'DECLINED' });
     expect(contextRow.awaitingHandoffConfirmation).toBe(false);
     expect(contextRow.aiHandedOff).toBe(false);
+  });
+});
+
+describe('offer_human_handoff (model-initiated, for an unanswerable question with no OUT_OF_SCOPE Campus)', () => {
+  it('marks the conversation as awaiting confirmation', async () => {
+    const { ctx, contextRow } = fixture({ allowedCampusIds: [1, 2] });
+    const result = await offerHumanHandoff(ctx);
+    expect(result).toEqual({ status: 'OFFERED' });
+    expect(contextRow.awaitingHandoffConfirmation).toBe(true);
+  });
+
+  it('is a no-op when already awaiting confirmation', async () => {
+    const { ctx, contextRow } = fixture({ allowedCampusIds: [1, 2] });
+    contextRow.awaitingHandoffConfirmation = true;
+    const result = await offerHumanHandoff(ctx);
+    expect(result).toEqual({ status: 'OFFERED' });
+    expect(contextRow.awaitingHandoffConfirmation).toBe(true);
+  });
+
+  it('refuses to reopen an already-handed-off conversation', async () => {
+    const { ctx, contextRow } = fixture({ allowedCampusIds: [1, 2] });
+    contextRow.aiHandedOff = true;
+    const result = await offerHumanHandoff(ctx);
+    expect(result).toEqual({ status: 'ALREADY_HANDED_OFF' });
+    expect(contextRow.awaitingHandoffConfirmation).toBe(false);
   });
 });
