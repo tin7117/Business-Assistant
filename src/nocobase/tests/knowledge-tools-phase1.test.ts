@@ -126,4 +126,36 @@ describe('R3-C Phase 1 fail-closed Knowledge scope', () => {
     expect(result.content.length).toBeGreaterThan(0);
     expect(result.content.every((doc: any) => doc.docId === 'good')).toBe(true);
   });
+
+  it('falls back to the active Campus scope\'s verified docs, for the agent to judge, when lexical search finds nothing', async () => {
+    const { ctx, knowledge, searched } = fixture();
+    ctx.state.chatwootContext = { integrationId: 1, chatwootConversationId: 1 };
+    knowledge.docs.search = vi.fn(async (_reader: any, scope: any) => {
+      searched.push(`${scope.scope}:${scope.scopeId}`);
+      return [];
+    });
+    (knowledge.docs as any).tree = vi.fn(async (_reader: any, space: any) => ({
+      spaces: [
+        {
+          space,
+          docs: [
+            {
+              id: 'good', kind: 'article', verifiedAt: new Date(), archivedAt: null,
+              title: 'camera', summary: '', updatedAt: new Date().toISOString(),
+            },
+            {
+              id: 'pending', kind: 'article', verifiedAt: null, archivedAt: null,
+              title: 'other', summary: '', updatedAt: new Date().toISOString(),
+            },
+          ],
+        },
+      ],
+    }));
+    const result = await searchNativeKnowledge(ctx, { query: 'camera' });
+    expect(result.status).toBe('success');
+    expect(result.content.length).toBeGreaterThan(0);
+    expect(result.content.every((doc: any) => doc.docId === 'good')).toBe(true);
+    expect(searched.sort()).toEqual(['brand:10', 'campus:1', 'organization:100']);
+    expect(searched).not.toContain('campus:2');
+  });
 });

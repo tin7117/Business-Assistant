@@ -31,6 +31,63 @@ curl -I http://localhost:13000/main
 docker compose -f compose.yaml -f compose.dev.yaml logs -f nocobase
 ```
 
+## Cập nhật plugin khi đang chạy Development
+
+`compose.dev.yaml` mount trực tiếp `src/nocobase` vào `/workspace` và bật watcher. Vì vậy, khi sửa source plugin server/client, ưu tiên build/reload bằng `pnpm`; không cần recreate toàn bộ stack.
+
+Build toàn bộ workspace trong container:
+
+```bash
+docker compose -f compose.yaml -f compose.dev.yaml exec nocobase \
+  pnpm build
+```
+
+Build riêng plugin nếu package có script build độc lập:
+
+```bash
+docker compose -f compose.yaml -f compose.dev.yaml exec nocobase \
+  pnpm --filter @business-assistant/app-plugin-knowledge-tools build
+```
+
+Sau khi build, kiểm tra app tự reload và readiness:
+
+```bash
+curl -s -o /dev/null -w 'HTTP %{http_code}\n' http://localhost:13000/main
+docker compose -f compose.yaml -f compose.dev.yaml logs --since 2m nocobase
+```
+
+Không cần restart container nếu watcher đã nạp thay đổi. Chỉ restart riêng NocoBase dev khi module server vẫn dùng cache cũ, watcher không nhận file, hoặc process dev bị treo:
+
+```bash
+docker compose -f compose.yaml -f compose.dev.yaml restart nocobase
+```
+
+Không dùng `restart` hoặc `down` cho Chatwoot, Gateway, Redis, Sidekiq hay PostgreSQL khi chỉ cập nhật plugin NocoBase.
+
+### Khi nào cần cài lại dependency
+
+Chỉ chạy lại `pnpm install` nếu `package.json` hoặc lockfile thay đổi, hoặc log báo thiếu module:
+
+```bash
+docker compose -f compose.yaml -f compose.dev.yaml exec nocobase \
+  pnpm install --frozen-lockfile
+```
+
+Không xóa named volume `node_modules`, pnpm store, database hoặc storage chỉ để xử lý lỗi hot-reload.
+
+### Quy trình an toàn sau mỗi thay đổi
+
+1. Kiểm tra `git diff` và xác nhận thay đổi nằm trong source/plugin dự kiến.
+2. Chạy typecheck hoặc test liên quan ở `/workspace`.
+3. Chạy `pnpm build` trong container nếu thay đổi được dùng bởi server runtime.
+4. Kiểm tra HTTP readiness và log boot/reload.
+5. Chỉ khi watcher không reload mới restart `nocobase` riêng lẻ.
+6. Kiểm tra lại workflow/revision hoặc UI trước khi kết luận runtime đã nhận code mới.
+
+### Lưu ý về workflow artifact
+
+Workflow revision được lưu trong storage của NocoBase và có thể không tự cập nhật chỉ vì source plugin thay đổi. Khi sửa code của workflow instruction, cần build artifact/revision theo cơ chế workflow đã cấu hình, sau đó xác nhận execution mới dùng đúng revision/hash. Không sửa hash trực tiếp trong database.
+
 ## Config và dependency
 
 `config.yml` ở root là file local, được mount read-only vào `/run/config/business-assistant.yml`. Không commit file này nếu chứa secret; dùng `config.example.yml` làm mẫu.

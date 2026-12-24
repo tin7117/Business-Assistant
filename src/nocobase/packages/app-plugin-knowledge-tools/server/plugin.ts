@@ -24,12 +24,36 @@ function scalarId(value: any): string | number | null {
   return null;
 }
 
+/** At most this many fallback candidates are handed to the agent's own model
+ * to judge, when the native lexical search (every query word must literally
+ * appear) finds nothing: enough for a campus FAQ space, bounded to keep the
+ * tool result small. */
+const FALLBACK_CANDIDATES_MAX = 15;
+
+function queryTerms(query: string): string[] {
+  return [
+    ...new Set(
+      String(query ?? '')
+        .toLowerCase()
+        .split(/\s+/u)
+        .map((term) => term.trim())
+        .filter(Boolean),
+    ),
+  ].slice(0, 8);
+}
+
+function termOverlap(text: string, terms: string[]): number {
+  const lower = String(text ?? '').toLowerCase();
+  return terms.reduce((count, term) => count + (lower.includes(term) ? 1 : 0), 0);
+}
+
 /** NocoBase 3's filter shorthand (`{ field: value }`) accepts only a scalar
  * per field; it has no Mongo-style `{ $in: [...] }` form. Membership against
  * several ids must be expressed as the builder callback's `or` of `eq`s. */
 async function resolveInScopeCampuses(
   db: any,
   integration: any,
+  applyAllowedCampusScope = true,
 ): Promise<{ brandFound: boolean; campuses: any[] }> {
   const brandFilter = (filter: any) => {
     const conditions = [
@@ -50,7 +74,9 @@ async function resolveInScopeCampuses(
       filter.or(brandIds.map((id: number) => filter.number('brandId').eq(id))),
       filter.string('status').eq('active'),
     ];
-    if (allowed.length) conditions.push(filter.or(allowed.map((id: number) => filter.number('id').eq(id))));
+    if (applyAllowedCampusScope && allowed.length) {
+      conditions.push(filter.or(allowed.map((id: number) => filter.number('id').eq(id))));
+    }
     return filter.and(conditions);
   };
   const campuses: any[] = await db.repository('campuses').findMany({ filter: campusFilter, fields: ['id', 'name', 'code'], limit: 200 });
@@ -188,7 +214,56 @@ export async function searchNativeKnowledge(
         }
       }),
   );
-  return { status: 'success', content: documents.filter(Boolean) };
+  const found = documents.filter(Boolean);
+  if (found.length > 0) return { status: 'success', content: found };
+
+  // The native lexical provider requires every query word to literally appear
+  // in a doc's title or text (no partial/semantic match), so a naturally
+  // phrased question can miss a document that does answer it. Rather than
+  // report nothing found, list the active Campus's own verified documents
+  // (titles ranked by crude term overlap, most recent first) and return their
+  // full content as candidates: the agent's own model, which already reads
+  // this tool's result, judges their relevance to the question itself.
+  const terms = queryTerms(query);
+  const trees = await Promise.all(
+    eligibleSpaces.map((space: any) =>
+      ctx.deps.knowledge.docs
+        .tree(reader, { scope: space.scope, scopeId: String(space.scopeId ?? '') })
+        .catch(() => null),
+    ),
+  );
+  const candidates = (trees.flatMap((tree: any) => tree?.spaces.flatMap((s: any) => s.docs) ?? []) as any[])
+    .filter((doc) => doc.kind === 'article' && doc.verifiedAt && !doc.archivedAt)
+    .sort(
+      (a, b) =>
+        termOverlap(`${b.title} ${b.summary}`, terms) - termOverlap(`${a.title} ${a.summary}`, terms) ||
+        String(b.updatedAt).localeCompare(String(a.updatedAt)),
+    )
+    .slice(0, FALLBACK_CANDIDATES_MAX);
+  const fallbackDocs = await Promise.all(
+    candidates.map(async (summary) => {
+      try {
+        const document = await ctx.deps.knowledge.docs.get(reader, summary.id);
+        return {
+          docId: String(document.id),
+          title: document.title,
+          version: document.version,
+          content: document.content,
+          scope: document.scope,
+          scopeId: document.scopeId,
+        };
+      } catch {
+        return null;
+      }
+    }),
+  );
+  const fallbackFound = fallbackDocs.filter(Boolean);
+  if (fallbackFound.length === 0) return { status: 'success', content: [] };
+  return {
+    status: 'success',
+    content: fallbackFound,
+    note: "No exact keyword match. These are the active Campus's verified documents; judge their relevance to the question yourself before answering.",
+  };
 }
 
 export async function selectActiveCampus(ctx: any, { intentType, queryText }: { intentType: 'select' | 'inquire_area'; queryText: string }) {
@@ -229,14 +304,32 @@ export async function autoSelectExplicitCampus(ctx: any, message: string) {
   if (!ref?.integrationId || !ref?.chatwootConversationId) return { status: 'CONTEXT_UNAVAILABLE' };
   const integration: any = await db.repository('chatwootIntegrations').findOne({ filter: { id: Number(ref.integrationId), enabled: true } });
   if (!integration?.organizationId) return { status: 'CAMPUS_SCOPE_UNCONFIGURED' };
-  const { brandFound, campuses } = await resolveInScopeCampuses(db, integration);
-  if (!brandFound) return { status: 'NO_MATCH' };
-  const matches = campuses.filter((campus) => [campus.name, campus.code].some((value) => {
+  const scoped = await resolveInScopeCampuses(db, integration, true);
+  const allActive = await resolveInScopeCampuses(db, integration, false);
+  if (!scoped.brandFound || !allActive.brandFound) return { status: 'NO_MATCH' };
+  const allMatches = allActive.campuses.filter((campus) => [campus.name, campus.code].some((value) => {
     const candidate = String(value ?? '').trim().toLowerCase();
     return candidate.length > 0 && (text.includes(candidate) || new RegExp(`(^|[^a-z0-9])${candidate.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z0-9])`, 'i').test(text));
   }));
-  if (matches.length !== 1) return { status: matches.length > 1 ? 'AMBIGUOUS' : 'NO_MATCH' };
-  return selectActiveCampus(ctx, { intentType: 'select', queryText: String(matches[0].name) });
+  if (allMatches.length !== 1) return { status: allMatches.length > 1 ? 'AMBIGUOUS' : 'NO_MATCH' };
+  const selected = allMatches[0];
+  const selectedId = scalarId(selected.id);
+  const isAllowed = scoped.campuses.some((campus) => scalarId(campus.id) === selectedId);
+  if (!isAllowed) {
+    const context = await db.repository('chatwootConversationContexts').findOne({
+      filter: { integrationId: Number(ref.integrationId), chatwootConversationId: Number(ref.chatwootConversationId) },
+      fields: ['id'],
+    });
+    const contextId = scalarId(context?.id);
+    if (contextId !== null) {
+      await db.repository('chatwootConversationContexts').updateOne({
+        filter: { id: contextId },
+        values: { activeCampusId: null },
+      });
+    }
+    return { status: 'OUT_OF_SCOPE', campus: { id: selected.id, name: selected.name, code: selected.code }, activeCampusId: null };
+  }
+  return selectActiveCampus(ctx, { intentType: 'select', queryText: String(selected.name) });
 }
 
 const searchTool = defineTools({
