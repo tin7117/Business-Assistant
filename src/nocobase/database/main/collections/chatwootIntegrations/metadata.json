@@ -31,6 +31,9 @@
       "executionPrincipalRef": {
         "type": "string"
       },
+      "handoffTeamId": {
+        "type": "integer"
+      },
       "id": {
         "type": "integer"
       },

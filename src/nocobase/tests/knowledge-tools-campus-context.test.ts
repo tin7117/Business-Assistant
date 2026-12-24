@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   autoSelectExplicitCampus,
+  confirmHumanHandoff,
+  evaluateHumanHandoff,
   getActiveScopeProfile,
   selectActiveCampus,
 } from '../packages/app-plugin-knowledge-tools/server/plugin';
@@ -18,7 +20,13 @@ function builder() {
   return { number: cmp, string: cmp, and: (conds: any[]) => ({ op: 'and', conds }), or: (conds: any[]) => ({ op: 'or', conds }) };
 }
 
-function fixture({ allowedCampusIds }: { allowedCampusIds: number[] | null }) {
+function fixture({
+  allowedCampusIds,
+  sentBefore = 0,
+}: {
+  allowedCampusIds: number[] | null;
+  sentBefore?: number;
+}) {
   const integration = { id: 1, organizationId: 100, brandId: null, enabled: true, allowedCampusIds };
   const brandRows = [{ id: 10, organizationId: 100, status: 'active' }];
   const campusRows = [
@@ -27,7 +35,14 @@ function fixture({ allowedCampusIds }: { allowedCampusIds: number[] | null }) {
     { id: 4, name: 'Bình Lợi Trung', code: 'BINH_LOI', brandId: 10, status: 'active' },
   ];
   const organizationRows = [{ id: 100, status: 'active' }];
-  const contextRow: any = { id: 1, integrationId: 1, chatwootConversationId: 1, activeCampusId: 1 };
+  const contextRow: any = {
+    id: 1,
+    integrationId: 1,
+    chatwootConversationId: 1,
+    activeCampusId: 1,
+    awaitingHandoffConfirmation: false,
+    aiHandedOff: false,
+  };
   const changeLog: any[] = [];
 
   const database = {
@@ -56,6 +71,9 @@ function fixture({ allowedCampusIds }: { allowedCampusIds: number[] | null }) {
       }
       if (name === 'campusContextChangeLog') {
         return { createOne: async ({ values }: any) => { changeLog.push(values); return values; } };
+      }
+      if (name === 'socialEvents') {
+        return { count: async () => sentBefore };
       }
       throw new Error(`unexpected repository: ${name}`);
     },
@@ -115,11 +133,26 @@ describe('Campus context change log also covers the model-invoked tool path', ()
     expect(result.candidates.map((c: any) => c.id).sort()).toEqual([1, 2, 4]);
   });
 
+  it('"inquire_area" reports the true organization-wide total, flagging campuses outside this integration\'s advisory scope', async () => {
+    const { ctx } = fixture({ allowedCampusIds: [1, 2] });
+    const result: any = await selectActiveCampus(ctx, { intentType: 'inquire_area', queryText: 'danh sách cơ sở' });
+    expect(result.status).toBe('SUGGESTIONS');
+    expect(result.totalActiveCount).toBe(3);
+    expect(result.allowedCount).toBe(2);
+    expect(result.candidates.map((c: any) => [c.id, c.advisoryScope]).sort()).toEqual([
+      [1, 'allowed'],
+      [2, 'allowed'],
+      [4, 'out_of_scope'],
+    ]);
+  });
+
   it('"inquire_area" still narrows to a matching area/name when the phrasing does match one', async () => {
     const { ctx } = fixture({ allowedCampusIds: [1, 2, 4] });
     const result = await selectActiveCampus(ctx, { intentType: 'inquire_area', queryText: 'Bình Lợi Trung' });
     expect(result.status).toBe('SUGGESTIONS');
-    expect(result.candidates).toEqual([{ id: 4, name: 'Bình Lợi Trung', code: 'BINH_LOI' }]);
+    expect(result.candidates).toEqual([
+      { id: 4, name: 'Bình Lợi Trung', code: 'BINH_LOI', advisoryScope: 'allowed' },
+    ]);
   });
 });
 
@@ -140,5 +173,63 @@ describe('get_active_scope_profile', () => {
     });
     expect(result.profile.brand).toMatchObject({ id: 10, status: 'active' });
     expect(result.profile.organization).toMatchObject({ id: 100, status: 'active' });
+  });
+});
+
+describe('Human handoff for an out-of-scope Campus (Task 5)', () => {
+  it('does nothing when the Campus match is not OUT_OF_SCOPE', async () => {
+    const { ctx } = fixture({ allowedCampusIds: [1, 2, 4], sentBefore: 5 });
+    const result = await evaluateHumanHandoff(ctx, { status: 'SELECTED' });
+    expect(result).toEqual({ action: 'NONE' });
+  });
+
+  it('stays silent (handoff only) when the AI has never replied in this conversation before', async () => {
+    const { ctx, contextRow } = fixture({ allowedCampusIds: [1, 2], sentBefore: 0 });
+    const result = await evaluateHumanHandoff(ctx, { status: 'OUT_OF_SCOPE' });
+    expect(result).toEqual({ action: 'SILENT_HANDOFF' });
+    expect(contextRow.awaitingHandoffConfirmation).toBe(false);
+  });
+
+  it('offers the canned handoff reply and marks the context as awaiting confirmation when the AI has replied before', async () => {
+    const { ctx, contextRow } = fixture({ allowedCampusIds: [1, 2], sentBefore: 3 });
+    const result: any = await evaluateHumanHandoff(ctx, { status: 'OUT_OF_SCOPE' });
+    expect(result.action).toBe('OFFER_HANDOFF');
+    expect(typeof result.reply).toBe('string');
+    expect(result.reply.length).toBeGreaterThan(0);
+    expect(contextRow.awaitingHandoffConfirmation).toBe(true);
+  });
+
+  it('leaves an already-awaiting or already-handed-off conversation to the normal agent turn', async () => {
+    const { ctx, contextRow } = fixture({ allowedCampusIds: [1, 2], sentBefore: 3 });
+    contextRow.awaitingHandoffConfirmation = true;
+    const result = await evaluateHumanHandoff(ctx, { status: 'OUT_OF_SCOPE' });
+    expect(result).toEqual({ action: 'NONE' });
+  });
+});
+
+describe('confirm_human_handoff', () => {
+  it('reports NOT_AWAITING and does not mutate context outside a pending offer', async () => {
+    const { ctx, contextRow } = fixture({ allowedCampusIds: [1, 2] });
+    const result = await confirmHumanHandoff(ctx, { decision: 'yes' });
+    expect(result).toEqual({ status: 'NOT_AWAITING' });
+    expect(contextRow.aiHandedOff).toBe(false);
+  });
+
+  it('hands off and clears the pending offer when the customer agrees', async () => {
+    const { ctx, contextRow } = fixture({ allowedCampusIds: [1, 2] });
+    contextRow.awaitingHandoffConfirmation = true;
+    const result = await confirmHumanHandoff(ctx, { decision: 'yes' });
+    expect(result).toEqual({ status: 'HANDED_OFF' });
+    expect(contextRow.awaitingHandoffConfirmation).toBe(false);
+    expect(contextRow.aiHandedOff).toBe(true);
+  });
+
+  it('declines and clears the pending offer without handing off when the customer refuses', async () => {
+    const { ctx, contextRow } = fixture({ allowedCampusIds: [1, 2] });
+    contextRow.awaitingHandoffConfirmation = true;
+    const result = await confirmHumanHandoff(ctx, { decision: 'no' });
+    expect(result).toEqual({ status: 'DECLINED' });
+    expect(contextRow.awaitingHandoffConfirmation).toBe(false);
+    expect(contextRow.aiHandedOff).toBe(false);
   });
 });

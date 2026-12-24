@@ -167,6 +167,16 @@ const routes = defineRootRoutes<AppPluginApplication>(async (app) => {
       if (!context) {
         context = await contextRepository.createOne({ values: { integrationId: integration.id, chatwootConversationId: conversationId, sessionId } });
       }
+      // A human colleague has already taken over this conversation (see
+      // docs/tasks/TASK_05_HUMAN_HANDOFF_OUT_OF_SCOPE.vi.md): never trigger
+      // the AI workflow for it again, so the bot does not talk over them.
+      if (context.aiHandedOff) {
+        await (db.repository('socialEvents') as any).updateOne({
+          filter: { id: eventId },
+          values: { status: 'suppressed_handed_off', outboundStatus: 'suppressed' },
+        });
+        return ctx.json({ data: { accepted: true, duplicate: false, eventId, workflow: { status: 'skipped', reason: 'ai_handed_off' } } });
+      }
       const receipt: any = await workflow.trigger(
         integration.workflowKey,
         {

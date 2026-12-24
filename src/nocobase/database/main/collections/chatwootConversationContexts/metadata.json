@@ -4,6 +4,12 @@
       "activeCampusId": {
         "type": "integer"
       },
+      "aiHandedOff": {
+        "type": "boolean"
+      },
+      "awaitingHandoffConfirmation": {
+        "type": "boolean"
+      },
       "chatwootConversationId": {
         "type": "integer"
       },

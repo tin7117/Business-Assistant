@@ -370,9 +370,26 @@ async function selectActiveCampusCore(
     // the customer's free phrasing ("các cơ sở", "danh sách cơ sở"), which
     // legitimately matches no Campus name/code. Only narrow the in-scope
     // list when the text filter actually matched something; otherwise list
-    // every in-scope Campus rather than reporting none available.
-    const candidates = textMatched.length ? textMatched : campuses;
-    return { status: 'SUGGESTIONS', candidates: candidates.map((c) => ({ id: c.id, name: c.name, code: c.code })) };
+    // the organization's whole active roster (not just the in-scope subset)
+    // with each entry marked allowed/out_of_scope, so a "how many campuses"
+    // question is answered with the true total instead of silently reporting
+    // fewer campuses than the organization actually has.
+    const narrowed = textMatched.length > 0;
+    const { campuses: allActiveCampuses } = narrowed
+      ? { campuses: textMatched }
+      : await resolveInScopeCampuses(db, integration, false);
+    const allowedIds = new Set(campuses.map((c) => scalarId(c.id)));
+    return {
+      status: 'SUGGESTIONS',
+      candidates: allActiveCampuses.map((c) => ({
+        id: c.id,
+        name: c.name,
+        code: c.code,
+        advisoryScope: allowedIds.has(scalarId(c.id)) ? 'allowed' : 'out_of_scope',
+      })),
+      totalActiveCount: allActiveCampuses.length,
+      allowedCount: campuses.length,
+    };
   }
   const candidates = textMatched;
   if (candidates.length !== 1) return { status: candidates.length ? 'AMBIGUOUS' : 'NOT_FOUND', candidates: candidates.map((c) => ({ id: c.id, name: c.name, code: c.code })) };
@@ -455,6 +472,79 @@ export async function autoSelectExplicitCampus(ctx: any, message: string) {
   return selectActiveCampusCore(ctx, { intentType: 'select', queryText: String(selected.name) }, 'auto_explicit', message);
 }
 
+const HANDOFF_OFFER_REPLY =
+  'Dạ em không có thông tin để tư vấn cơ sở này, anh/chị có muốn gặp nhân viên tư vấn không ạ?';
+export const HANDOFF_CONFIRMED_REPLY =
+  'Dạ, thông tin của mình đã được chuyển cho nhân viên tư vấn, anh/chị vui lòng chờ trong giây lát ạ.';
+
+/** Decides what to do, before the agent turn, when `autoSelectExplicitCampus`
+ * just named a real Campus outside this integration's advisory scope. See
+ * docs/tasks/TASK_05_HUMAN_HANDOFF_OUT_OF_SCOPE.vi.md. Deterministic and
+ * code-driven on purpose: whether to stay silent or offer a human depends
+ * only on whether the AI has ever successfully replied in this conversation
+ * before, which is a fact, not something that needs model judgment. */
+export async function evaluateHumanHandoff(
+  ctx: any,
+  autoSelectResult: { status?: string } | null | undefined,
+): Promise<
+  | { action: 'NONE' }
+  | { action: 'SILENT_HANDOFF' }
+  | { action: 'OFFER_HANDOFF'; reply: string }
+> {
+  if (autoSelectResult?.status !== 'OUT_OF_SCOPE') return { action: 'NONE' };
+  const ref = ctx.state?.chatwootContext;
+  const db = ctx.deps.database.connection();
+  if (!ref?.integrationId || !ref?.chatwootConversationId) return { action: 'NONE' };
+  const context = await db.repository('chatwootConversationContexts').findOne({
+    filter: { integrationId: Number(ref.integrationId), chatwootConversationId: Number(ref.chatwootConversationId) },
+    fields: ['id', 'awaitingHandoffConfirmation', 'aiHandedOff'],
+  });
+  // Already mid-confirmation, or already handed off: let the normal agent
+  // turn (with `confirm_human_handoff` available) handle this turn instead.
+  if (context?.awaitingHandoffConfirmation || context?.aiHandedOff) return { action: 'NONE' };
+  const sentBefore = await db.repository('socialEvents').count({
+    filter: { integrationId: Number(ref.integrationId), conversationId: Number(ref.chatwootConversationId), outboundStatus: 'sent' },
+  });
+  if (!sentBefore) return { action: 'SILENT_HANDOFF' };
+  const contextId = scalarId(context?.id);
+  if (contextId !== null) {
+    await db.repository('chatwootConversationContexts').updateOne({
+      filter: { id: contextId },
+      values: { awaitingHandoffConfirmation: true },
+    });
+  }
+  return { action: 'OFFER_HANDOFF', reply: HANDOFF_OFFER_REPLY };
+}
+
+/** Model-facing tool: records the customer's reply to the handoff offer.
+ * Performs no Chatwoot API call itself (that belongs to the workflow layer,
+ * which already owns Chatwoot outbound/secrets) — only the conversation
+ * state transition, exactly like `selectActiveCampus` only ever writes
+ * `chatwootConversationContexts`. */
+export async function confirmHumanHandoff(ctx: any, { decision }: { decision: 'yes' | 'no' }) {
+  const ref = ctx.state?.chatwootContext;
+  const db = ctx.deps.database.connection();
+  if (!ref?.integrationId || !ref?.chatwootConversationId) return { status: 'CONTEXT_UNAVAILABLE' };
+  const context = await db.repository('chatwootConversationContexts').findOne({
+    filter: { integrationId: Number(ref.integrationId), chatwootConversationId: Number(ref.chatwootConversationId) },
+    fields: ['id', 'awaitingHandoffConfirmation'],
+  });
+  const contextId = scalarId(context?.id);
+  if (contextId === null || !context?.awaitingHandoffConfirmation) return { status: 'NOT_AWAITING' };
+  if (decision === 'yes') {
+    await db.repository('chatwootConversationContexts').updateOne({
+      filter: { id: contextId },
+      values: { awaitingHandoffConfirmation: false, aiHandedOff: true },
+    });
+    return { status: 'HANDED_OFF' };
+  }
+  await db.repository('chatwootConversationContexts').updateOne({
+    filter: { id: contextId },
+    values: { awaitingHandoffConfirmation: false },
+  });
+  return { status: 'DECLINED' };
+}
+
 const searchTool = defineTools({
   scope: 'SPECIFIED',
   execution: 'backend',
@@ -488,12 +578,27 @@ const profileTool = defineTools({
   },
   dependencies: { database: databaseManagerToken }, invoke: getActiveScopeProfile,
 });
+const confirmHandoffTool = defineTools({
+  scope: 'SPECIFIED', execution: 'backend', defaultPermission: 'ALLOW',
+  introduction: {
+    title: 'Confirm human handoff',
+    about: 'Call only when the previous turn offered to connect the customer with a human colleague and this turn is their reply to that offer.',
+  },
+  definition: {
+    name: 'confirm_human_handoff',
+    description:
+      "Records the customer's decision about the human-handoff offer made last turn. Call with decision 'yes' only when the customer's reply clearly agrees to talk to a human colleague; 'no' only when they clearly decline. If this turn's reply does not address that offer at all, do not call this tool.",
+    schema: z.object({ decision: z.enum(['yes', 'no']) }),
+  },
+  dependencies: { database: databaseManagerToken }, invoke: confirmHumanHandoff,
+});
 
 class KnowledgeResources extends AIResourceRegistrar {
   protected async registerTools(manager: any) {
     await manager.registerTools(searchTool);
     await manager.registerTools(selectTool);
     await manager.registerTools(profileTool);
+    await manager.registerTools(confirmHandoffTool);
   }
   protected async registerAIEmployees(_manager: any) {
     /* Native Employee configuration remains authoritative. */

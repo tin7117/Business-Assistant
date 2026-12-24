@@ -209,6 +209,17 @@
         "nativeTypeSchema": "pg_catalog",
         "nullable": true,
         "ordinalPosition": 16
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "handoff_team_id",
+        "dataType": "integer",
+        "integerBits": 32,
+        "nativeType": "integer",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 17,
+        "unsigned": false
       }
     ],
     "foreignKeys": [],

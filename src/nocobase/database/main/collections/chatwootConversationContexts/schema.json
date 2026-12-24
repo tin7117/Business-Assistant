@@ -64,6 +64,32 @@
         "nullable": true,
         "ordinalPosition": 5,
         "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "awaiting_handoff_confirmation",
+        "dataType": "boolean",
+        "default": {
+          "expression": "false",
+          "value": false
+        },
+        "nativeType": "boolean",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 6
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "ai_handed_off",
+        "dataType": "boolean",
+        "default": {
+          "expression": "false",
+          "value": false
+        },
+        "nativeType": "boolean",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 7
       }
     ],
     "foreignKeys": [],

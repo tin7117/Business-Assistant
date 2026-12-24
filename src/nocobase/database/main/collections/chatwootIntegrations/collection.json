@@ -255,6 +255,19 @@
         "name": "allowedCampusIds",
         "nullable": true,
         "type": "json"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "integerBits": 32,
+          "nativeType": "integer",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "integer"
+        },
+        "name": "handoffTeamId",
+        "nullable": true,
+        "type": "integer",
+        "unsigned": false
       }
     ],
     "indexes": [],

@@ -1,4 +1,41 @@
 import { createDecipheriv, createHash } from 'node:crypto';
+import { basename, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+/** Where this very module was actually loaded from, not an assumed mount
+ * path: a deployed runtime loads a Workflow Artifact from
+ * `<deploymentRoot>/storage/workflows/<key>/<hash>/...` (storage is a
+ * sibling of `dist/`, not nested under it — see the production Dockerfile's
+ * own comment: "the runtime takes the directory above `dist` as its
+ * deployment root, so storage resolves to `/app/storage`"). Walking up
+ * ancestor directories for `node_modules`, which a bare specifier import
+ * does, therefore never reaches the framework's packages from here; they
+ * only exist at `<deploymentRoot>/dist/node_modules`. Deriving that root
+ * from the loaded file's own location keeps this independent of any one
+ * container layout (`/app`), unlike hardcoding that path. */
+function resolveDeploymentRoot(): string | null {
+  let dir = dirname(fileURLToPath(import.meta.url));
+  for (let depth = 0; depth < 32; depth += 1) {
+    if (basename(dir) === 'storage') return dirname(dir);
+    const parent = dirname(dir);
+    if (parent === dir) return null;
+    dir = parent;
+  }
+  return null;
+}
+const deploymentRoot = resolveDeploymentRoot();
+/** Tries the deployed Artifact's own `dist/node_modules` first (the only
+ * path that resolves in a deployment where storage is not an ancestor of
+ * the framework's packages), then falls back to a plain specifier, which
+ * resolves normally in development (source-mounted, nothing under
+ * `storage/` yet) and in any layout where ordinary ancestor resolution
+ * already works. */
+function resolveRuntimeImport(packageName: string, compiledEntryPath: string, sourceSpecifier: string) {
+  const direct = deploymentRoot
+    ? import(`${deploymentRoot}/dist/node_modules/${packageName}/${compiledEntryPath}`)
+    : Promise.reject(new Error('No deployment root was found above this module'));
+  return direct.catch(() => import(sourceSpecifier));
+}
 
 function decryptSecret(value: string) {
   const [ivText, tagText, dataText] = String(value).split('.');
@@ -39,7 +76,6 @@ export async function run(
   },
   options: any,
 ): Promise<{ reply: string }> {
-  const runtimeImport = (specifier: string) => import(specifier);
   const unwrap = (value: any) => {
     let current = value;
     for (let depth = 0; depth < 4 && current && typeof current === 'object'; depth += 1) {
@@ -65,24 +101,19 @@ export async function run(
   const integrationId = requiredString('integrationId', integrationInput);
   const sessionValue = requiredString('sessionId', sessionInput);
   const conversationId = requiredString('chatwootConversationId', conversationInput);
-  // Workflow source handlers execute from application storage, outside the
-  // package's node_modules resolution tree. Resolve the installed runtime
-  // export explicitly, with a source/dev fallback for local execution.
-  const aiEmployee = await runtimeImport(
-    '/app/dist/node_modules/@nocobase/app-plugin-ai-employee/dist/server/index.js',
-  ).catch(() => import('@nocobase/app-plugin-ai-employee/server'));
-  const aiEmployeeServer = await runtimeImport(
-    '/app/dist/node_modules/@nocobase/app-plugin-ai-employee/dist/server/index.js',
-  ).catch(() => import('@nocobase/app-plugin-ai-employee/server'));
+  const aiEmployee = await resolveRuntimeImport(
+    '@nocobase/app-plugin-ai-employee',
+    'dist/server/index.js',
+    '@nocobase/app-plugin-ai-employee/server',
+  );
+  const aiEmployeeServer = aiEmployee;
   const factory: any = options.services.resolve(
     aiEmployee.agentServiceFactoryToken,
   );
   const conversations: any = options.services.resolve(
     aiEmployee.aiConversationsManagerToken,
   );
-  const database = await runtimeImport(
-    '/app/dist/node_modules/@nocobase/db/dist/src/index.js',
-  ).catch(() => import('@nocobase/db'));
+  const database = await resolveRuntimeImport('@nocobase/db', 'dist/src/index.js', '@nocobase/db');
   const db: any = options.services
     .resolve(database.databaseManagerToken)
     .connection();
@@ -144,19 +175,78 @@ export async function run(
       conversation = created;
       await persist({ sessionId });
     }
+    const knowledgeTools: any = await resolveRuntimeImport(
+      '@business-assistant/app-plugin-knowledge-tools',
+      'dist/server/index.js',
+      '@business-assistant/app-plugin-knowledge-tools/server',
+    );
+    const chatwootBridge: any = await resolveRuntimeImport(
+      '@business-assistant/app-plugin-chatwoot-bridge',
+      'dist/server/index.js',
+      '@business-assistant/app-plugin-chatwoot-bridge/server',
+    );
+    const toolCtx = {
+      actor: { ...principal, id: principalId, roles: principalRoles, type: 'user' },
+      state: { sessionId, eventId, chatwootContext: { integrationId, chatwootConversationId: conversationId } },
+      deps: { database: { connection: () => db } },
+    };
     // Resolve an explicit unique Campus mention through the same controlled
     // select_active_campus write path before the agent turn. General queries
     // and ambiguous mentions remain non-mutating.
-    const knowledgeTools: any = await runtimeImport(
-      '/app/dist/node_modules/@business-assistant/app-plugin-knowledge-tools/dist/server/index.js',
-    ).catch(() => import('@business-assistant/app-plugin-knowledge-tools/server'));
-    if (knowledgeTools?.autoSelectExplicitCampus) {
-      await knowledgeTools.autoSelectExplicitCampus({
-        actor: { ...principal, id: principalId, roles: principalRoles, type: 'user' },
-        state: { sessionId, eventId, chatwootContext: { integrationId, chatwootConversationId: conversationId } },
-        deps: { database: { connection: () => db } },
-      }, String(contentInput ?? ''));
+    const autoSelectResult = knowledgeTools?.autoSelectExplicitCampus
+      ? await knowledgeTools.autoSelectExplicitCampus(toolCtx, String(contentInput ?? ''))
+      : null;
+    // A real Campus named outside this integration's advisory scope: decide
+    // whether to stay silent (handoff only) or offer a human colleague,
+    // before any agent turn runs. See
+    // docs/tasks/TASK_05_HUMAN_HANDOFF_OUT_OF_SCOPE.vi.md.
+    const handoffDecision = knowledgeTools?.evaluateHumanHandoff
+      ? await knowledgeTools.evaluateHumanHandoff(toolCtx, autoSelectResult)
+      : { action: 'NONE' as const };
+    const integrationForHandoff: any = await repoFindOne(
+      'integration',
+      db.repository('chatwootIntegrations'),
+      { id: Number(integrationId) },
+    );
+    if (handoffDecision.action === 'SILENT_HANDOFF') {
+      if (integrationForHandoff?.enabled && integrationForHandoff.chatwootApiTokenEncrypted && process.env.R3C_OUTBOUND_DISABLED !== '1') {
+        await chatwootBridge?.performChatwootHandoff?.(integrationForHandoff, {
+          accountId: integrationForHandoff.chatwootAccountId,
+          conversationId,
+        });
+      }
+      await persist({ status: 'handed_off', outboundStatus: 'suppressed', processedAt: new Date() });
+      return { reply: '' };
     }
+    if (handoffDecision.action === 'OFFER_HANDOFF') {
+      await persist({
+        aiResponse: handoffDecision.reply,
+        status: 'completed',
+        outboundStatus: process.env.R3C_OUTBOUND_DISABLED === '1' ? 'disabled' : 'sent',
+        processedAt: new Date(),
+      });
+      if (process.env.R3C_OUTBOUND_DISABLED !== '1' && integrationForHandoff?.chatwootApiTokenEncrypted) {
+        await fetch(
+          `${String(integrationForHandoff.chatwootBaseUrl).replace(/\/$/, '')}/api/v1/accounts/${integrationForHandoff.chatwootAccountId}/conversations/${conversationId}/messages`,
+          {
+            method: 'POST',
+            headers: {
+              api_access_token: decryptSecret(integrationForHandoff.chatwootApiTokenEncrypted),
+              'content-type': 'application/json',
+            },
+            body: JSON.stringify({ content: handoffDecision.reply, message_type: 'outgoing', private: false }),
+          },
+        );
+      }
+      return { reply: handoffDecision.reply };
+    }
+    // Personal data the customer typed (phone numbers, emails) never reaches
+    // the LLM provider or the persisted conversation history: it is replaced
+    // by a shortcode here, and restored only in the final outbound reply.
+    // See docs/tasks/TASK_06_PII_SHORTCODE_REDACTION.vi.md.
+    const { redacted: redactedContent, tokens: piiTokens } = chatwootBridge?.redactPii
+      ? chatwootBridge.redactPii(String(contentInput ?? ''))
+      : { redacted: String(contentInput ?? ''), tokens: new Map<string, string>() };
     const agent = await factory.createAIEmployee({
       username: String(employeeInput ?? ''),
       from: 'main-agent',
@@ -186,12 +276,12 @@ export async function run(
     }
     const result = await agent.invoke({
       userMessages: [
-        { role: 'user', content: { type: 'text', content: String(contentInput ?? '') } },
+        { role: 'user', content: { type: 'text', content: redactedContent } },
       ],
     });
     const message: any = result?.message;
     const rawContent: any = message?.content ?? result?.content ?? message;
-    const content =
+    const rawReply =
       typeof rawContent === 'string'
         ? rawContent
         : typeof rawContent?.content === 'string'
@@ -205,6 +295,37 @@ export async function run(
                 )
                 .join('')
             : JSON.stringify(rawContent ?? '');
+    let content = chatwootBridge?.rehydratePii
+      ? chatwootBridge.rehydratePii(rawReply, piiTokens)
+      : rawReply;
+    // The agent turn above may have called `confirm_human_handoff`. Re-read
+    // the context it writes to rather than inspecting tool-call results: the
+    // reply the customer actually receives must be the fixed, scripted
+    // confirmation, not the model's own phrasing, and a confirmed handoff
+    // still needs its Chatwoot-side effect, which the tool itself never
+    // performs. If the offer went unanswered, this turn is the one chance to
+    // clear it — it is never carried forward another turn. See
+    // docs/tasks/TASK_05_HUMAN_HANDOFF_OUT_OF_SCOPE.vi.md.
+    const postTurnContext: any = await repoFindOne(
+      'conversation context',
+      db.repository('chatwootConversationContexts'),
+      { integrationId: Number(integrationId), chatwootConversationId: Number(conversationId) },
+      ['id', 'awaitingHandoffConfirmation', 'aiHandedOff'],
+    );
+    if (postTurnContext?.aiHandedOff) {
+      content = knowledgeTools?.HANDOFF_CONFIRMED_REPLY ?? content;
+      if (integrationForHandoff?.enabled && integrationForHandoff.chatwootApiTokenEncrypted && process.env.R3C_OUTBOUND_DISABLED !== '1') {
+        await chatwootBridge?.performChatwootHandoff?.(integrationForHandoff, {
+          accountId: integrationForHandoff.chatwootAccountId,
+          conversationId,
+        });
+      }
+    } else if (postTurnContext?.awaitingHandoffConfirmation) {
+      await db.repository('chatwootConversationContexts').updateOne({
+        filter: { id: postTurnContext.id },
+        values: { awaitingHandoffConfirmation: false },
+      });
+    }
     const event: any = await repoFindOne('social event', db.repository('socialEvents'), { id: eventId });
     const integration: any = event
       ? await repoFindOne('integration', db.repository('chatwootIntegrations'), { id: event.integrationId })

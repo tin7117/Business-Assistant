@@ -69,6 +69,6 @@
   "dialect": "postgres",
   "formatVersion": 1,
   "generated": true,
-  "migrationHead": "202612240001_add_campus_context_history",
+  "migrationHead": "202612250001_add_human_handoff_state",
   "schemaManagement": "managed"
 }

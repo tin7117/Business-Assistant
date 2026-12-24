@@ -98,6 +98,32 @@
         "nullable": true,
         "type": "integer",
         "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "defaultExpression": "false",
+          "nativeType": "boolean",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "boolean"
+        },
+        "defaultValue": false,
+        "name": "awaitingHandoffConfirmation",
+        "nullable": false,
+        "type": "boolean"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "defaultExpression": "false",
+          "nativeType": "boolean",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "boolean"
+        },
+        "defaultValue": false,
+        "name": "aiHandedOff",
+        "nullable": false,
+        "type": "boolean"
       }
     ],
     "indexes": [
