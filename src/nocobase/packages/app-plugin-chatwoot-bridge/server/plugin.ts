@@ -272,6 +272,7 @@ const integrationManagement = defineApiRoutes<AppPluginApplication>(
         organizationId: body.organizationId == null || body.organizationId === '' ? null : Number(body.organizationId),
         brandId: body.brandId == null || body.brandId === '' ? null : Number(body.brandId),
         allowedCampusIds: body.allowedCampusIds == null || body.allowedCampusIds === '' ? null : (Array.isArray(body.allowedCampusIds) ? body.allowedCampusIds.map(Number) : String(body.allowedCampusIds).split(',').map((v) => Number(v.trim())).filter(Number.isSafeInteger)),
+        handoffTeamId: body.handoffTeamId == null || body.handoffTeamId === '' ? null : Number(body.handoffTeamId),
         chatwootApiTokenEncrypted: body.chatwootApiToken
           ? encryptSecret(String(body.chatwootApiToken))
           : undefined,
@@ -294,6 +295,8 @@ const integrationManagement = defineApiRoutes<AppPluginApplication>(
       if (values.brandId !== undefined) values.brandId = values.brandId === '' ? null : Number(values.brandId);
       if (values.allowedCampusIds !== undefined)
         values.allowedCampusIds = values.allowedCampusIds === '' ? null : (Array.isArray(values.allowedCampusIds) ? values.allowedCampusIds.map(Number) : String(values.allowedCampusIds).split(',').map((v) => Number(v.trim())).filter(Number.isSafeInteger));
+      if (values.handoffTeamId !== undefined)
+        values.handoffTeamId = values.handoffTeamId === '' ? null : Number(values.handoffTeamId);
       if (values.chatwootApiToken)
         values.chatwootApiTokenEncrypted = encryptSecret(
           String(values.chatwootApiToken),

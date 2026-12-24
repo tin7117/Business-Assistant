@@ -46,6 +46,15 @@ Note gốc: "có 6 cơ sở active, được phép tư vấn 5 cơ sở, lúc n�
 
 ## Mở (cần user xác nhận trước khi code)
 
-- Chatwoot team/agent cụ thể nào sẽ nhận handoff (giá trị `handoffTeamId` thực tế cho integration hiện có) — hiện chưa có field này, cần user cung cấp id team đích.
 - Có cần cơ chế thủ công để nhân viên "trả lại AI" một conversation đã `aiHandedOff = true` hay không, và nếu có thì ai được phép làm (role nào) — task này chưa thiết kế UI/endpoint đó.
 - Xác nhận đúng path/payload API Chatwoot (`toggle_status`, `assignments`, `labels`) theo version Chatwoot đang chạy trong `docker-compose` của dự án trước khi code thật.
+
+## Quyết định (2026-12-25): không cấu hình `handoffTeamId` thì vẫn tiến hành handoff
+
+Đã hỏi user: nếu một integration không cấu hình `handoffTeamId`, có nên vẫn tiến hành handoff (chỉ `toggle_status -> open`, không assign ai) hay chặn lại/báo lỗi? User chốt: **vẫn tiến hành như hiện tại (không chặn)**, với lý do và hệ quả được user nêu rõ, ghi lại nguyên văn để không ai hiểu nhầm là một thiếu sót kỹ thuật:
+
+- Rủi ro "handoff mà không ai bên Chatwoot phụ trách" (conversation chỉ nằm trong hàng đợi "chưa ai nhận", không có notification nào được gửi) **không thuộc trách nhiệm xử lý của hệ thống này** — đây là lựa chọn vận hành có chủ đích của user, không phải lỗi bỏ sót.
+- Khách hàng có thể đang theo dõi/trao đổi trên các hệ thống khác của họ, không nhất thiết 100% qua Chatwoot — nên việc "im lặng" phía AI khi đã handoff không đồng nghĩa khách hàng mất liên lạc hoàn toàn.
+- Hệ quả: `handoffTeamId` chỉ nên được xem là một *cải thiện độ tin cậy* (khi cấu hình, nhân viên nhận được thông báo chủ động), không phải điều kiện bắt buộc để handoff "hợp lệ".
+
+**Đã thêm UI cấu hình** `handoffTeamId` ngay trong trang quản trị Chatwoot Integrations (`client/integration-page.tsx`, field "Handoff Chatwoot Team ID (optional)"), cùng coercion số ở 2 handler `chatwootBridge:integrationCreate`/`integrationUpdate` (`server/plugin.ts`) — không cần sửa gì ở `performChatwootHandoff` (logic fallback giữ nguyên như đã viết).

@@ -34,6 +34,7 @@ const fields = [
   ['executionPrincipalRef', 'Execution principal reference'],
   ['workflowKey', 'Workflow key'],
   ['chatwootBaseUrl', 'Chatwoot base URL'],
+  ['handoffTeamId', 'Handoff Chatwoot Team ID (optional)'],
 ] as const;
 const editableKeys = [
   ...fields.map(([key]) => key),
