@@ -208,16 +208,13 @@ export async function run(
       db.repository('chatwootIntegrations'),
       { id: Number(integrationId) },
     );
-    if (handoffDecision.action === 'SILENT_HANDOFF') {
-      if (integrationForHandoff?.enabled && integrationForHandoff.chatwootApiTokenEncrypted && process.env.R3C_OUTBOUND_DISABLED !== '1') {
-        await chatwootBridge?.performChatwootHandoff?.(integrationForHandoff, {
-          accountId: integrationForHandoff.chatwootAccountId,
-          conversationId,
-        });
-      }
-      await persist({ status: 'handed_off', outboundStatus: 'suppressed', processedAt: new Date() });
-      return { reply: '' };
-    }
+    // SILENT_HANDOFF is deliberately not short-circuited here: `evaluateHumanHandoff`
+    // already recorded `pendingSilentHandoff` on the context, and the agent turn still
+    // runs below so the customer's inbound message and the model's own tool trace stay
+    // visible in the AI Employee's conversation history. The post-turn
+    // `pendingSilentHandoff` block further down performs the actual suppression and
+    // handoff after the turn completes. See
+    // docs/tasks/TASK_05_HUMAN_HANDOFF_OUT_OF_SCOPE.vi.md.
     if (handoffDecision.action === 'OFFER_HANDOFF') {
       await persist({
         aiResponse: handoffDecision.reply,
@@ -327,10 +324,10 @@ export async function run(
       ['id', 'awaitingHandoffConfirmation', 'aiHandedOff', 'pendingSilentHandoff'],
     );
     if (postTurnContext?.pendingSilentHandoff) {
-      // `offer_human_handoff` determined this is the first reply this
-      // conversation would ever send: same rule as the pre-turn
-      // SILENT_HANDOFF branch above — hand off without sending the model's
-      // own "no information" text at all.
+      // Set by `evaluateHumanHandoff` (out-of-scope Campus) or
+      // `offer_human_handoff` (unknown topic) when this would be the first
+      // reply this conversation ever sends: hand off without sending the
+      // model's own "no information" text at all.
       await db.repository('chatwootConversationContexts').updateOne({
         filter: { id: postTurnContext.id },
         values: { pendingSilentHandoff: false },

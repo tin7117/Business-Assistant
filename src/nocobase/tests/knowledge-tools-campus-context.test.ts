@@ -219,11 +219,12 @@ describe('Human handoff for an out-of-scope Campus (Task 5)', () => {
     expect(result).toEqual({ action: 'NONE' });
   });
 
-  it('stays silent (handoff only) when the AI has never replied in this conversation before', async () => {
+  it('stays silent (handoff only) when the AI has never replied in this conversation before, and marks the context so the agent turn still runs but its reply is suppressed', async () => {
     const { ctx, contextRow } = fixture({ allowedCampusIds: [1, 2], sentBefore: 0 });
     const result = await evaluateHumanHandoff(ctx, { status: 'OUT_OF_SCOPE' });
     expect(result).toEqual({ action: 'SILENT_HANDOFF' });
     expect(contextRow.awaitingHandoffConfirmation).toBe(false);
+    expect(contextRow.pendingSilentHandoff).toBe(true);
   });
 
   it('offers the canned handoff reply and marks the context as awaiting confirmation when the AI has replied before', async () => {

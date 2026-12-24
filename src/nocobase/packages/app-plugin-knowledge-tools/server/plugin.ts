@@ -512,8 +512,23 @@ export async function evaluateHumanHandoff(
   const sentBefore = await db.repository('socialEvents').count({
     filter: { integrationId: Number(ref.integrationId), conversationId: Number(ref.chatwootConversationId), outboundStatus: 'sent' },
   });
-  if (!sentBefore) return { action: 'SILENT_HANDOFF' };
   const contextId = scalarId(context?.id);
+  if (!sentBefore) {
+    // The decision to go silent is deterministic and made here, before the
+    // agent turn — but the turn itself still runs (see execute.ts, which no
+    // longer short-circuits on this action): only the outbound reply is
+    // suppressed afterward, via this flag, the same way `offerHumanHandoff`
+    // does for an unrecognized Campus. This keeps the customer's inbound
+    // message and the model's own tool trace visible in the AI Employee's
+    // conversation history instead of leaving it completely empty.
+    if (contextId !== null) {
+      await db.repository('chatwootConversationContexts').updateOne({
+        filter: { id: contextId },
+        values: { pendingSilentHandoff: true },
+      });
+    }
+    return { action: 'SILENT_HANDOFF' };
+  }
   if (contextId !== null) {
     await db.repository('chatwootConversationContexts').updateOne({
       filter: { id: contextId },
