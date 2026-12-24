@@ -90,6 +90,19 @@
         "nativeTypeSchema": "pg_catalog",
         "nullable": false,
         "ordinalPosition": 7
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "pending_silent_handoff",
+        "dataType": "boolean",
+        "default": {
+          "expression": "false",
+          "value": false
+        },
+        "nativeType": "boolean",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 8
       }
     ],
     "foreignKeys": [],

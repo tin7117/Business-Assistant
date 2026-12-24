@@ -52,6 +52,7 @@ function fixture({
     activeCampusId: 1,
     awaitingHandoffConfirmation: false,
     aiHandedOff: false,
+    pendingSilentHandoff: false,
   };
   const changeLog: any[] = [];
 
@@ -253,15 +254,24 @@ describe('confirm_human_handoff', () => {
 });
 
 describe('offer_human_handoff (model-initiated, for an unanswerable question with no OUT_OF_SCOPE Campus)', () => {
-  it('marks the conversation as awaiting confirmation', async () => {
-    const { ctx, contextRow } = fixture({ allowedCampusIds: [1, 2] });
+  it('goes silent, not offer-and-wait, when the AI has never replied in this conversation before (mirrors evaluateHumanHandoff)', async () => {
+    const { ctx, contextRow } = fixture({ allowedCampusIds: [1, 2], sentBefore: 0 });
+    const result = await offerHumanHandoff(ctx);
+    expect(result).toEqual({ status: 'SILENT' });
+    expect(contextRow.pendingSilentHandoff).toBe(true);
+    expect(contextRow.awaitingHandoffConfirmation).toBe(false);
+  });
+
+  it('marks the conversation as awaiting confirmation when the AI has replied before', async () => {
+    const { ctx, contextRow } = fixture({ allowedCampusIds: [1, 2], sentBefore: 3 });
     const result = await offerHumanHandoff(ctx);
     expect(result).toEqual({ status: 'OFFERED' });
     expect(contextRow.awaitingHandoffConfirmation).toBe(true);
+    expect(contextRow.pendingSilentHandoff).toBe(false);
   });
 
   it('is a no-op when already awaiting confirmation', async () => {
-    const { ctx, contextRow } = fixture({ allowedCampusIds: [1, 2] });
+    const { ctx, contextRow } = fixture({ allowedCampusIds: [1, 2], sentBefore: 3 });
     contextRow.awaitingHandoffConfirmation = true;
     const result = await offerHumanHandoff(ctx);
     expect(result).toEqual({ status: 'OFFERED' });
@@ -269,7 +279,7 @@ describe('offer_human_handoff (model-initiated, for an unanswerable question wit
   });
 
   it('refuses to reopen an already-handed-off conversation', async () => {
-    const { ctx, contextRow } = fixture({ allowedCampusIds: [1, 2] });
+    const { ctx, contextRow } = fixture({ allowedCampusIds: [1, 2], sentBefore: 3 });
     contextRow.aiHandedOff = true;
     const result = await offerHumanHandoff(ctx);
     expect(result).toEqual({ status: 'ALREADY_HANDED_OFF' });

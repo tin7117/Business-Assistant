@@ -311,20 +311,39 @@ export async function run(
     let content = chatwootBridge?.rehydratePii
       ? chatwootBridge.rehydratePii(rawReply, piiTokens)
       : rawReply;
-    // The agent turn above may have called `confirm_human_handoff`. Re-read
-    // the context it writes to rather than inspecting tool-call results: the
-    // reply the customer actually receives must be the fixed, scripted
-    // confirmation, not the model's own phrasing, and a confirmed handoff
-    // still needs its Chatwoot-side effect, which the tool itself never
-    // performs. If the offer went unanswered, this turn is the one chance to
+    // The agent turn above may have called `confirm_human_handoff` or
+    // `offer_human_handoff`. Re-read the context those write to rather than
+    // inspecting tool-call results: the reply the customer actually
+    // receives must be the fixed, scripted confirmation (or no reply at
+    // all), not the model's own phrasing, and a confirmed/silent handoff
+    // still needs its Chatwoot-side effect, which neither tool performs
+    // itself. If an offer went unanswered, this turn is the one chance to
     // clear it — it is never carried forward another turn. See
     // docs/tasks/TASK_05_HUMAN_HANDOFF_OUT_OF_SCOPE.vi.md.
     const postTurnContext: any = await repoFindOne(
       'conversation context',
       db.repository('chatwootConversationContexts'),
       { integrationId: Number(integrationId), chatwootConversationId: Number(conversationId) },
-      ['id', 'awaitingHandoffConfirmation', 'aiHandedOff'],
+      ['id', 'awaitingHandoffConfirmation', 'aiHandedOff', 'pendingSilentHandoff'],
     );
+    if (postTurnContext?.pendingSilentHandoff) {
+      // `offer_human_handoff` determined this is the first reply this
+      // conversation would ever send: same rule as the pre-turn
+      // SILENT_HANDOFF branch above — hand off without sending the model's
+      // own "no information" text at all.
+      await db.repository('chatwootConversationContexts').updateOne({
+        filter: { id: postTurnContext.id },
+        values: { pendingSilentHandoff: false },
+      });
+      if (integrationForHandoff?.enabled && integrationForHandoff.chatwootApiTokenEncrypted && process.env.R3C_OUTBOUND_DISABLED !== '1') {
+        await chatwootBridge?.performChatwootHandoff?.(integrationForHandoff, {
+          accountId: integrationForHandoff.chatwootAccountId,
+          conversationId,
+        });
+      }
+      await persist({ status: 'handed_off', outboundStatus: 'suppressed', processedAt: new Date() });
+      return { reply: '' };
+    }
     if (postTurnContext?.aiHandedOff) {
       content = knowledgeTools?.HANDOFF_CONFIRMED_REPLY ?? content;
       if (integrationForHandoff?.enabled && integrationForHandoff.chatwootApiTokenEncrypted && process.env.R3C_OUTBOUND_DISABLED !== '1') {

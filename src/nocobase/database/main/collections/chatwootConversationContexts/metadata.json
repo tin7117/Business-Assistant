@@ -19,6 +19,9 @@
       "integrationId": {
         "type": "integer"
       },
+      "pendingSilentHandoff": {
+        "type": "boolean"
+      },
       "sessionId": {
         "type": "string"
       }

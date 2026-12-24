@@ -558,9 +558,16 @@ export async function confirmHumanHandoff(ctx: any, { decision }: { decision: 'y
  * docs/tasks/TASK_05_HUMAN_HANDOFF_OUT_OF_SCOPE.vi.md. Whether the current
  * question is answerable at all is left entirely to the model (no hardcoded
  * keyword list could tell "a real but unknown place" apart from an ordinary
- * question); this tool only persists the resulting state so the customer's
- * next reply is correctly interpreted by `confirm_human_handoff`. Idempotent
- * and a no-op once already awaiting or already handed off. */
+ * question); this tool only persists the resulting state. Idempotent and a
+ * no-op once already awaiting or already handed off.
+ *
+ * Mirrors `evaluateHumanHandoff`'s own rule, deterministically: if the AI
+ * has never successfully sent a message in this conversation before, there
+ * is no rapport to preserve by asking first — hand off straight to a human,
+ * silently (`status: 'SILENT'`, read by `execute.ts` to suppress the
+ * model's own reply this turn), exactly like the OUT_OF_SCOPE case. Only
+ * once at least one message has gone out does this offer-and-wait
+ * (`status: 'OFFERED'`), same as `evaluateHumanHandoff`. */
 export async function offerHumanHandoff(ctx: any) {
   const ref = ctx.state?.chatwootContext;
   const db = ctx.deps.database.connection();
@@ -572,12 +579,21 @@ export async function offerHumanHandoff(ctx: any) {
   const contextId = scalarId(context?.id);
   if (contextId === null) return { status: 'CONTEXT_UNAVAILABLE' };
   if (context?.aiHandedOff) return { status: 'ALREADY_HANDED_OFF' };
-  if (!context?.awaitingHandoffConfirmation) {
+  if (context?.awaitingHandoffConfirmation) return { status: 'OFFERED' };
+  const sentBefore = await db.repository('socialEvents').count({
+    filter: { integrationId: Number(ref.integrationId), conversationId: Number(ref.chatwootConversationId), outboundStatus: 'sent' },
+  });
+  if (!sentBefore) {
     await db.repository('chatwootConversationContexts').updateOne({
       filter: { id: contextId },
-      values: { awaitingHandoffConfirmation: true },
+      values: { pendingSilentHandoff: true },
     });
+    return { status: 'SILENT' };
   }
+  await db.repository('chatwootConversationContexts').updateOne({
+    filter: { id: contextId },
+    values: { awaitingHandoffConfirmation: true },
+  });
   return { status: 'OFFERED' };
 }
 

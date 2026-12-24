@@ -69,6 +69,6 @@
   "dialect": "postgres",
   "formatVersion": 1,
   "generated": true,
-  "migrationHead": "202612250001_add_human_handoff_state",
+  "migrationHead": "202612250002_add_pending_silent_handoff",
   "schemaManagement": "managed"
 }
