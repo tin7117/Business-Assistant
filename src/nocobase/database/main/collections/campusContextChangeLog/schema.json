@@ -1,0 +1,179 @@
+{
+  "formatVersion": 1,
+  "name": "campusContextChangeLog",
+  "physical": {
+    "checkConstraints": [],
+    "columns": [
+      {
+        "autoIncrement": true,
+        "columnName": "id",
+        "dataType": "integer",
+        "default": {
+          "expression": "nextval('campus_context_change_log_id_seq'::regclass)"
+        },
+        "integerBits": 32,
+        "nativeType": "integer",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 1,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "context_id",
+        "dataType": "integer",
+        "integerBits": 32,
+        "nativeType": "integer",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 2,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "event_id",
+        "dataType": "integer",
+        "integerBits": 32,
+        "nativeType": "integer",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 3,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "old_campus_id",
+        "dataType": "integer",
+        "integerBits": 32,
+        "nativeType": "integer",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 4,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "new_campus_id",
+        "dataType": "integer",
+        "integerBits": 32,
+        "nativeType": "integer",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 5,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "source",
+        "dataType": "string",
+        "length": 32,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(32)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 6
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "matched_text",
+        "dataType": "text",
+        "nativeType": "text",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 7
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "created_at",
+        "dataType": "datetime",
+        "default": {
+          "expression": "'2026-12-24 16:20:13.225551'::timestamp without time zone",
+          "value": "2026-12-24 16:20:13.225551"
+        },
+        "fractionalSecondsPrecision": 3,
+        "nativeType": "timestamp(3) without time zone",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 8
+      }
+    ],
+    "foreignKeys": [
+      {
+        "columns": [
+          "context_id"
+        ],
+        "deferrable": false,
+        "initiallyDeferred": false,
+        "name": "fk_campus_context_change_log_context",
+        "onDelete": "noAction",
+        "onUpdate": "noAction",
+        "referencedCollection": {
+          "schema": "public",
+          "tableName": "chatwoot_conversation_contexts"
+        },
+        "referencedColumns": [
+          "id"
+        ]
+      }
+    ],
+    "indexes": [
+      {
+        "backsConstraint": {
+          "kind": "primaryKey",
+          "name": "campus_context_change_log_pkey"
+        },
+        "keys": [
+          {
+            "columnName": "id",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "campus_context_change_log_pkey",
+        "unique": true
+      },
+      {
+        "keys": [
+          {
+            "columnName": "context_id",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_campus_context_change_log_context",
+        "unique": false
+      }
+    ],
+    "inspection": {
+      "aspects": {
+        "checkConstraints": "complete",
+        "columns": "complete",
+        "comments": "complete",
+        "foreignKeys": "complete",
+        "indexes": "complete",
+        "primaryKey": "complete",
+        "uniqueConstraints": "complete",
+        "viewDefinition": "complete"
+      },
+      "warnings": []
+    },
+    "kind": "table",
+    "primaryKey": {
+      "columns": [
+        "id"
+      ],
+      "name": "campus_context_change_log_pkey"
+    },
+    "schema": "public",
+    "tableName": "campus_context_change_log",
+    "uniqueConstraints": []
+  }
+}

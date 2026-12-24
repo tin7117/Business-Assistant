@@ -1,0 +1,288 @@
+{
+  "formatVersion": 1,
+  "name": "chatwootIntegrations",
+  "physical": {
+    "checkConstraints": [],
+    "columns": [
+      {
+        "autoIncrement": true,
+        "columnName": "id",
+        "dataType": "integer",
+        "default": {
+          "expression": "nextval('chatwoot_integrations_id_seq'::regclass)"
+        },
+        "integerBits": 32,
+        "nativeType": "integer",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 1,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "name",
+        "dataType": "string",
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 2
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "chatwoot_account_id",
+        "dataType": "integer",
+        "integerBits": 32,
+        "nativeType": "integer",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 3,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "chatwoot_inbox_id",
+        "dataType": "integer",
+        "integerBits": 32,
+        "nativeType": "integer",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 4,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "ai_employee_username",
+        "dataType": "string",
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 5
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "execution_principal_ref",
+        "dataType": "string",
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 6
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "access_token_ref",
+        "dataType": "string",
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 7
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "webhook_secret_ref",
+        "dataType": "string",
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 8
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "chatwoot_base_url",
+        "dataType": "string",
+        "length": 1024,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(1024)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 9
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "enabled",
+        "dataType": "boolean",
+        "default": {
+          "expression": "false",
+          "value": false
+        },
+        "nativeType": "boolean",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 10
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "chatwoot_api_token_encrypted",
+        "dataType": "string",
+        "length": 4096,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(4096)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 11
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "webhook_secret_encrypted",
+        "dataType": "string",
+        "length": 4096,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(4096)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 12
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "workflow_key",
+        "dataType": "string",
+        "length": 255,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(255)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 13
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "organization_id",
+        "dataType": "integer",
+        "integerBits": 32,
+        "nativeType": "integer",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 14,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "brand_id",
+        "dataType": "integer",
+        "integerBits": 32,
+        "nativeType": "integer",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 15,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "allowed_campus_ids",
+        "dataType": "json",
+        "nativeType": "json",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 16
+      }
+    ],
+    "foreignKeys": [],
+    "indexes": [
+      {
+        "backsConstraint": {
+          "kind": "primaryKey",
+          "name": "chatwoot_integrations_pkey"
+        },
+        "keys": [
+          {
+            "columnName": "id",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "chatwoot_integrations_pkey",
+        "unique": true
+      },
+      {
+        "backsConstraint": {
+          "kind": "unique",
+          "name": "uq_chatwoot_integration_account_inbox"
+        },
+        "keys": [
+          {
+            "columnName": "chatwoot_account_id",
+            "nulls": "last",
+            "order": "asc"
+          },
+          {
+            "columnName": "chatwoot_inbox_id",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "uq_chatwoot_integration_account_inbox",
+        "unique": true
+      }
+    ],
+    "inspection": {
+      "aspects": {
+        "checkConstraints": "complete",
+        "columns": "complete",
+        "comments": "complete",
+        "foreignKeys": "complete",
+        "indexes": "complete",
+        "primaryKey": "complete",
+        "uniqueConstraints": "complete",
+        "viewDefinition": "complete"
+      },
+      "warnings": []
+    },
+    "kind": "table",
+    "primaryKey": {
+      "columns": [
+        "id"
+      ],
+      "name": "chatwoot_integrations_pkey"
+    },
+    "schema": "public",
+    "tableName": "chatwoot_integrations",
+    "uniqueConstraints": [
+      {
+        "columns": [
+          "chatwoot_account_id",
+          "chatwoot_inbox_id"
+        ],
+        "deferrable": false,
+        "initiallyDeferred": false,
+        "name": "uq_chatwoot_integration_account_inbox"
+      }
+    ]
+  }
+}

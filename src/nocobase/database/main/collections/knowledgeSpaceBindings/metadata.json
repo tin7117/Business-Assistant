@@ -1,0 +1,37 @@
+{
+  "document": {
+    "fields": {
+      "displayName": {
+        "type": "string"
+      },
+      "enabled": {
+        "type": "boolean"
+      },
+      "entityId": {
+        "type": "string"
+      },
+      "entityType": {
+        "type": "string"
+      },
+      "grantedPermissionSets": {
+        "type": "json"
+      },
+      "grantedUserIds": {
+        "type": "json"
+      },
+      "id": {
+        "type": "integer"
+      },
+      "spaceId": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      }
+    },
+    "name": "knowledgeSpaceBindings",
+    "version": 1
+  },
+  "formatVersion": 1,
+  "name": "knowledgeSpaceBindings"
+}

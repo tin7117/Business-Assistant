@@ -1,0 +1,277 @@
+{
+  "formatVersion": 1,
+  "name": "campus_schedules",
+  "physical": {
+    "checkConstraints": [],
+    "columns": [
+      {
+        "autoIncrement": true,
+        "columnName": "id",
+        "dataType": "integer",
+        "default": {
+          "expression": "nextval('campus_schedules_id_seq'::regclass)"
+        },
+        "integerBits": 32,
+        "nativeType": "integer",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 1,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "external_id",
+        "dataType": "string",
+        "length": 128,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(128)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 2
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "campus_id",
+        "dataType": "integer",
+        "integerBits": 32,
+        "nativeType": "integer",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 3,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "schedule_type",
+        "dataType": "string",
+        "default": {
+          "expression": "'operating_hours'::character varying",
+          "value": "operating_hours"
+        },
+        "length": 32,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(32)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 4
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "weekday",
+        "dataType": "integer",
+        "integerBits": 32,
+        "nativeType": "integer",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 5,
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "opens_at",
+        "dataType": "string",
+        "length": 5,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(5)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 6
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "closes_at",
+        "dataType": "string",
+        "length": 5,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(5)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 7
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "timezone",
+        "dataType": "string",
+        "length": 64,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(64)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 8
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "appointment_required",
+        "dataType": "boolean",
+        "nativeType": "boolean",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 9
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "effective_from",
+        "dataType": "date",
+        "fractionalSecondsPrecision": 0,
+        "nativeType": "date",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 10
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "effective_to",
+        "dataType": "date",
+        "fractionalSecondsPrecision": 0,
+        "nativeType": "date",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 11
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "status",
+        "dataType": "string",
+        "default": {
+          "expression": "'draft'::character varying",
+          "value": "draft"
+        },
+        "length": 32,
+        "lengthUnit": "characters",
+        "nativeType": "character varying(32)",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": false,
+        "ordinalPosition": 12
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "source_ids",
+        "dataType": "json",
+        "nativeType": "json",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 13
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "source_faq_ids",
+        "dataType": "json",
+        "nativeType": "json",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 14
+      },
+      {
+        "autoIncrement": false,
+        "columnName": "verified_at",
+        "dataType": "date",
+        "fractionalSecondsPrecision": 0,
+        "nativeType": "date",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 15
+      },
+      {
+        "autoIncrement": false,
+        "characterSet": "UTF8",
+        "collation": "default",
+        "collationSchema": "pg_catalog",
+        "columnName": "notes_internal",
+        "dataType": "text",
+        "nativeType": "text",
+        "nativeTypeSchema": "pg_catalog",
+        "nullable": true,
+        "ordinalPosition": 16
+      }
+    ],
+    "foreignKeys": [],
+    "indexes": [
+      {
+        "backsConstraint": {
+          "kind": "primaryKey",
+          "name": "campus_schedules_pkey"
+        },
+        "keys": [
+          {
+            "columnName": "id",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "campus_schedules_pkey",
+        "unique": true
+      },
+      {
+        "keys": [
+          {
+            "columnName": "campus_id",
+            "nulls": "last",
+            "order": "asc"
+          },
+          {
+            "columnName": "weekday",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_campus_schedule_campus_weekday",
+        "unique": false
+      },
+      {
+        "keys": [
+          {
+            "columnName": "status",
+            "nulls": "last",
+            "order": "asc"
+          }
+        ],
+        "method": "btree",
+        "name": "idx_campus_schedule_status",
+        "unique": false
+      }
+    ],
+    "inspection": {
+      "aspects": {
+        "checkConstraints": "complete",
+        "columns": "complete",
+        "comments": "complete",
+        "foreignKeys": "complete",
+        "indexes": "complete",
+        "primaryKey": "complete",
+        "uniqueConstraints": "complete",
+        "viewDefinition": "complete"
+      },
+      "warnings": []
+    },
+    "kind": "table",
+    "primaryKey": {
+      "columns": [
+        "id"
+      ],
+      "name": "campus_schedules_pkey"
+    },
+    "schema": "public",
+    "tableName": "campus_schedules",
+    "uniqueConstraints": []
+  }
+}

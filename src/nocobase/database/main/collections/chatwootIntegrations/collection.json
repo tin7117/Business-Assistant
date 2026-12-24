@@ -1,0 +1,271 @@
+{
+  "collection": {
+    "constraints": [
+      {
+        "fields": [
+          "id"
+        ],
+        "name": "chatwoot_integrations_pkey",
+        "type": "primary"
+      },
+      {
+        "deferrable": false,
+        "fields": [
+          "chatwootAccountId",
+          "chatwootInboxId"
+        ],
+        "name": "uq_chatwoot_integration_account_inbox",
+        "type": "unique"
+      }
+    ],
+    "db": {
+      "schema": "public"
+    },
+    "fields": [
+      {
+        "autoIncrement": true,
+        "db": {
+          "defaultExpression": "nextval('chatwoot_integrations_id_seq'::regclass)",
+          "integerBits": 32,
+          "nativeType": "integer",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "integer"
+        },
+        "name": "id",
+        "nullable": false,
+        "type": "integer",
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "name",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "integerBits": 32,
+          "nativeType": "integer",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "integer"
+        },
+        "name": "chatwootAccountId",
+        "nullable": false,
+        "type": "integer",
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "integerBits": 32,
+          "nativeType": "integer",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "integer"
+        },
+        "name": "chatwootInboxId",
+        "nullable": false,
+        "type": "integer",
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "aiEmployeeUsername",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "executionPrincipalRef",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "accessTokenRef",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "webhookSecretRef",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(1024)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 1024,
+        "name": "chatwootBaseUrl",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "defaultExpression": "false",
+          "nativeType": "boolean",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "boolean"
+        },
+        "defaultValue": false,
+        "name": "enabled",
+        "nullable": false,
+        "type": "boolean"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(4096)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 4096,
+        "name": "chatwootApiTokenEncrypted",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(4096)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 4096,
+        "name": "webhookSecretEncrypted",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "workflowKey",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "integerBits": 32,
+          "nativeType": "integer",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "integer"
+        },
+        "name": "organizationId",
+        "nullable": true,
+        "type": "integer",
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "integerBits": 32,
+          "nativeType": "integer",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "integer"
+        },
+        "name": "brandId",
+        "nullable": true,
+        "type": "integer",
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "json",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "json"
+        },
+        "name": "allowedCampusIds",
+        "nullable": true,
+        "type": "json"
+      }
+    ],
+    "indexes": [],
+    "kind": "table",
+    "name": "chatwootIntegrations",
+    "naming": {
+      "tablePrefix": "",
+      "underscored": true
+    }
+  },
+  "formatVersion": 1,
+  "name": "chatwootIntegrations",
+  "warnings": []
+}

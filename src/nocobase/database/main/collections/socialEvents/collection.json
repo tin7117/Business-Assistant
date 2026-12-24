@@ -1,0 +1,429 @@
+{
+  "collection": {
+    "constraints": [
+      {
+        "fields": [
+          "id"
+        ],
+        "name": "social_events_pkey",
+        "type": "primary"
+      },
+      {
+        "deferrable": false,
+        "fields": [
+          "externalEventId"
+        ],
+        "name": "uq_social_events_external_event",
+        "type": "unique"
+      }
+    ],
+    "db": {
+      "schema": "public"
+    },
+    "fields": [
+      {
+        "autoIncrement": true,
+        "db": {
+          "defaultExpression": "nextval('social_events_id_seq'::regclass)",
+          "integerBits": 32,
+          "nativeType": "integer",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "integer"
+        },
+        "name": "id",
+        "nullable": false,
+        "type": "integer",
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(512)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 512,
+        "name": "externalEventId",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "integerBits": 32,
+          "nativeType": "integer",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "integer"
+        },
+        "name": "integrationId",
+        "nullable": false,
+        "type": "integer",
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "integerBits": 32,
+          "nativeType": "integer",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "integer"
+        },
+        "name": "accountId",
+        "nullable": false,
+        "type": "integer",
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "integerBits": 32,
+          "nativeType": "integer",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "integer"
+        },
+        "name": "inboxId",
+        "nullable": false,
+        "type": "integer",
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "integerBits": 32,
+          "nativeType": "integer",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "integer"
+        },
+        "name": "conversationId",
+        "nullable": false,
+        "type": "integer",
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "integerBits": 32,
+          "nativeType": "integer",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "integer"
+        },
+        "name": "messageId",
+        "nullable": false,
+        "type": "integer",
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(64)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 64,
+        "name": "eventType",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(64)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 64,
+        "name": "messageType",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(64)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 64,
+        "name": "senderType",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "nativeType": "text",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "text"
+        },
+        "name": "content",
+        "nullable": true,
+        "type": "text"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "defaultExpression": "'received'::character varying",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(32)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "defaultValue": "received",
+        "length": 32,
+        "name": "status",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "requestId",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "turnId",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "executionId",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "defaultExpression": "'disabled'::character varying",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(32)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "defaultValue": "disabled",
+        "length": 32,
+        "name": "outboundStatus",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "integerBits": 32,
+          "nativeType": "integer",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "integer"
+        },
+        "name": "outboundMessageId",
+        "nullable": true,
+        "type": "integer",
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "nativeType": "text",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "text"
+        },
+        "name": "error",
+        "nullable": true,
+        "type": "text"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "date",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "date"
+        },
+        "fractionalSecondsPrecision": 0,
+        "name": "receivedAt",
+        "nullable": false,
+        "type": "date"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "nativeType": "date",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "date"
+        },
+        "fractionalSecondsPrecision": 0,
+        "name": "processedAt",
+        "nullable": true,
+        "type": "date"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "workflowRunId",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "nativeType": "text",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "text"
+        },
+        "name": "aiResponse",
+        "nullable": true,
+        "type": "text"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(255)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 255,
+        "name": "sessionId",
+        "nullable": true,
+        "type": "string"
+      }
+    ],
+    "indexes": [
+      {
+        "db": {
+          "keys": [
+            {
+              "field": "accountId",
+              "nulls": "last",
+              "order": "asc"
+            },
+            {
+              "field": "inboxId",
+              "nulls": "last",
+              "order": "asc"
+            },
+            {
+              "field": "conversationId",
+              "nulls": "last",
+              "order": "asc"
+            }
+          ],
+          "unique": false
+        },
+        "fields": [
+          "accountId",
+          "inboxId",
+          "conversationId"
+        ],
+        "name": "idx_social_events_conversation",
+        "order": {
+          "accountId": "asc",
+          "conversationId": "asc",
+          "inboxId": "asc"
+        },
+        "type": "btree"
+      },
+      {
+        "db": {
+          "keys": [
+            {
+              "field": "status",
+              "nulls": "last",
+              "order": "asc"
+            }
+          ],
+          "unique": false
+        },
+        "fields": [
+          "status"
+        ],
+        "name": "idx_social_events_status",
+        "order": {
+          "status": "asc"
+        },
+        "type": "btree"
+      }
+    ],
+    "kind": "table",
+    "name": "socialEvents",
+    "naming": {
+      "tablePrefix": "",
+      "underscored": true
+    }
+  },
+  "formatVersion": 1,
+  "name": "socialEvents",
+  "warnings": []
+}

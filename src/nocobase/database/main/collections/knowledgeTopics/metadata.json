@@ -1,0 +1,16 @@
+{
+  "document": {
+    "fields": {
+      "id": {
+        "type": "integer"
+      },
+      "name": {
+        "type": "string"
+      }
+    },
+    "name": "knowledgeTopics",
+    "version": 1
+  },
+  "formatVersion": 1,
+  "name": "knowledgeTopics"
+}

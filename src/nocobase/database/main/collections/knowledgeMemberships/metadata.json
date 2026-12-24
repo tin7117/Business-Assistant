@@ -1,0 +1,28 @@
+{
+  "document": {
+    "fields": {
+      "enabled": {
+        "type": "boolean"
+      },
+      "entityId": {
+        "type": "string"
+      },
+      "entityType": {
+        "type": "string"
+      },
+      "id": {
+        "type": "integer"
+      },
+      "subjectId": {
+        "type": "string"
+      },
+      "subjectType": {
+        "type": "string"
+      }
+    },
+    "name": "knowledgeMemberships",
+    "version": 1
+  },
+  "formatVersion": 1,
+  "name": "knowledgeMemberships"
+}

@@ -1,0 +1,165 @@
+{
+  "collection": {
+    "constraints": [
+      {
+        "fields": [
+          "id"
+        ],
+        "name": "knowledge_memberships_pkey",
+        "type": "primary"
+      },
+      {
+        "deferrable": false,
+        "fields": [
+          "subjectType",
+          "subjectId",
+          "entityType",
+          "entityId"
+        ],
+        "name": "uq_knowledge_membership",
+        "type": "unique"
+      }
+    ],
+    "db": {
+      "schema": "public"
+    },
+    "fields": [
+      {
+        "autoIncrement": true,
+        "db": {
+          "defaultExpression": "nextval('knowledge_memberships_id_seq'::regclass)",
+          "integerBits": 32,
+          "nativeType": "integer",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "integer"
+        },
+        "name": "id",
+        "nullable": false,
+        "type": "integer",
+        "unsigned": false
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(32)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 32,
+        "name": "subjectType",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(128)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 128,
+        "name": "subjectId",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(32)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 32,
+        "name": "entityType",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "characterSet": "UTF8",
+          "collation": "default",
+          "collationSchema": "pg_catalog",
+          "lengthUnit": "characters",
+          "nativeType": "character varying(128)",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "string"
+        },
+        "length": 128,
+        "name": "entityId",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "autoIncrement": false,
+        "db": {
+          "defaultExpression": "true",
+          "nativeType": "boolean",
+          "nativeTypeSchema": "pg_catalog",
+          "physicalDataType": "boolean"
+        },
+        "defaultValue": true,
+        "name": "enabled",
+        "nullable": false,
+        "type": "boolean"
+      }
+    ],
+    "indexes": [
+      {
+        "db": {
+          "keys": [
+            {
+              "field": "subjectType",
+              "nulls": "last",
+              "order": "asc"
+            },
+            {
+              "field": "subjectId",
+              "nulls": "last",
+              "order": "asc"
+            },
+            {
+              "field": "enabled",
+              "nulls": "last",
+              "order": "asc"
+            }
+          ],
+          "unique": false
+        },
+        "fields": [
+          "subjectType",
+          "subjectId",
+          "enabled"
+        ],
+        "name": "idx_knowledge_membership_subject",
+        "order": {
+          "enabled": "asc",
+          "subjectId": "asc",
+          "subjectType": "asc"
+        },
+        "type": "btree"
+      }
+    ],
+    "kind": "table",
+    "name": "knowledgeMemberships",
+    "naming": {
+      "tablePrefix": "",
+      "underscored": true
+    }
+  },
+  "formatVersion": 1,
+  "name": "knowledgeMemberships",
+  "warnings": []
+}

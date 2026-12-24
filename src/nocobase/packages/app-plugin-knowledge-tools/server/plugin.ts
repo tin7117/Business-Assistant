@@ -47,6 +47,23 @@ function termOverlap(text: string, terms: string[]): number {
   return terms.reduce((count, term) => count + (lower.includes(term) ? 1 : 0), 0);
 }
 
+/** Diacritic- and spacing-tolerant form for matching a Campus name/code
+ * against free-form customer text: NFD-decompose (separates a Vietnamese
+ * base letter, e.g. "ư", from its combining tone/horn marks), drop every
+ * combining mark, fold "đ" to "d", collapse whitespace, lowercase. This
+ * absorbs common typos (a missing or wrong tone/horn mark) without any
+ * per-word dictionary. */
+function normalizeForMatch(value: unknown): string {
+  return String(value ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[đĐ]/g, 'd')
+    .toLowerCase()
+    .replace(/_/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 /** NocoBase 3's filter shorthand (`{ field: value }`) accepts only a scalar
  * per field; it has no Mongo-style `{ $in: [...] }` form. Membership against
  * several ids must be expressed as the builder callback's `or` of `eq`s. */
@@ -83,6 +100,81 @@ async function resolveInScopeCampuses(
   return { brandFound: true, campuses };
 }
 
+type ActiveScopeResult =
+  | { ok: true; campus: any; brand: any; organization: any }
+  | { ok: false; reason: string };
+
+/** Resolve the one Campus/Brand/Organization this conversation is trusted to
+ * act for, fail-closed at every step. Shared by every tool that answers with
+ * campus-scoped facts, so none of them can be asked to resolve a campus named
+ * in the request text instead of the server-trusted active one. Returns full
+ * rows (not a narrow field list) so a caller like `getActiveScopeProfile` can
+ * hand back every attribute without a second, separately-scoped query. */
+async function resolveActiveScope(ctx: any): Promise<ActiveScopeResult> {
+  const database = ctx.deps.database.connection();
+  const ref = ctx.state?.chatwootContext;
+  const context = ref?.integrationId && ref?.chatwootConversationId
+    ? await database.repository('chatwootConversationContexts').findOne({ filter: { integrationId: Number(ref.integrationId), chatwootConversationId: Number(ref.chatwootConversationId) } })
+    : null;
+  const trustedCampusId = context?.activeCampusId;
+  if (
+    trustedCampusId === undefined ||
+    trustedCampusId === null ||
+    String(trustedCampusId).trim() === ''
+  )
+    return { ok: false, reason: 'No trusted Campus context was supplied by the server.' };
+  const campusId = scalarId(trustedCampusId);
+  if (campusId === null) return { ok: false, reason: 'Invalid trusted Campus identifier.' };
+  const campus = await database.repository('campuses').findOne({ filter: { id: campusId } });
+  if (
+    !campus ||
+    String(campus.status ?? '').toLowerCase() !== 'active' ||
+    !campus.brandId
+  )
+    return { ok: false, reason: 'Trusted Campus is missing or inactive.' };
+  const brand = await database.repository('brands').findOne({ filter: { id: scalarId(campus.brandId) } });
+  if (
+    !brand ||
+    String(brand.status ?? '').toLowerCase() !== 'active' ||
+    !brand.organizationId
+  )
+    return { ok: false, reason: 'Trusted Campus parent Brand is missing or inactive.' };
+  const organization = await database.repository('organizations').findOne({ filter: { id: scalarId(brand.organizationId) } });
+  if (
+    !organization ||
+    String(organization.status ?? '').toLowerCase() !== 'active'
+  )
+    return { ok: false, reason: 'Trusted Campus parent Organization is missing or inactive.' };
+  return { ok: true, campus, brand, organization };
+}
+
+export async function getActiveScopeProfile(ctx: any) {
+  const scope = await resolveActiveScope(ctx);
+  if (!scope.ok) return { status: 'CAMPUS_SELECTION_REQUIRED', profile: null, reason: scope.reason };
+  const { campus, brand, organization } = scope;
+  return {
+    status: 'success',
+    profile: {
+      campus: {
+        id: campus.id, name: campus.name, code: campus.code, status: campus.status,
+        address: campus.address, addressLine: campus.addressLine, ward: campus.ward,
+        district: campus.district, province: campus.province, city: campus.city,
+        phone: campus.phone, email: campus.email, description: campus.description,
+        openingHours: campus.openingHours, mapUrl: campus.mapUrl, timezone: campus.timezone,
+      },
+      brand: {
+        id: brand.id, name: brand.name, code: brand.code, status: brand.status,
+        description: brand.description, website: brand.website, email: brand.email, phone: brand.phone,
+      },
+      organization: {
+        id: organization.id, name: organization.name, code: organization.code, status: organization.status,
+        description: organization.description, website: organization.website,
+        email: organization.email, phone: organization.phone, address: organization.address,
+      },
+    },
+  };
+}
+
 export async function searchNativeKnowledge(
   ctx: any,
   { query }: { query: string },
@@ -96,63 +188,9 @@ export async function searchNativeKnowledge(
     },
   };
   const database = ctx.deps.database.connection();
-  const ref = ctx.state?.chatwootContext;
-  const context = ref?.integrationId && ref?.chatwootConversationId
-    ? await database.repository('chatwootConversationContexts').findOne({ filter: { integrationId: Number(ref.integrationId), chatwootConversationId: Number(ref.chatwootConversationId) } })
-    : null;
-  const trustedCampusId = context?.activeCampusId;
-  if (
-    trustedCampusId === undefined ||
-    trustedCampusId === null ||
-    String(trustedCampusId).trim() === ''
-  )
-    return {
-      status: 'CAMPUS_SELECTION_REQUIRED',
-      content: [],
-      reason: 'No trusted Campus context was supplied by the server.',
-    };
-  const campusId = scalarId(trustedCampusId);
-  if (campusId === null) return { status: 'CAMPUS_SELECTION_REQUIRED', content: [], reason: 'Invalid trusted Campus identifier.' };
-  const campus = await database
-    .repository('campuses')
-    .findOne({ filter: { id: campusId }, fields: ['id', 'brandId', 'status'] });
-  if (
-    !campus ||
-    String(campus.status ?? '').toLowerCase() !== 'active' ||
-    !campus.brandId
-  )
-    return {
-      status: 'CAMPUS_SELECTION_REQUIRED',
-      content: [],
-      reason: 'Trusted Campus is missing or inactive.',
-    };
-  const brand = await database.repository('brands').findOne({
-    filter: { id: scalarId(campus.brandId) },
-    fields: ['id', 'organizationId', 'status'],
-  });
-  if (
-    !brand ||
-    String(brand.status ?? '').toLowerCase() !== 'active' ||
-    !brand.organizationId
-  )
-    return {
-      status: 'CAMPUS_SELECTION_REQUIRED',
-      content: [],
-      reason: 'Trusted Campus parent Brand is missing or inactive.',
-    };
-  const organization = await database.repository('organizations').findOne({
-    filter: { id: scalarId(brand.organizationId) },
-    fields: ['id', 'status'],
-  });
-  if (
-    !organization ||
-    String(organization.status ?? '').toLowerCase() !== 'active'
-  )
-    return {
-      status: 'CAMPUS_SELECTION_REQUIRED',
-      content: [],
-      reason: 'Trusted Campus parent Organization is missing or inactive.',
-    };
+  const scope = await resolveActiveScope(ctx);
+  if (!scope.ok) return { status: 'CAMPUS_SELECTION_REQUIRED', content: [], reason: scope.reason };
+  const { campus, brand, organization } = scope;
   const spaces = await database.repository('kbSpaces').findMany();
   const permittedTargets = new Set([
     `campus:${campus.id}`,
@@ -266,7 +304,55 @@ export async function searchNativeKnowledge(
   };
 }
 
-export async function selectActiveCampus(ctx: any, { intentType, queryText }: { intentType: 'select' | 'inquire_area'; queryText: string }) {
+/** Audit trail for `chatwootConversationContexts.activeCampusId` transitions:
+ * old/new value, the inbound message that triggered it (`eventId`, the only
+ * per-turn identifier available — the AI employee framework builds `ctx.state`
+ * once per agent, not per turn, so no message id reaches tool invocations),
+ * and which code path decided it. A no-op (old === new) is not logged. */
+async function recordCampusContextChange(
+  db: any,
+  params: {
+    contextId: number | string;
+    eventId: number | string | null;
+    oldCampusId: number | string | null;
+    newCampusId: number | string | null;
+    source: 'auto_explicit' | 'tool_select';
+    matchedText?: string | null;
+  },
+) {
+  if (params.oldCampusId === params.newCampusId) return;
+  // Best-effort audit trail: never let a logging failure (e.g. the migration
+  // that creates this collection not yet applied on this environment) break
+  // the active-Campus transition it is only recording, which customers depend
+  // on this turn.
+  try {
+    await db.repository('campusContextChangeLog').createOne({
+      values: {
+        contextId: params.contextId,
+        eventId: params.eventId,
+        oldCampusId: params.oldCampusId,
+        newCampusId: params.newCampusId,
+        source: params.source,
+        matchedText: params.matchedText ?? null,
+        createdAt: new Date(),
+      },
+    });
+  } catch {
+    // Swallowed deliberately; see comment above.
+  }
+}
+
+/** Core implementation, callable with an explicit `source`/`matchedTextOverride`
+ * by `autoSelectExplicitCampus`. Kept separate from the exported `selectActiveCampus`
+ * below so that function's signature stays exactly `(ctx, args)`, matching the
+ * `invoke` contract `defineTools` requires for the model-facing tool (a third
+ * positional parameter there is the framework's own `runtime`, not ours). */
+async function selectActiveCampusCore(
+  ctx: any,
+  { intentType, queryText }: { intentType: 'select' | 'inquire_area'; queryText: string },
+  source: 'tool_select' | 'auto_explicit',
+  matchedTextOverride?: string,
+) {
   const ref = ctx.state?.chatwootContext;
   const db = ctx.deps.database.connection();
   if (!ref?.integrationId || !ref?.chatwootConversationId) return { status: 'CONTEXT_UNAVAILABLE', candidates: [] };
@@ -278,27 +364,51 @@ export async function selectActiveCampus(ctx: any, { intentType, queryText }: { 
   const { brandFound, campuses } = await resolveInScopeCampuses(db, integration);
   if (!brandFound) return { status: 'CAMPUS_SCOPE_UNCONFIGURED', candidates: [] };
   const q = String(queryText ?? '').trim().toLowerCase();
-  const candidates = campuses.filter((c) => !q || [c.name, c.code].some((v) => String(v ?? '').toLowerCase().includes(q)));
-  if (intentType !== 'select') return { status: 'SUGGESTIONS', candidates: candidates.map((c) => ({ id: c.id, name: c.name, code: c.code })) };
+  const textMatched = campuses.filter((c) => !q || [c.name, c.code].some((v) => String(v ?? '').toLowerCase().includes(q)));
+  if (intentType !== 'select') {
+    // "inquire_area" is a browse/list request, not a search: `queryText` is
+    // the customer's free phrasing ("các cơ sở", "danh sách cơ sở"), which
+    // legitimately matches no Campus name/code. Only narrow the in-scope
+    // list when the text filter actually matched something; otherwise list
+    // every in-scope Campus rather than reporting none available.
+    const candidates = textMatched.length ? textMatched : campuses;
+    return { status: 'SUGGESTIONS', candidates: candidates.map((c) => ({ id: c.id, name: c.name, code: c.code })) };
+  }
+  const candidates = textMatched;
   if (candidates.length !== 1) return { status: candidates.length ? 'AMBIGUOUS' : 'NOT_FOUND', candidates: candidates.map((c) => ({ id: c.id, name: c.name, code: c.code })) };
   const conversationContext = await db.repository('chatwootConversationContexts').findOne({
     filter: { integrationId: Number(ref.integrationId), chatwootConversationId: Number(ref.chatwootConversationId) },
-    fields: ['id'],
+    fields: ['id', 'activeCampusId'],
   });
   const contextId = scalarId(conversationContext?.id);
   if (contextId === null) return { status: 'CONTEXT_UNAVAILABLE', candidates: [] };
   const selectedCampusId = scalarId(candidates[0].id);
   if (selectedCampusId === null) return { status: 'NOT_FOUND', candidates: [] };
   await db.repository('chatwootConversationContexts').updateOne({ filter: { id: contextId }, values: { activeCampusId: selectedCampusId } });
+  await recordCampusContextChange(db, {
+    contextId,
+    eventId: scalarId(ctx.state?.eventId),
+    oldCampusId: scalarId(conversationContext?.activeCampusId),
+    newCampusId: selectedCampusId,
+    source,
+    matchedText: matchedTextOverride ?? queryText,
+  });
   return { status: 'SELECTED', campus: { id: candidates[0].id, name: candidates[0].name, code: candidates[0].code } };
+}
+
+export async function selectActiveCampus(
+  ctx: any,
+  args: { intentType: 'select' | 'inquire_area'; queryText: string },
+) {
+  return selectActiveCampusCore(ctx, args, 'tool_select');
 }
 
 /** Resolve an explicit, unique Campus mention before an agent turn. This is
  * deliberately narrower than directory search: counts, lists, comparisons
  * and area suggestions must never mutate conversation context. */
 export async function autoSelectExplicitCampus(ctx: any, message: string) {
-  const text = String(message ?? '').trim().toLowerCase();
-  if (!text || /\b(bao nhiêu|mấy|danh sách|liệt kê|so sánh|khu vực|ở đâu)\b/i.test(text)) return { status: 'NO_MUTATION' };
+  const text = normalizeForMatch(message);
+  if (!text) return { status: 'NO_MUTATION' };
   const ref = ctx.state?.chatwootContext;
   const db = ctx.deps.database.connection();
   if (!ref?.integrationId || !ref?.chatwootConversationId) return { status: 'CONTEXT_UNAVAILABLE' };
@@ -307,9 +417,13 @@ export async function autoSelectExplicitCampus(ctx: any, message: string) {
   const scoped = await resolveInScopeCampuses(db, integration, true);
   const allActive = await resolveInScopeCampuses(db, integration, false);
   if (!scoped.brandFound || !allActive.brandFound) return { status: 'NO_MATCH' };
+  // No hardcoded stopword list to guess "this is a general question": a
+  // general, list or comparison question simply names zero or several
+  // distinct campuses, which the match count below already resolves to
+  // NO_MATCH or AMBIGUOUS without mutating context.
   const allMatches = allActive.campuses.filter((campus) => [campus.name, campus.code].some((value) => {
-    const candidate = String(value ?? '').trim().toLowerCase();
-    return candidate.length > 0 && (text.includes(candidate) || new RegExp(`(^|[^a-z0-9])${candidate.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z0-9])`, 'i').test(text));
+    const candidate = normalizeForMatch(value);
+    return candidate.length > 0 && new RegExp(`(^|[^a-z0-9])${candidate.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z0-9])`, 'i').test(` ${text} `);
   }));
   if (allMatches.length !== 1) return { status: allMatches.length > 1 ? 'AMBIGUOUS' : 'NO_MATCH' };
   const selected = allMatches[0];
@@ -318,18 +432,27 @@ export async function autoSelectExplicitCampus(ctx: any, message: string) {
   if (!isAllowed) {
     const context = await db.repository('chatwootConversationContexts').findOne({
       filter: { integrationId: Number(ref.integrationId), chatwootConversationId: Number(ref.chatwootConversationId) },
-      fields: ['id'],
+      fields: ['id', 'activeCampusId'],
     });
     const contextId = scalarId(context?.id);
     if (contextId !== null) {
+      const oldCampusId = scalarId(context?.activeCampusId);
       await db.repository('chatwootConversationContexts').updateOne({
         filter: { id: contextId },
         values: { activeCampusId: null },
       });
+      await recordCampusContextChange(db, {
+        contextId,
+        eventId: scalarId(ctx.state?.eventId),
+        oldCampusId,
+        newCampusId: null,
+        source: 'auto_explicit',
+        matchedText: message,
+      });
     }
     return { status: 'OUT_OF_SCOPE', campus: { id: selected.id, name: selected.name, code: selected.code }, activeCampusId: null };
   }
-  return selectActiveCampus(ctx, { intentType: 'select', queryText: String(selected.name) });
+  return selectActiveCampusCore(ctx, { intentType: 'select', queryText: String(selected.name) }, 'auto_explicit', message);
 }
 
 const searchTool = defineTools({
@@ -355,11 +478,22 @@ const selectTool = defineTools({
   definition: { name: 'select_active_campus', description: 'Use for campus selection or suggestions. Never accept or request an ID; resolve by the customer text within the server-authorized scope.', schema: z.object({ intentType: z.enum(['select', 'inquire_area']), queryText: z.string() }) },
   dependencies: { database: databaseManagerToken }, invoke: selectActiveCampus,
 });
+const profileTool = defineTools({
+  scope: 'SPECIFIED', execution: 'backend', defaultPermission: 'ALLOW',
+  introduction: { title: 'Get active scope profile', about: 'Every field of the Campus/Brand/Organization this conversation is currently authorized for.' },
+  definition: {
+    name: 'get_active_scope_profile',
+    description: 'Returns every field (address, ward, district, province, phone, email, description, opening hours, map link, timezone, and the parent Brand/Organization) of the server-trusted active Campus only. Takes no input: it can never be used to look up a different Campus by name.',
+    schema: z.object({}),
+  },
+  dependencies: { database: databaseManagerToken }, invoke: getActiveScopeProfile,
+});
 
 class KnowledgeResources extends AIResourceRegistrar {
   protected async registerTools(manager: any) {
     await manager.registerTools(searchTool);
     await manager.registerTools(selectTool);
+    await manager.registerTools(profileTool);
   }
   protected async registerAIEmployees(_manager: any) {
     /* Native Employee configuration remains authoritative. */

@@ -153,7 +153,7 @@ export async function run(
     if (knowledgeTools?.autoSelectExplicitCampus) {
       await knowledgeTools.autoSelectExplicitCampus({
         actor: { ...principal, id: principalId, roles: principalRoles, type: 'user' },
-        state: { sessionId, chatwootContext: { integrationId, chatwootConversationId: conversationId } },
+        state: { sessionId, eventId, chatwootContext: { integrationId, chatwootConversationId: conversationId } },
         deps: { database: { connection: () => db } },
       }, String(contentInput ?? ''));
     }
@@ -161,7 +161,7 @@ export async function run(
       username: String(employeeInput ?? ''),
       from: 'main-agent',
       actor: { ...principal, id: principalId, roles: principalRoles, type: 'user' },
-      state: { sessionId, chatwootContext: { integrationId, chatwootConversationId: conversationId } },
+      state: { sessionId, eventId, chatwootContext: { integrationId, chatwootConversationId: conversationId } },
       skillSettings,
       runtime: { logger: options.logger },
     });

@@ -1,0 +1,34 @@
+{
+  "document": {
+    "fields": {
+      "contextId": {
+        "type": "integer"
+      },
+      "createdAt": {
+        "type": "datetime"
+      },
+      "eventId": {
+        "type": "integer"
+      },
+      "id": {
+        "type": "integer"
+      },
+      "matchedText": {
+        "type": "text"
+      },
+      "newCampusId": {
+        "type": "integer"
+      },
+      "oldCampusId": {
+        "type": "integer"
+      },
+      "source": {
+        "type": "string"
+      }
+    },
+    "name": "campusContextChangeLog",
+    "version": 1
+  },
+  "formatVersion": 1,
+  "name": "campusContextChangeLog"
+}

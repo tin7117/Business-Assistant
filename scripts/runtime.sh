@@ -84,20 +84,46 @@ stop() {
   container_running "$RUNTIME_NAME" && docker stop "$RUNTIME_NAME" >/dev/null && printf '%s\n' 'Stopped runtime.'
 }
 
+update() {
+  require_docker
+  container_running "$DEV_NAME" || die 'Development runtime must be running for source/plugin update.'
+  local target="${1:-}"
+  [[ -n "$target" ]] || die 'Usage: scripts/runtime.sh update <package>|all'
+  if [[ "$target" == all ]]; then
+    docker exec "$DEV_NAME" pnpm build
+  else
+    docker exec "$DEV_NAME" pnpm --filter "$target" build
+  fi
+  printf '%s\n' "UPDATE_PASS: $target build completed in Development runtime."
+}
+
+workflow_build() {
+  require_docker
+  container_running "$DEV_NAME" || die 'Development runtime must be running to build workflow artifacts.'
+  docker exec -w /workspace "$DEV_NAME" pnpm nocobase workflow build
+  printf '%s\n' \
+    'WORKFLOW_BUILD_PASS: new Artifact revision(s) written to dist/workflows from current source.' \
+    'Enable the new hash for the desired workflow key from the NocoBase admin UI (Workflow management > Enable new version), or POST /api/workflows/<hash>/enable.'
+}
+
 case "${1:-}" in
   init) init ;;
   start-dev) start_dev ;;
   start) start_runtime ;;
   status) status ;;
   stop) stop ;;
+  update) shift; update "${1:-}" ;;
+  workflow-build) workflow_build ;;
   -h|--help|help|'')
     printf '%s\n' \
-      'Usage: scripts/runtime.sh {init|start-dev|start|status|stop}' \
-      '  init       Validate local configuration and Compose files' \
-      '  start-dev  Start source-mounted NocoBase Development runtime' \
-      '  start      Start NocoBase runtime image' \
-      '  status     Show containers and HTTP status' \
-      '  stop       Stop NocoBase dev/runtime only'
+      'Usage: scripts/runtime.sh {init|start-dev|start|status|stop|update|workflow-build}' \
+      '  init           Validate local configuration and Compose files' \
+      '  start-dev      Start source-mounted NocoBase Development runtime' \
+      '  start          Start NocoBase runtime image' \
+      '  status         Show containers and HTTP status' \
+      '  stop           Stop NocoBase dev/runtime only' \
+      '  update         Build one package or all packages in Development: update <package>|all' \
+      '  workflow-build Build a new workflow Artifact revision from workflows/ source into dist/workflows (does not enable it)'
     ;;
   *) die "Unknown command: $1" ;;
 esac

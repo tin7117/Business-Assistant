@@ -1,0 +1,25 @@
+{
+  "document": {
+    "fields": {
+      "activeCampusId": {
+        "type": "integer"
+      },
+      "chatwootConversationId": {
+        "type": "integer"
+      },
+      "id": {
+        "type": "integer"
+      },
+      "integrationId": {
+        "type": "integer"
+      },
+      "sessionId": {
+        "type": "string"
+      }
+    },
+    "name": "chatwootConversationContexts",
+    "version": 1
+  },
+  "formatVersion": 1,
+  "name": "chatwootConversationContexts"
+}

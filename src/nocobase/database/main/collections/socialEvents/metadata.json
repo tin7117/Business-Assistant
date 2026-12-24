@@ -1,0 +1,79 @@
+{
+  "document": {
+    "fields": {
+      "accountId": {
+        "type": "integer"
+      },
+      "aiResponse": {
+        "type": "text"
+      },
+      "content": {
+        "type": "text"
+      },
+      "conversationId": {
+        "type": "integer"
+      },
+      "error": {
+        "type": "text"
+      },
+      "eventType": {
+        "type": "string"
+      },
+      "executionId": {
+        "type": "string"
+      },
+      "externalEventId": {
+        "type": "string"
+      },
+      "id": {
+        "type": "integer"
+      },
+      "inboxId": {
+        "type": "integer"
+      },
+      "integrationId": {
+        "type": "integer"
+      },
+      "messageId": {
+        "type": "integer"
+      },
+      "messageType": {
+        "type": "string"
+      },
+      "outboundMessageId": {
+        "type": "integer"
+      },
+      "outboundStatus": {
+        "type": "string"
+      },
+      "processedAt": {
+        "type": "date"
+      },
+      "receivedAt": {
+        "type": "date"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "senderType": {
+        "type": "string"
+      },
+      "sessionId": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "turnId": {
+        "type": "string"
+      },
+      "workflowRunId": {
+        "type": "string"
+      }
+    },
+    "name": "socialEvents",
+    "version": 1
+  },
+  "formatVersion": 1,
+  "name": "socialEvents"
+}

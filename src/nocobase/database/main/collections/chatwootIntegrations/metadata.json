@@ -1,0 +1,58 @@
+{
+  "document": {
+    "fields": {
+      "accessTokenRef": {
+        "type": "string"
+      },
+      "aiEmployeeUsername": {
+        "type": "string"
+      },
+      "allowedCampusIds": {
+        "type": "json"
+      },
+      "brandId": {
+        "type": "integer"
+      },
+      "chatwootAccountId": {
+        "type": "integer"
+      },
+      "chatwootApiTokenEncrypted": {
+        "type": "string"
+      },
+      "chatwootBaseUrl": {
+        "type": "string"
+      },
+      "chatwootInboxId": {
+        "type": "integer"
+      },
+      "enabled": {
+        "type": "boolean"
+      },
+      "executionPrincipalRef": {
+        "type": "string"
+      },
+      "id": {
+        "type": "integer"
+      },
+      "name": {
+        "type": "string"
+      },
+      "organizationId": {
+        "type": "integer"
+      },
+      "webhookSecretEncrypted": {
+        "type": "string"
+      },
+      "webhookSecretRef": {
+        "type": "string"
+      },
+      "workflowKey": {
+        "type": "string"
+      }
+    },
+    "name": "chatwootIntegrations",
+    "version": 1
+  },
+  "formatVersion": 1,
+  "name": "chatwootIntegrations"
+}

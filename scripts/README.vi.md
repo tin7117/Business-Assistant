@@ -36,9 +36,13 @@ Các lệnh còn lại:
 ```bash
 scripts/runtime.sh status
 scripts/runtime.sh stop
+scripts/runtime.sh update @business-assistant/app-plugin-knowledge-tools
+scripts/runtime.sh update all
 ```
 
 `start-dev` và `start` sẽ bỏ qua nếu đúng runtime tương ứng đã chạy. Nếu runtime đối nghịch đang chạy, script hỏi xác nhận trước khi stop; không tự động dừng service khác.
+
+`update <package>` build một plugin trong Development; `update all` build toàn bộ workspace. Development phải đang chạy vì source được mount tại `/workspace`. Sau build, watcher tiếp tục reload server/client; chỉ restart `nocobase-dev` nếu module server không được nạp lại.
 
 Các script cũ đã được hợp nhất vào `scripts/runtime.sh`:
 

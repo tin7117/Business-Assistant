@@ -1,0 +1,58 @@
+{
+  "document": {
+    "fields": {
+      "appointmentRequired": {
+        "type": "boolean"
+      },
+      "campusId": {
+        "type": "integer"
+      },
+      "closesAt": {
+        "type": "string"
+      },
+      "effectiveFrom": {
+        "type": "date"
+      },
+      "effectiveTo": {
+        "type": "date"
+      },
+      "externalId": {
+        "type": "string"
+      },
+      "id": {
+        "type": "integer"
+      },
+      "notesInternal": {
+        "type": "text"
+      },
+      "opensAt": {
+        "type": "string"
+      },
+      "scheduleType": {
+        "type": "string"
+      },
+      "sourceFaqIds": {
+        "type": "json"
+      },
+      "sourceIds": {
+        "type": "json"
+      },
+      "status": {
+        "type": "string"
+      },
+      "timezone": {
+        "type": "string"
+      },
+      "verifiedAt": {
+        "type": "date"
+      },
+      "weekday": {
+        "type": "integer"
+      }
+    },
+    "name": "campus_schedules",
+    "version": 1
+  },
+  "formatVersion": 1,
+  "name": "campus_schedules"
+}

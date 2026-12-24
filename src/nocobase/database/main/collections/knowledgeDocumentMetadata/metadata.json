@@ -1,0 +1,22 @@
+{
+  "document": {
+    "fields": {
+      "documentId": {
+        "type": "string"
+      },
+      "id": {
+        "type": "integer"
+      },
+      "sourceIds": {
+        "type": "json"
+      },
+      "topic": {
+        "type": "string"
+      }
+    },
+    "name": "knowledgeDocumentMetadata",
+    "version": 1
+  },
+  "formatVersion": 1,
+  "name": "knowledgeDocumentMetadata"
+}
