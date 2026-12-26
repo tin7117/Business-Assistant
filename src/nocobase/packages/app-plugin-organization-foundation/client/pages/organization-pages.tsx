@@ -11,13 +11,6 @@ import {
 } from '#components/ui/alert-dialog';
 import { Badge } from '#components/ui/badge';
 import { Button } from '#components/ui/button';
-import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '#components/ui/dialog';
 import { Input } from '#components/ui/input';
 import { Label } from '#components/ui/label';
 import {
@@ -30,6 +23,8 @@ import {
 import {
   Sheet,
   SheetContent,
+  SheetDescription,
+  SheetFooter,
   SheetHeader,
   SheetTitle,
 } from '#components/ui/sheet';
@@ -41,6 +36,7 @@ import {
   TableHeader,
   TableRow,
 } from '#components/ui/table';
+import { Textarea } from '#components/ui/textarea';
 
 type R = Record<string, unknown>;
 const api = (c: string, a: string, body: R = {}) =>
@@ -62,7 +58,10 @@ const display = (v: unknown) =>
 const integerId = (value: unknown) => {
   const raw = value && typeof value === 'object' ? (value as R).id : value;
   const parsed = Number(raw);
-  if (!Number.isInteger(parsed)) throw new Error('The record ID is invalid. Please reload the page and try again.');
+  if (!Number.isInteger(parsed))
+    throw new Error(
+      'The record ID is invalid. Please reload the page and try again.',
+    );
   return parsed;
 };
 const weekdays = [
@@ -197,20 +196,26 @@ function Form({
           onChange={(e) => set('name', e.target.value)}
         />
       </Field>
+      <div className='sm:col-span-2'>
+        <Field name='Description'>
+          <Textarea
+            className='min-h-24 resize-y'
+            value={String(value.description ?? '')}
+            onChange={(e) => set('description', e.target.value)}
+          />
+        </Field>
+      </div>
       {campus && (
         <>
-          <Field name='Description'>
-            <Input
-              value={String(value.description ?? '')}
-              onChange={(e) => set('description', e.target.value)}
-            />
-          </Field>
-          <Field name='Address line'>
-            <Input
-              value={String(value.addressLine ?? '')}
-              onChange={(e) => set('addressLine', e.target.value)}
-            />
-          </Field>
+          <div className='sm:col-span-2'>
+            <Field name='Address line'>
+              <Textarea
+                className='min-h-20 resize-y'
+                value={String(value.addressLine ?? '')}
+                onChange={(e) => set('addressLine', e.target.value)}
+              />
+            </Field>
+          </div>
           <Field name='Ward'>
             <Input
               value={String(value.ward ?? '')}
@@ -273,12 +278,15 @@ function Form({
                 ))}
             </div>
           </div>
-          <Field name='Address'>
-            <Input
-              value={String(value.address ?? '')}
-              onChange={(e) => set('address', e.target.value)}
-            />
-          </Field>
+          <div className='sm:col-span-2'>
+            <Field name='Address'>
+              <Textarea
+                className='min-h-20 resize-y'
+                value={String(value.address ?? '')}
+                onChange={(e) => set('address', e.target.value)}
+              />
+            </Field>
+          </div>
           <Field name='Phone'>
             <Input
               value={String(value.phone ?? '')}
@@ -318,12 +326,17 @@ function Detail({
 }) {
   return (
     <Sheet open={Boolean(row)} onOpenChange={(open) => !open && close()}>
-      <SheetContent className='w-[min(100vw,32rem)] max-w-[min(100vw,32rem)] overflow-y-auto p-6'>
-        <SheetHeader>
+      <SheetContent
+        side='right'
+        className='p-0'
+        style={{ width: 'min(100vw, 36rem)', maxWidth: 'min(100vw, 36rem)' }}
+      >
+        <SheetHeader className='px-6 pt-6 pb-2'>
           <SheetTitle>Details</SheetTitle>
+          <SheetDescription>Read-only record details.</SheetDescription>
         </SheetHeader>
         {row && (
-          <div className='flex flex-col gap-4'>
+          <div className='min-h-0 flex-1 overflow-y-auto px-6 pb-6'>
             <div className='grid grid-cols-1 gap-4 text-sm sm:grid-cols-2'>
               {Object.entries(row)
                 .filter(([k]) => !k.startsWith('_') && k !== 'id')
@@ -409,8 +422,24 @@ function Grid({
                   <Button size='sm' variant='outline' onClick={() => onView(r)}>
                     View
                   </Button>
-                  {canEdit && <Button size='sm' variant='outline' onClick={() => onEdit(r)}>Edit</Button>}
-                  {canDelete && <Button size='sm' variant='destructive' onClick={() => onDelete(r)}>Delete</Button>}
+                  {canEdit && (
+                    <Button
+                      size='sm'
+                      variant='outline'
+                      onClick={() => onEdit(r)}
+                    >
+                      Edit
+                    </Button>
+                  )}
+                  {canDelete && (
+                    <Button
+                      size='sm'
+                      variant='destructive'
+                      onClick={() => onDelete(r)}
+                    >
+                      Delete
+                    </Button>
+                  )}
                 </div>
               </TableCell>
             </TableRow>
@@ -472,6 +501,8 @@ function Editor({
   campus,
   edit,
   save,
+  error,
+  saving,
 }: {
   open: boolean;
   setOpen: (v: boolean) => void;
@@ -483,30 +514,52 @@ function Editor({
   campus?: boolean;
   edit: boolean;
   save: () => void;
+  error: string;
+  saving: boolean;
 }) {
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>
-            {edit ? `Edit ${title}` : `Create ${title}`}
-          </DialogTitle>
-        </DialogHeader>
-        <Form
-          value={form}
-          setValue={setForm}
-          parents={parents}
-          parent={parent}
-          campus={campus}
-        />
-        <DialogFooter>
-          <Button variant='outline' onClick={() => setOpen(false)}>
+    <Sheet open={open} onOpenChange={(next) => !saving && setOpen(next)}>
+      <SheetContent
+        side='right'
+        className='p-0'
+        style={{ width: 'min(100vw, 36rem)', maxWidth: 'min(100vw, 36rem)' }}
+      >
+        <SheetHeader className='px-6 pt-6 pb-2'>
+          <SheetTitle>{edit ? `Edit ${title}` : `Create ${title}`}</SheetTitle>
+          <SheetDescription>
+            {edit
+              ? `Update ${title.toLowerCase()} details.`
+              : `Add a new ${title.toLowerCase()}.`}
+          </SheetDescription>
+        </SheetHeader>
+        <div className='min-h-0 flex-1 overflow-y-auto px-6 pb-6'>
+          <Form
+            value={form}
+            setValue={setForm}
+            parents={parents}
+            parent={parent}
+            campus={campus}
+          />
+          {error && (
+            <p role='alert' className='mt-4 text-sm text-destructive'>
+              {error}
+            </p>
+          )}
+        </div>
+        <SheetFooter className='flex-row justify-end border-t px-6 py-4'>
+          <Button
+            variant='outline'
+            disabled={saving}
+            onClick={() => setOpen(false)}
+          >
             Cancel
           </Button>
-          <Button onClick={save}>{edit ? 'Save' : 'Create'}</Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+          <Button disabled={saving} onClick={save}>
+            {saving ? 'Saving…' : edit ? 'Save' : 'Create'}
+          </Button>
+        </SheetFooter>
+      </SheetContent>
+    </Sheet>
   );
 }
 function usePage(kind: 'organizations' | 'brands' | 'campuses') {
@@ -529,15 +582,23 @@ function usePage(kind: 'organizations' | 'brands' | 'campuses') {
   const [pending, setPending] = useState<R | null>(null);
   const [query, setQuery] = useState('');
   const [error, setError] = useState('');
-  const [permissions, setPermissions] = useState<{ unrestricted?: boolean; permissions?: R[] }>({});
+  const [formError, setFormError] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [permissions, setPermissions] = useState<{
+    unrestricted?: boolean;
+    permissions?: R[];
+  }>({});
   const allowed = (action: string) => {
     if (permissions.unrestricted) return true;
-    return (permissions.permissions ?? []).some((p) =>
-      (p.resource as R)?.type === 'database.collection' &&
-      (p.resource as R)?.id === kind &&
-      (p.actions as unknown[] | undefined)?.some((entry: any) =>
-        typeof entry === 'string' ? entry === action : entry?.action === action,
-      ),
+    return (permissions.permissions ?? []).some(
+      (p) =>
+        (p.resource as R)?.type === 'database.collection' &&
+        (p.resource as R)?.id === kind &&
+        (p.actions as unknown[] | undefined)?.some((entry: any) =>
+          typeof entry === 'string'
+            ? entry === action
+            : entry?.action === action,
+        ),
     );
   };
   const load = () =>
@@ -558,12 +619,29 @@ function usePage(kind: 'organizations' | 'brands' | 'campuses') {
             const organizations = await api('organizations', 'findMany');
             setParents([...(primary ?? []), ...(organizations ?? [])]);
             setParentNames({
-              ...Object.fromEntries((primary ?? []).map((p: R) => [`brandId:${String(p.id)}`, `${p.code} — ${p.name}`])),
-              ...Object.fromEntries((organizations ?? []).map((p: R) => [`organizationId:${String(p.id)}`, `${p.code} — ${p.name}`])),
+              ...Object.fromEntries(
+                (primary ?? []).map((p: R) => [
+                  `brandId:${String(p.id)}`,
+                  `${p.code} — ${p.name}`,
+                ]),
+              ),
+              ...Object.fromEntries(
+                (organizations ?? []).map((p: R) => [
+                  `organizationId:${String(p.id)}`,
+                  `${p.code} — ${p.name}`,
+                ]),
+              ),
             });
           } else {
             setParents(primary ?? []);
-            setParentNames(Object.fromEntries((primary ?? []).map((p: R) => [`${parent}:${String(p.id)}`, `${p.code} — ${p.name}`])));
+            setParentNames(
+              Object.fromEntries(
+                (primary ?? []).map((p: R) => [
+                  `${parent}:${String(p.id)}`,
+                  `${p.code} — ${p.name}`,
+                ]),
+              ),
+            );
           }
         } catch (e) {
           setError((e as Error).message);
@@ -582,15 +660,20 @@ function usePage(kind: 'organizations' | 'brands' | 'campuses') {
     setForm({ status: 'draft' });
     setEditing(false);
     setError('');
+    setFormError('');
     setOpen(true);
   };
   const edit = (r: R) => {
     setForm({ ...r });
     setEditing(true);
     setError('');
+    setFormError('');
     setOpen(true);
   };
   const save = async () => {
+    if (saving) return;
+    setSaving(true);
+    setFormError('');
     try {
       if (child && !form[parent])
         throw new Error(
@@ -600,11 +683,11 @@ function usePage(kind: 'organizations' | 'brands' | 'campuses') {
         ? {
             code: form.code,
             name: form.name,
+            description: form.description,
             status: form.status,
             [parent]: form[parent],
             ...(kind === 'campuses'
               ? {
-                  description: form.description,
                   address: form.address,
                   addressLine: form.addressLine,
                   ward: form.ward,
@@ -616,7 +699,12 @@ function usePage(kind: 'organizations' | 'brands' | 'campuses') {
                 }
               : {}),
           }
-        : { code: form.code, name: form.name, status: form.status };
+        : {
+            code: form.code,
+            name: form.name,
+            description: form.description,
+            status: form.status,
+          };
       const result = await api(
         kind,
         editing ? 'updateOne' : 'createOne',
@@ -624,35 +712,41 @@ function usePage(kind: 'organizations' | 'brands' | 'campuses') {
       );
       const payload = Array.isArray(result)
         ? result
-        : (result as R)?.data ?? result ?? form;
+        : ((result as R)?.data ?? result ?? form);
       const responseEntity = Array.isArray(payload) ? payload[0] : payload;
       const refreshed = await api(kind, 'findMany', {
         filter: { code: values.code },
         limit: 1,
       });
-      const entity = Array.isArray(refreshed)
-        ? refreshed[0]
-        : responseEntity;
+      const entity = Array.isArray(refreshed) ? refreshed[0] : responseEntity;
       const entityId = String(entity?.id ?? form.id);
       if (!entityId || entityId === 'undefined') {
         throw new Error(
           'Entity was created but its ID was not returned; Space was not created.',
         );
       }
-      const provision = await fetch('/main/api/knowledgeSpaceBindings/provision', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ scope, entityId }),
-      });
+      const provision = await fetch(
+        '/main/api/knowledgeSpaceBindings/provision',
+        {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ scope, entityId }),
+        },
+      );
       const provisionBody = await provision.json();
       if (!provision.ok) {
-        throw new Error(provisionBody?.error?.message ?? 'Unable to provision Knowledge Space.');
+        throw new Error(
+          provisionBody?.error?.message ??
+            'Unable to provision Knowledge Space.',
+        );
       }
       setOpen(false);
       setForm({ status: 'draft' });
       await load();
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      setFormError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setSaving(false);
     }
   };
   const remove = async () => {
@@ -684,6 +778,8 @@ function usePage(kind: 'organizations' | 'brands' | 'campuses') {
     query,
     setQuery,
     error,
+    formError,
+    saving,
     create,
     edit,
     save,
@@ -698,6 +794,12 @@ function usePage(kind: 'organizations' | 'brands' | 'campuses') {
 function Page({ kind }: { kind: 'organizations' | 'brands' | 'campuses' }) {
   const p = usePage(kind);
   const title = kind[0].toUpperCase() + kind.slice(1);
+  const singular =
+    kind === 'organizations'
+      ? 'Organization'
+      : kind === 'brands'
+        ? 'Brand'
+        : 'Campus';
   const columns =
     kind === 'organizations'
       ? ['code', 'name', 'status']
@@ -731,7 +833,7 @@ function Page({ kind }: { kind: 'organizations' | 'brands' | 'campuses' }) {
       <Editor
         open={p.open}
         setOpen={p.setOpen}
-        title={title.slice(0, -1)}
+        title={singular}
         form={p.form}
         setForm={p.setForm}
         parents={p.parents}
@@ -739,6 +841,8 @@ function Page({ kind }: { kind: 'organizations' | 'brands' | 'campuses' }) {
         campus={kind === 'campuses'}
         edit={p.editing}
         save={p.save}
+        error={p.formError}
+        saving={p.saving}
       />
       <Detail row={p.detail} names={p.names} close={() => p.setDetail(null)} />
       <AlertDialog
@@ -747,7 +851,7 @@ function Page({ kind }: { kind: 'organizations' | 'brands' | 'campuses' }) {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete {title.slice(0, -1)}?</AlertDialogTitle>
+            <AlertDialogTitle>Delete {singular}?</AlertDialogTitle>
             <AlertDialogDescription>
               This action cannot be undone. Child records may prevent deletion.
             </AlertDialogDescription>

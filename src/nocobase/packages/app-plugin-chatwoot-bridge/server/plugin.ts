@@ -51,9 +51,9 @@ function signature(raw: string, ts: string, sig: string, secret: string) {
 const routes = defineRootRoutes<AppPluginApplication>(async (app) => {
   const router = new Hono();
   router.post('/chatwootBridge:inbound', async (ctx) => {
-    const raw =
-      text((ctx as any).request?.rawBody) ||
-      JSON.stringify(await ctx.req.json());
+    // HMAC must cover the exact bytes sent by Chatwoot. Parsing and
+    // re-serializing JSON changes valid representations such as 1.0 to 1.
+    const raw = await ctx.req.text();
     const payload = JSON.parse(raw) as any;
     const accountId = validId(payload.account?.id ?? payload.account_id);
     const inboxId = validId(payload.inbox?.id ?? payload.inbox_id);

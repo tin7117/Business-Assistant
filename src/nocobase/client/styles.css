@@ -7,6 +7,7 @@
 @source "./components/ui";
 /* Scan application-owned plugin client code so Tailwind v4 emits utilities used by plugin pages. */
 @source "../packages/app-plugin-organization-foundation/client/**/*.{ts,tsx}";
+@source "../packages/app-plugin-chatwoot-bridge/client/**/*.{ts,tsx}";
 
 @custom-variant dark (&:is(.dark *));
 

@@ -307,7 +307,7 @@ export async function searchNativeKnowledge(
   return {
     status: 'success',
     content: fallbackFound,
-    note: "No exact keyword match. These are the active Campus's verified documents; judge their relevance to the question yourself before answering.",
+    note: "These are authorized, verified candidate documents. Use facts that directly answer the customer's request, even partially; only abstain when none of these documents contains relevant facts.",
   };
 }
 

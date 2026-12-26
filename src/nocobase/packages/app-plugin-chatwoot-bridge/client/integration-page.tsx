@@ -7,6 +7,7 @@ import {
   Sheet,
   SheetContent,
   SheetDescription,
+  SheetFooter,
   SheetHeader,
   SheetTitle,
 } from '../../../client/components/ui/sheet.js';
@@ -21,6 +22,13 @@ import {
 
 type Integration = Record<string, any> & { id?: number; enabled?: boolean };
 const MASKED_SECRET = '••••••••';
+const displayValue = (value: unknown) => {
+  if (value == null || value === '') return '—';
+  if (Array.isArray(value)) return value.join(', ') || '—';
+  return String(value);
+};
+const inputValue = (value: unknown) =>
+  value == null ? '' : Array.isArray(value) ? value.join(', ') : String(value);
 const endpoint = '/main/api/chatwootIntegrations';
 const managementEndpoint = '/main/api';
 const fields = [
@@ -74,6 +82,8 @@ export default function ChatwootIntegrationsPage() {
   const [editing, setEditing] = useState<Integration | null>(null);
   const [viewing, setViewing] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [panelError, setPanelError] = useState('');
+  const [saving, setSaving] = useState(false);
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(true);
   const load = async () => {
@@ -94,11 +104,15 @@ export default function ChatwootIntegrationsPage() {
   }, []);
   const openCreate = () => {
     setEditing(null);
+    setViewing(false);
+    setPanelError('');
     setForm({ enabled: false });
     setSheetOpen(true);
   };
   const openEdit = (row: Integration) => {
     setEditing(row);
+    setViewing(false);
+    setPanelError('');
     setForm({
       ...row,
       chatwootApiToken: row.hasApiToken ? MASKED_SECRET : '',
@@ -108,6 +122,7 @@ export default function ChatwootIntegrationsPage() {
   };
   const openView = (row: Integration) => {
     setEditing(row);
+    setPanelError('');
     setForm({ ...row });
     setViewing(true);
     setSheetOpen(true);
@@ -128,6 +143,8 @@ export default function ChatwootIntegrationsPage() {
     }
   };
   const save = async () => {
+    setSaving(true);
+    setPanelError('');
     try {
       const values = editableValues(form);
       if (editing?.id)
@@ -141,9 +158,11 @@ export default function ChatwootIntegrationsPage() {
       setForm({ enabled: false });
       await load();
     } catch (cause) {
-      setError(
+      setPanelError(
         cause instanceof Error ? cause.message : 'Unable to save integration',
       );
+    } finally {
+      setSaving(false);
     }
   };
   const visibleRows = rows.filter((row) =>
@@ -258,11 +277,18 @@ export default function ChatwootIntegrationsPage() {
         open={sheetOpen}
         onOpenChange={(open) => {
           setSheetOpen(open);
-          if (!open) setViewing(false);
+          if (!open) {
+            setViewing(false);
+            setPanelError('');
+          }
         }}
       >
-        <SheetContent side='right' className='overflow-y-auto'>
-          <SheetHeader>
+        <SheetContent
+          side='right'
+          className='p-0'
+          style={{ width: 'min(100vw, 36rem)', maxWidth: 'min(100vw, 36rem)' }}
+        >
+          <SheetHeader className='px-6 pt-6 pb-2'>
             <SheetTitle>
               {viewing
                 ? 'Integration details'
@@ -276,22 +302,54 @@ export default function ChatwootIntegrationsPage() {
                 : 'Configure the Chatwoot account and secure credentials.'}
             </SheetDescription>
           </SheetHeader>
-          <div className='space-y-4 px-4 pb-4'>
-            {fields.map(([key, label]) => (
-              <div className='space-y-2' key={key}>
-                <Label htmlFor={`integration-${key}`}>{label}</Label>
-                <Input
-                  disabled={viewing}
-                  id={`integration-${key}`}
-                  value={form[key] ?? ''}
-                  onChange={(event) =>
-                    setForm({ ...form, [key]: event.target.value })
-                  }
-                />
+          {viewing ? (
+            <div className='min-h-0 flex-1 overflow-y-auto px-6 pb-6'>
+              <div className='grid grid-cols-1 gap-4 text-sm sm:grid-cols-2'>
+                {fields.map(([key, label]) => (
+                  <div className='min-w-0' key={key}>
+                    <div className='text-muted-foreground'>{label}</div>
+                    <div className='break-words font-medium'>
+                      {displayValue(form[key])}
+                    </div>
+                  </div>
+                ))}
+                <div>
+                  <div className='text-muted-foreground'>Status</div>
+                  <Badge variant={form.enabled ? 'default' : 'secondary'}>
+                    {form.enabled ? 'Active' : 'Inactive'}
+                  </Badge>
+                </div>
+                <div>
+                  <div className='text-muted-foreground'>
+                    Chatwoot API token
+                  </div>
+                  <div className='font-medium'>
+                    {form.hasApiToken ? 'Configured' : 'Not configured'}
+                  </div>
+                </div>
+                <div>
+                  <div className='text-muted-foreground'>Webhook secret</div>
+                  <div className='font-medium'>
+                    {form.hasWebhookSecret ? 'Configured' : 'Not configured'}
+                  </div>
+                </div>
               </div>
-            ))}
-            {!viewing && (
-              <>
+            </div>
+          ) : (
+            <>
+              <div className='flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-6 pb-6'>
+                {fields.map(([key, label]) => (
+                  <div className='flex flex-col gap-2' key={key}>
+                    <Label htmlFor={`integration-${key}`}>{label}</Label>
+                    <Input
+                      id={`integration-${key}`}
+                      value={inputValue(form[key])}
+                      onChange={(event) =>
+                        setForm({ ...form, [key]: event.target.value })
+                      }
+                    />
+                  </div>
+                ))}
                 <div className='space-y-2'>
                   <Label htmlFor='integration-api-token'>
                     Chatwoot API token
@@ -330,34 +388,41 @@ export default function ChatwootIntegrationsPage() {
                     }
                   />
                 </div>
-              </>
-            )}
-            <div className='flex items-center gap-2'>
-              <Label>Enabled</Label>
-              <Button
-                disabled={viewing}
-                type='button'
-                variant={form.enabled ? 'default' : 'outline'}
-                onClick={() => setForm({ ...form, enabled: !form.enabled })}
-              >
-                {form.enabled ? 'Active' : 'Inactive'}
-              </Button>
-            </div>
-            {!viewing && (
-              <div className='flex gap-2 pt-2'>
-                <Button type='button' onClick={() => void save()}>
+                <div className='flex items-center gap-2'>
+                  <Label>Enabled</Label>
+                  <Button
+                    type='button'
+                    variant={form.enabled ? 'default' : 'outline'}
+                    onClick={() => setForm({ ...form, enabled: !form.enabled })}
+                  >
+                    {form.enabled ? 'Active' : 'Inactive'}
+                  </Button>
+                </div>
+                {panelError && (
+                  <p role='alert' className='text-sm text-destructive'>
+                    {panelError}
+                  </p>
+                )}
+              </div>
+              <SheetFooter className='flex-row justify-end border-t px-6 py-4'>
+                <Button
+                  type='button'
+                  disabled={saving}
+                  onClick={() => void save()}
+                >
                   {editing ? 'Save' : 'Create'}
                 </Button>
                 <Button
                   type='button'
                   variant='outline'
+                  disabled={saving}
                   onClick={() => setSheetOpen(false)}
                 >
                   Cancel
                 </Button>
-              </div>
-            )}
-          </div>
+              </SheetFooter>
+            </>
+          )}
         </SheetContent>
       </Sheet>
     </main>
