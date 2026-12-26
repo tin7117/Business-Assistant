@@ -397,6 +397,21 @@ export async function run(
         values: { awaitingHandoffConfirmation: false },
       });
     }
+    // Deterministic next-topic suggestion: the model must not invent a
+    // follow-up topic (it offered tuition details that do not exist in
+    // Knowledge despite the Role prompt forbidding specific suggestions).
+    // The server strips any model-appended specific-topic suggestion and
+    // appends at most one templated suggestion, only for a related topic
+    // verified available in the active scope and only when the value
+    // rules pass. Never on a handed-off or handoff-offer turn.
+    if (!postTurnContext?.aiHandedOff && knowledgeTools?.applyDeterministicSuggestion) {
+      const suggestion = await knowledgeTools.applyDeterministicSuggestion(toolCtx, {
+        customerMessage: redactedContent,
+        reply: content,
+        handoffTurn: Boolean(postTurnContext?.awaitingHandoffConfirmation),
+      });
+      if (suggestion?.reply) content = suggestion.reply;
+    }
     const event: any = await repoFindOne('social event', db.repository('socialEvents'), { id: eventId });
     const integration: any = event
       ? await repoFindOne('integration', db.repository('chatwootIntegrations'), { id: event.integrationId })

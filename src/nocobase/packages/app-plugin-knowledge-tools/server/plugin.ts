@@ -11,6 +11,11 @@ import {
 import { ServiceProvider } from '@nocobase/service-provider';
 import { z } from 'zod';
 import { databaseManagerToken } from '@nocobase/db';
+import {
+  applySuggestionPolicy,
+  availableTopicsFromDocuments,
+  stripModelSuggestions,
+} from './suggestions.js';
 
 function registeredToken(container: any, token: any) {
   const bindings = container?.bindings;
@@ -309,6 +314,102 @@ export async function searchNativeKnowledge(
     content: fallbackFound,
     note: "No exact keyword match. These are the active Campus's verified documents; judge their relevance to the question yourself before answering.",
   };
+}
+
+/**
+ * Deterministic next-topic suggestion for the outbound reply. Topic
+ * availability is derived only from verified, non-archived Knowledge
+ * documents in the active Campus/Brand/Organization spaces (title,
+ * summary and curated `knowledgeDocumentMetadata.topic`); conversation
+ * history comes from persisted `socialEvents`, so repeat suppression and
+ * the frequency cap survive restarts without new schema. Any failure is
+ * fail-closed for suggestions: the model's own specific-topic suggestion
+ * is still stripped and no server suggestion is appended.
+ */
+export async function applyDeterministicSuggestion(
+  ctx: any,
+  input: { customerMessage: string; reply: string; handoffTurn?: boolean },
+): Promise<{ reply: string; suggestedTopicId: string | null; reason: string }> {
+  try {
+    const database = ctx.deps.database.connection();
+    const scope = await resolveActiveScope(ctx);
+    if (!scope.ok) {
+      return { reply: stripModelSuggestions(input.reply), suggestedTopicId: null, reason: 'no_active_scope' };
+    }
+    const { campus, brand, organization } = scope;
+    const permittedTargets = new Set([
+      `campus:${campus.id}`,
+      `brand:${brand.id}`,
+      `organization:${organization.id}`,
+    ]);
+    const spaces = (await database.repository('kbSpaces').findMany()) as any[];
+    const eligibleSpaceIds = new Set(
+      spaces
+        .filter((space) => permittedTargets.has(`${space.scope}:${space.scopeId}`))
+        .map((space) => String(space.id)),
+    );
+    const docs = (await database.repository('kbDocs').findMany({
+      fields: ['id', 'spaceId', 'kind', 'title', 'summary', 'verifiedAt', 'archivedAt'],
+      limit: 1000,
+    })) as any[];
+    const verifiedDocs = docs.filter(
+      (doc) =>
+        eligibleSpaceIds.has(String(doc.spaceId)) &&
+        doc.kind === 'article' &&
+        Boolean(doc.verifiedAt) &&
+        !doc.archivedAt,
+    );
+    let metadataByDocId = new Map<string, string>();
+    try {
+      const metadata = (await database.repository('knowledgeDocumentMetadata').findMany({
+        fields: ['documentId', 'topic'],
+        limit: 1000,
+      })) as any[];
+      metadataByDocId = new Map(metadata.map((row) => [String(row.documentId), String(row.topic ?? '')]));
+    } catch {
+      // Curated topic metadata is an enrichment only; title/summary
+      // availability below remains conservative without it.
+      metadataByDocId = new Map();
+    }
+    const availableTopicIds = availableTopicsFromDocuments(
+      verifiedDocs.map((doc) => ({ ...doc, topic: metadataByDocId.get(String(doc.id)) })),
+    );
+
+    const ref = ctx.state?.chatwootContext;
+    const events = ref?.integrationId && ref?.chatwootConversationId
+      ? ((await database.repository('socialEvents').findMany({
+          filter: {
+            integrationId: Number(ref.integrationId),
+            conversationId: Number(ref.chatwootConversationId),
+          },
+          fields: ['id', 'content', 'aiResponse', 'outboundStatus', 'receivedAt'],
+          limit: 100,
+        })) as any[])
+      : [];
+    const ordered = [...events].sort(
+      (a, b) =>
+        String(a.receivedAt ?? '').localeCompare(String(b.receivedAt ?? '')) ||
+        Number(a.id ?? 0) - Number(b.id ?? 0),
+    );
+    return applySuggestionPolicy({
+      customerMessage: input.customerMessage,
+      reply: input.reply,
+      availableTopicIds,
+      handoffTurn: input.handoffTurn,
+      history: {
+        sentReplies: ordered
+          .filter((event) => event.outboundStatus === 'sent' && event.aiResponse)
+          .map((event) => String(event.aiResponse)),
+        customerMessages: ordered.map((event) => String(event.content ?? '')),
+      },
+    });
+  } catch {
+    return {
+      reply: stripModelSuggestions(input.reply),
+      suggestedTopicId: null,
+      reason: 'suggestion_check_failed',
+    };
+  }
 }
 
 /** Audit trail for `chatwootConversationContexts.activeCampusId` transitions:
