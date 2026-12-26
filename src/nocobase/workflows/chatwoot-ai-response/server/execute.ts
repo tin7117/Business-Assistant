@@ -106,16 +106,24 @@ export async function run(
     'dist/server/index.js',
     '@nocobase/app-plugin-ai-employee/server',
   );
-  const aiEmployeeServer = aiEmployee;
-  const factory: any = options.services.resolve(
-    aiEmployee.agentServiceFactoryToken,
-  );
-  const conversations: any = options.services.resolve(
-    aiEmployee.aiConversationsManagerToken,
-  );
+  // Workflow artifacts can load a second copy of the AI Employee package
+  // from dist/. Its token objects have the same names but are not identical
+  // to the tokens used by the application container. Prefer the artifact
+  // token only when the workflow service registry recognizes it; otherwise
+  // resolve the token from the native package instance used by the app.
+  const nativeAiEmployee = await import('@nocobase/app-plugin-ai-employee/server');
+  const serviceToken = (name: 'agentServiceFactoryToken' | 'aiConversationsManagerToken') =>
+    options.services.has(aiEmployee[name]) ? aiEmployee[name] : nativeAiEmployee[name];
+  const aiEmployeeServer = nativeAiEmployee;
+  const factory: any = options.services.resolve(serviceToken('agentServiceFactoryToken'));
+  const conversations: any = options.services.resolve(serviceToken('aiConversationsManagerToken'));
   const database = await resolveRuntimeImport('@nocobase/db', 'dist/src/index.js', '@nocobase/db');
+  const nativeDatabase = await import('@nocobase/db');
+  const databaseManager = options.services.has(database.databaseManagerToken)
+    ? database.databaseManagerToken
+    : nativeDatabase.databaseManagerToken;
   const db: any = options.services
-    .resolve(database.databaseManagerToken)
+    .resolve(databaseManager)
     .connection();
   const repoFindOne = async (label: string, repository: any, filter: any, fields?: string[]) => {
     try {
@@ -216,6 +224,20 @@ export async function run(
     // handoff after the turn completes. See
     // docs/tasks/TASK_05_HUMAN_HANDOFF_OUT_OF_SCOPE.vi.md.
     if (handoffDecision.action === 'OFFER_HANDOFF') {
+      // Make the offer-to-confirmation transition durable at the workflow
+      // boundary. Otherwise the next "ok" can be treated as a new AI query.
+      const handoffContext: any = await repoFindOne(
+        'conversation context',
+        db.repository('chatwootConversationContexts'),
+        { integrationId: Number(integrationId), chatwootConversationId: Number(conversationId) },
+        ['id'],
+      );
+      if (handoffContext?.id != null) {
+        await db.repository('chatwootConversationContexts').updateOne({
+          filter: { id: handoffContext.id },
+          values: { awaitingHandoffConfirmation: true, pendingSilentHandoff: false },
+        });
+      }
       await persist({
         aiResponse: handoffDecision.reply,
         status: 'completed',
