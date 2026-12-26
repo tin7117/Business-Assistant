@@ -397,20 +397,55 @@ export async function run(
         values: { awaitingHandoffConfirmation: false },
       });
     }
-    // Deterministic next-topic suggestion: the model must not invent a
+    // Next-topic suggestion review (v2): the model must not invent a
     // follow-up topic (it offered tuition details that do not exist in
-    // Knowledge despite the Role prompt forbidding specific suggestions).
-    // The server strips any model-appended specific-topic suggestion and
-    // appends at most one templated suggestion, only for a related topic
-    // verified available in the active scope and only when the value
-    // rules pass. Never on a handed-off or handoff-offer turn.
-    if (!postTurnContext?.aiHandedOff && knowledgeTools?.applyDeterministicSuggestion) {
-      const suggestion = await knowledgeTools.applyDeterministicSuggestion(toolCtx, {
+    // Knowledge despite the Role prompt forbidding specific suggestions),
+    // and its text is NEVER cut deterministically — cutting can remove
+    // real information and leave the reply incoherent. Instead, only
+    // when the reply actually contains a specific-topic suggestion, a
+    // conditional LLM evaluation loop re-evaluates that suggestion
+    // against verified topic availability: keep sends the reply
+    // untouched; remove/replace sends the evaluator's FULL coherent
+    // revised reply. The evaluator is a native AI Employee invoke on a
+    // throwaway session (never the customer session, no Chatwoot context
+    // in state, so no handoff/tool side effects on this conversation),
+    // instructed to call no tools and return JSON only. No suggestion in
+    // the reply → no evaluator call; the server may append at most one
+    // templated suggestion under the value rules. Never on a handed-off
+    // turn.
+    if (!postTurnContext?.aiHandedOff && knowledgeTools?.applySuggestionReview) {
+      const evaluateSuggestion = async (evaluationInput: any) => {
+        const evaluator = await factory.createAIEmployee({
+          username: String(employeeInput ?? ''),
+          from: 'suggestion-review',
+          actor: { ...principal, id: principalId, roles: principalRoles, type: 'user' },
+          state: { sessionId: `${sessionId}-suggestion-review-${eventId}`, eventId },
+          skillSettings,
+          runtime: { logger: options.logger },
+        });
+        const prompt = knowledgeTools.buildSuggestionEvaluationPrompt(evaluationInput);
+        const evalResult = await evaluator.invoke({
+          userMessages: [{ role: 'user', content: { type: 'text', content: prompt } }],
+        });
+        const evalMessage: any = evalResult?.message;
+        const evalRaw: any = evalMessage?.content ?? evalResult?.content ?? evalMessage;
+        return typeof evalRaw === 'string'
+          ? evalRaw
+          : typeof evalRaw?.content === 'string'
+            ? evalRaw.content
+            : Array.isArray(evalRaw)
+              ? evalRaw.map((part: any) => (typeof part === 'string' ? part : (part?.text ?? part?.content ?? ''))).join('')
+              : evalRaw;
+      };
+      // Review the REDACTED reply so the evaluator loop never sees real
+      // PII; shortcodes are restored only in the final outbound text.
+      const suggestion = await knowledgeTools.applySuggestionReview(toolCtx, {
         customerMessage: redactedContent,
-        reply: content,
+        reply: rawReply,
         handoffTurn: Boolean(postTurnContext?.awaitingHandoffConfirmation),
+        evaluate: evaluateSuggestion,
       });
-      if (suggestion?.reply) content = suggestion.reply;
+      if (suggestion?.reply) content = chatwootBridge?.rehydratePii ? chatwootBridge.rehydratePii(suggestion.reply, piiTokens) : suggestion.reply;
     }
     const event: any = await repoFindOne('social event', db.repository('socialEvents'), { id: eventId });
     const integration: any = event

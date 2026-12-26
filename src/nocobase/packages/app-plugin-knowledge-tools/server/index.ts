@@ -7,6 +7,7 @@ export {
   evaluateHumanHandoff,
   confirmHumanHandoff,
   offerHumanHandoff,
-  applyDeterministicSuggestion,
+  applySuggestionReview,
+  buildSuggestionEvaluationPrompt,
   HANDOFF_CONFIRMED_REPLY,
 } from './plugin.js';

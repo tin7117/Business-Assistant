@@ -12,10 +12,15 @@ import { ServiceProvider } from '@nocobase/service-provider';
 import { z } from 'zod';
 import { databaseManagerToken } from '@nocobase/db';
 import {
-  applySuggestionPolicy,
   availableTopicsFromDocuments,
-  stripModelSuggestions,
+  buildSuggestionEvaluationPrompt,
+  detectModelSuggestion,
+  reviewSuggestionPolicy,
+  SUGGESTION_SAFE_REPLY,
+  type SuggestionEvaluator,
 } from './suggestions.js';
+
+export { buildSuggestionEvaluationPrompt };
 
 function registeredToken(container: any, token: any) {
   const bindings = container?.bindings;
@@ -317,24 +322,42 @@ export async function searchNativeKnowledge(
 }
 
 /**
- * Deterministic next-topic suggestion for the outbound reply. Topic
+ * Next-topic suggestion review for the outbound reply (v2). Topic
  * availability is derived only from verified, non-archived Knowledge
  * documents in the active Campus/Brand/Organization spaces (title,
  * summary and curated `knowledgeDocumentMetadata.topic`); conversation
- * history comes from persisted `socialEvents`, so repeat suppression and
- * the frequency cap survive restarts without new schema. Any failure is
- * fail-closed for suggestions: the model's own specific-topic suggestion
- * is still stripped and no server suggestion is appended.
+ * history comes from persisted `socialEvents`. Model text is NEVER cut:
+ * a reply containing a specific-topic suggestion goes through the
+ * conditional LLM evaluation loop (`input.evaluate`, wired by the
+ * workflow to a native AI Employee) which returns keep, or a FULL
+ * coherent revised reply for remove/replace. Any failure is fail-safe:
+ * an unevaluated suggestion is never sent and never cut — the server
+ * safe reply is sent instead; a reply without a suggestion is untouched.
  */
-export async function applyDeterministicSuggestion(
+export async function applySuggestionReview(
   ctx: any,
-  input: { customerMessage: string; reply: string; handoffTurn?: boolean },
+  input: {
+    customerMessage: string;
+    reply: string;
+    handoffTurn?: boolean;
+    evaluate?: SuggestionEvaluator;
+  },
 ): Promise<{ reply: string; suggestedTopicId: string | null; reason: string }> {
   try {
     const database = ctx.deps.database.connection();
     const scope = await resolveActiveScope(ctx);
     if (!scope.ok) {
-      return { reply: stripModelSuggestions(input.reply), suggestedTopicId: null, reason: 'no_active_scope' };
+      // No scope = no verified availability. A suggestion still gets its
+      // evaluation loop (ground truth: nothing available); without an
+      // evaluator it cannot be sent unevaluated.
+      return reviewSuggestionPolicy({
+        customerMessage: input.customerMessage,
+        reply: input.reply,
+        availableTopicIds: new Set(),
+        history: { sentReplies: [], customerMessages: [] },
+        handoffTurn: input.handoffTurn,
+        evaluate: input.evaluate,
+      });
     }
     const { campus, brand, organization } = scope;
     const permittedTargets = new Set([
@@ -391,11 +414,12 @@ export async function applyDeterministicSuggestion(
         String(a.receivedAt ?? '').localeCompare(String(b.receivedAt ?? '')) ||
         Number(a.id ?? 0) - Number(b.id ?? 0),
     );
-    return applySuggestionPolicy({
+    return reviewSuggestionPolicy({
       customerMessage: input.customerMessage,
       reply: input.reply,
       availableTopicIds,
       handoffTurn: input.handoffTurn,
+      evaluate: input.evaluate,
       history: {
         sentReplies: ordered
           .filter((event) => event.outboundStatus === 'sent' && event.aiResponse)
@@ -404,11 +428,11 @@ export async function applyDeterministicSuggestion(
       },
     });
   } catch {
-    return {
-      reply: stripModelSuggestions(input.reply),
-      suggestedTopicId: null,
-      reason: 'suggestion_check_failed',
-    };
+    // Fail-safe, never cut: only a reply carrying a suggestion is unsafe
+    // to send unevaluated; anything else goes out exactly as written.
+    return detectModelSuggestion(input.reply)
+      ? { reply: SUGGESTION_SAFE_REPLY, suggestedTopicId: null, reason: 'suggestion_check_failed' }
+      : { reply: input.reply, suggestedTopicId: null, reason: 'suggestion_check_failed_no_suggestion' };
   }
 }
 
