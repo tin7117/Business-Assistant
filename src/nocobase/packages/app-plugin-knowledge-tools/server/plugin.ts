@@ -644,10 +644,8 @@ const selectTool = defineTools({
   introduction: { title: 'Select active campus', about: 'Select an active campus from the server-authorized integration scope.' },
   definition: {
     name: 'select_active_campus',
-    description: 'Use only when the customer clearly asks to select or switch to one specific Campus. Never use this tool for counts, lists, comparisons, area suggestions, or general directory questions; use the native structured-data tools for those. Never accept or request an ID; resolve by customer text within the server-authorized scope.',
-    // Gemini's function schema does not accept JSON Schema `const`; a
-    // single-value enum expresses the same contract portably.
-    schema: z.object({ intentType: z.enum(['select']), queryText: z.string() }),
+    description: 'Use intentType inquire_area for counts, lists, and general Campus directory questions; this only reads active Campuses and never changes the selected Campus. Use intentType select only when the customer clearly selects one specific Campus. Never accept or request an ID; resolve by customer text within the server-authorized scope.',
+    schema: z.object({ intentType: z.enum(['select', 'inquire_area']), queryText: z.string() }),
   },
   dependencies: { database: databaseManagerToken }, invoke: selectActiveCampus,
 });

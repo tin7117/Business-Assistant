@@ -173,6 +173,16 @@ export async function run(
     // never manufacture or union tools/skills here: the native AgentService
     // applies the employee's enabledSkills/enabledTools policy first.
     const skillSettings = conversation?.options?.skillSettings;
+    // Load the employee-owned identity before the agent turn. Greeting,
+    // profile and role are native context for the model; greeting is a
+    // reference, not text to concatenate after the model response.
+    const employeeProfile: any = await repoFindOne(
+      'AI Employee profile',
+      db.repository('aiEmployees'),
+      { username: String(employeeInput ?? '') },
+      ['username', 'nickname', 'position', 'about', 'greeting', 'defaultPrompt'],
+    );
+    if (!employeeProfile) throw new Error('AI Employee profile was not found');
     if (!conversation) {
       const created = await conversations.create({
         userId: principalId,
@@ -199,8 +209,10 @@ export async function run(
       deps: { database: { connection: () => db } },
     };
     // Resolve an explicit unique Campus mention through the same controlled
-    // select_active_campus write path before the agent turn. General queries
-    // and ambiguous mentions remain non-mutating.
+    // select_active_campus write path before the agent turn. The tool's
+    // inquire_area mode handles directory and count questions without
+    // changing the selected Campus; general and ambiguous mentions here
+    // remain non-mutating.
     const autoSelectResult = knowledgeTools?.autoSelectExplicitCampus
       ? await knowledgeTools.autoSelectExplicitCampus(toolCtx, String(contentInput ?? ''))
       : null;
@@ -306,6 +318,9 @@ export async function run(
         skillKeys: Object.keys(skillSettings ?? {}),
       });
     }
+    // Native AI Employee owns profile, role and greeting composition. The
+    // workflow deliberately sends only the customer's message here; adding
+    // profile text as a user message changes conversation semantics.
     const result = await agent.invoke({
       userMessages: [
         { role: 'user', content: { type: 'text', content: redactedContent } },
