@@ -247,7 +247,7 @@ describe('Human handoff for an out-of-scope Campus (Task 5)', () => {
 describe('confirm_human_handoff', () => {
   it('reports NOT_AWAITING and does not mutate context outside a pending offer', async () => {
     const { ctx, contextRow } = fixture({ allowedCampusIds: [1, 2] });
-    const result = await confirmHumanHandoff(ctx, { decision: 'yes' });
+    const result = await confirmHumanHandoff(ctx, { decision: 'yes', confirmationText: 'Tôi đồng ý gặp nhân viên.' });
     expect(result).toEqual({ status: 'NOT_AWAITING' });
     expect(contextRow.aiHandedOff).toBe(false);
   });
@@ -255,7 +255,7 @@ describe('confirm_human_handoff', () => {
   it('hands off and clears the pending offer when the customer agrees', async () => {
     const { ctx, contextRow } = fixture({ allowedCampusIds: [1, 2] });
     contextRow.awaitingHandoffConfirmation = true;
-    const result = await confirmHumanHandoff(ctx, { decision: 'yes' });
+    const result = await confirmHumanHandoff(ctx, { decision: 'yes', confirmationText: 'Đồng ý, nhờ nhân viên hỗ trợ.' });
     expect(result).toEqual({ status: 'HANDED_OFF' });
     expect(contextRow.awaitingHandoffConfirmation).toBe(false);
     expect(contextRow.aiHandedOff).toBe(true);
@@ -264,7 +264,7 @@ describe('confirm_human_handoff', () => {
   it('declines and clears the pending offer without handing off when the customer refuses', async () => {
     const { ctx, contextRow } = fixture({ allowedCampusIds: [1, 2] });
     contextRow.awaitingHandoffConfirmation = true;
-    const result = await confirmHumanHandoff(ctx, { decision: 'no' });
+    const result = await confirmHumanHandoff(ctx, { decision: 'no', confirmationText: 'Không cần chuyển nhân viên.' });
     expect(result).toEqual({ status: 'DECLINED' });
     expect(contextRow.awaitingHandoffConfirmation).toBe(false);
     expect(contextRow.aiHandedOff).toBe(false);

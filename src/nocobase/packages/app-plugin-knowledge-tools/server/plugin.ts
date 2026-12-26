@@ -543,7 +543,10 @@ export async function evaluateHumanHandoff(
  * which already owns Chatwoot outbound/secrets) — only the conversation
  * state transition, exactly like `selectActiveCampus` only ever writes
  * `chatwootConversationContexts`. */
-export async function confirmHumanHandoff(ctx: any, { decision }: { decision: 'yes' | 'no' }) {
+export async function confirmHumanHandoff(
+  ctx: any,
+  { decision, confirmationText }: { decision: 'yes' | 'no'; confirmationText: string },
+) {
   const ref = ctx.state?.chatwootContext;
   const db = ctx.deps.database.connection();
   if (!ref?.integrationId || !ref?.chatwootConversationId) return { status: 'CONTEXT_UNAVAILABLE' };
@@ -553,6 +556,13 @@ export async function confirmHumanHandoff(ctx: any, { decision }: { decision: 'y
   });
   const contextId = scalarId(context?.id);
   if (contextId === null || !context?.awaitingHandoffConfirmation) return { status: 'NOT_AWAITING' };
+  // The model must pass the current customer utterance back with its decision.
+  // This prevents a stale or inferred decision from being accepted without a
+  // contemporaneous confirmation payload. The text is intentionally not
+  // persisted or logged because it may contain personal information.
+  if (typeof confirmationText !== 'string' || !confirmationText.trim()) {
+    return { status: 'CONFIRMATION_TEXT_REQUIRED' };
+  }
   if (decision === 'yes') {
     await db.repository('chatwootConversationContexts').updateOne({
       filter: { id: contextId },
@@ -632,7 +642,13 @@ const searchTool = defineTools({
 const selectTool = defineTools({
   scope: 'SPECIFIED', execution: 'backend', defaultPermission: 'ALLOW',
   introduction: { title: 'Select active campus', about: 'Select an active campus from the server-authorized integration scope.' },
-  definition: { name: 'select_active_campus', description: 'Use for campus selection or suggestions. Never accept or request an ID; resolve by the customer text within the server-authorized scope.', schema: z.object({ intentType: z.enum(['select', 'inquire_area']), queryText: z.string() }) },
+  definition: {
+    name: 'select_active_campus',
+    description: 'Use only when the customer clearly asks to select or switch to one specific Campus. Never use this tool for counts, lists, comparisons, area suggestions, or general directory questions; use the native structured-data tools for those. Never accept or request an ID; resolve by customer text within the server-authorized scope.',
+    // Gemini's function schema does not accept JSON Schema `const`; a
+    // single-value enum expresses the same contract portably.
+    schema: z.object({ intentType: z.enum(['select']), queryText: z.string() }),
+  },
   dependencies: { database: databaseManagerToken }, invoke: selectActiveCampus,
 });
 const profileTool = defineTools({
@@ -654,8 +670,11 @@ const confirmHandoffTool = defineTools({
   definition: {
     name: 'confirm_human_handoff',
     description:
-      "Records the customer's decision about the human-handoff offer made last turn. Call with decision 'yes' only when the customer's reply clearly agrees to talk to a human colleague; 'no' only when they clearly decline. If this turn's reply does not address that offer at all, do not call this tool.",
-    schema: z.object({ decision: z.enum(['yes', 'no']) }),
+      "Records the customer's decision about the human-handoff offer made last turn. Call with decision 'yes' only when the customer's reply clearly and directly agrees to talk to or be transferred to a human colleague; 'no' only when they clearly decline. A request to save, remember, collect, call, or use contact information is not a handoff confirmation by itself. If the reply does not explicitly address whether the customer wants a human colleague, do not call this tool; ask for clarification instead.",
+    schema: z.object({
+      decision: z.enum(['yes', 'no']),
+      confirmationText: z.string().min(1).describe('The current customer message being classified; do not invent or summarize it.'),
+    }),
   },
   dependencies: { database: databaseManagerToken }, invoke: confirmHumanHandoff,
 });
